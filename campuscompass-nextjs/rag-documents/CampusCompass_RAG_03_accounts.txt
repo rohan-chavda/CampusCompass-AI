@@ -1,0 +1,129 @@
+CAMPUSCOMPASS KNOWLEDGE HANDBOOK — Student Accounts and Payments
+
+Tuition billing, payment plans, payer access, refunds and financial holds
+
+Reviewed 2026-12-02. Independent educational reference, not university policy.
+
+Do not submit private student data to the chatbot.
+
+
+## Viewing E-Bills, Account Balances and Payer Access
+
+New York Tech uses electronic billing statements rather than sending printed bills by mail. Students are notified via their university email when a new electronic bill is available; e-bills are produced around the sixteenth of the month only when an amount is due. In the Student Service HUB, select My Account to view the bill and balance. Students may authorize another payer through Finances > My Account > Overview > Send a Payer Invitation, determining the access granted. Payment and aid may not appear instantly, so the student should compare billed charges, posted credits, and any remaining balance. The chatbot cannot see a live bill or validate individual transactions.
+
+Action-oriented interpretation:
+
+- Sign in to the Student Service HUB.
+
+- Open My Account under the financial/account area.
+
+- Review the e-bill, posted payments and aid, and remaining balance.
+
+- Download or print the statement for your records if needed.
+
+University reference: https://www.nyit.edu/students/accounts/billing/
+
+
+## Tuition Payment Methods and Confirmation
+
+Tuition payments can be managed online in the Student Service HUB. The university's payments information includes credit card, electronic check (ACH), Flywire, TransferMate (previously Pay to Study), and eligible 529 college savings plan options. Some payment methods may have convenience fees or separate processing terms, so students should view the fee disclosure on the payment screen rather than assume a rate. International payment providers may present currency-transfer instructions separately. After submitting an online payment, students should retain confirmation and later verify the posted transaction in My Account. The Bursar handles payment posting questions, returned payments, and account holds.
+
+Action-oriented interpretation:
+
+- Credit card, subject to the fee shown during checkout.
+
+- eCheck / ACH from a U.S. bank account.
+
+- International payment services such as Flywire or TransferMate, where available.
+
+- Eligible 529 college savings plan payments.
+
+University reference: https://www.nyit.edu/students/accounts/payments/
+
+
+## Monthly Tuition Payment Plan: Enrollment and Changes
+
+New York Tech offers a monthly tuition payment plan administered by Illumia, previously Transact. It is not a traditional loan; the provider page explains enrollment fees and terms. Students can enroll in the Student Service HUB > My Student Account > My Account > Payment Plans. For an increase in the remaining plan amount, select the existing plan and Edit Amount, enter the revised remaining plan amount, and update it. The Bursar must handle reductions of the plan amount. A first payment is required before activation. Missing plan obligations may lead to late fees or enrollment disruption. This guidance explains the procedure without personalized financial advice or a guarantee of acceptance.
+
+Action-oriented interpretation:
+
+- Sign in to the Student Service HUB.
+
+- Go to My Student Account → My Account → Payment Plans.
+
+- Follow the Illumia (formerly Transact) enrollment instructions.
+
+- Review the installment schedule, enrollment fee, and agreement before submitting.
+
+University reference: https://www.nyit.edu/students/accounts/payments/tuition-payment-plan/
+
+
+## Unpaid Balance and Financial Holds
+
+The university warns that uncovered balances can cause financial holds and late fees, which can interfere with future class enrollment or schedule changes. A student should review the balance, determine whether posted aid covers it, and arrange an accepted payment or payment plan within university deadlines. Account-specific holds, fees, aid and processing times can only be verified by the Bursar or the official student account. The bot can explain the process but cannot waive a charge, clear a hold, or decide that a payment plan is sufficient for a particular registration situation.
+
+Action-oriented interpretation:
+
+- Review My Account in the Student Service HUB to see charges, posted payments, and remaining balance.
+
+- Check My Tasks for the exact financial hold or to-do item.
+
+- If aid is expected, verify required tasks such as the Financial Aid Disclosure have been completed.
+
+- Pay the uncovered balance or review the available tuition payment-plan process.
+
+University reference: https://www.nyit.edu/students/accounts/billing/account-balance-faq/
+
+
+## Giving a Parent or Sponsor Authorized Payer Access
+
+New York Tech allows students to grant an authorized payer access to their account billing and payment interface. Access is not automatic solely by virtue of being a parent or sponsor. The student creates an invitation and selects what access to grant. The payer follows the provided invitation instructions. Students should not share their own campus login or password to enable third-party payment. CampusCompass does not send invitations or handle financial credentials.
+
+Action-oriented interpretation:
+
+- Sign into the Student Service HUB and navigate to the student billing/account area.
+
+- Look for Authorized Payers or a payer invitation option in the payment interface.
+
+- Create an invitation for the person you want to authorize and select the level of access offered by the university system.
+
+- Ask the invited payer to follow the invitation using their own credentials or payment link.
+
+University reference: https://www.nyit.edu/students/accounts/payments/information-for-parents/
+
+
+## Confirming a Tuition Payment and Troubleshooting Delays
+
+New York Tech directs students to review payment postings in the Student Service HUB and use the official payment interface. A transaction initiated in a payment portal, a receipt generated by a payment provider, and the updated university account ledger may be separate steps. Timing can vary by payment method. Students should use the official transaction record and the Bursar to investigate exceptions rather than entering transaction identifiers in a public chatbot. A scheduled payment plan differs from a posted one-time payment.
+
+Action-oriented interpretation:
+
+- Open the Student Service HUB and review the Student Account activity, not only your most recent e-bill PDF.
+
+- Find the payment transaction and verify whether the system shows it as pending, completed, or posted. The exact labels depend on the payment method.
+
+- Compare the billed term and amount with your receipt; a payment could relate to a different charge or time period.
+
+- If you enrolled in a payment plan, confirm that the plan is active and that its first required payment was completed.
+
+University reference: https://www.nyit.edu/students/accounts/payments/
+
+
+## Understanding a Credit Balance and Refund Request
+
+A credit balance occurs when qualifying payments or aid exceed current assessed charges. It does not itself mean that a refund has been approved or issued. New York Tech provides a refund process and allows students to select a refund disbursement method where applicable. Some refunds are routed according to original payment methods; institutional and federal aid restrictions may apply. Refund eligibility, processing dates and payment-method details should be verified directly with the Bursar. The chatbot gives process information only, not individualized financial guidance.
+
+Action-oriented interpretation:
+
+- Review your Student Service HUB account activity and identify the term and the credit balance you are asking about.
+
+- Check the university's Getting a Refund instructions to understand what refund options apply to the payment or aid category.
+
+- Where available, select or confirm your approved refund disbursement method through the official student account interface.
+
+- Look for a refund transaction or status in the account rather than assuming that a credit balance guarantees an immediate transfer.
+
+University reference: https://www.nyit.edu/students/accounts/refunds/
+
+Safety and source governance
+The material explains general processes only. Never collect or infer student IDs, account credentials, grades, tuition details, immigration eligibility or individual approval outcomes. If the current university page disagrees with a reference here, the current institution-issued instruction controls.

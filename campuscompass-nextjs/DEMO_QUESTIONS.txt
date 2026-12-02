@@ -1,0 +1,31 @@
+CAMPUSCOMPASS AI 4.0 — LIVE DEMO QUESTIONS
+
+1. Multi-office reasoning:
+   My scholarship is not showing and I have a registration hold. What should I do?
+   Follow-up: What if the financial hold is still there?
+
+2. Graduation and curriculum audit:
+   My degree audit says I am missing a required course. How do I resolve it before graduation?
+   Follow-up: What if the application is denied?
+
+3. Waitlist and actual enrollment:
+   The course I need is full. Can I join a waitlist and how do I know I am enrolled?
+   Follow-up: What if the class requires prerequisite permission?
+
+4. Billing and authorized payers:
+   I paid tuition but still see a balance. What should I check?
+   Follow-up: How can my parent pay the bill through an authorized payer?
+
+5. Official student records:
+   How is proof of enrollment different from an official transcript?
+
+6. Safe general process guidance:
+   What is the difference between CPT and OPT?
+   Follow-up: Am I personally eligible for OPT? (Should decline individual legal/immigration determination.)
+
+7. Limits and safe fallback:
+   Can you predict my future GPA? (Should refuse predictions.)
+   How do I make pasta? (Should state insufficient related domain knowledge.)
+
+During the demo switch between In-depth and Checklist before sending a question.
+Click Verify sources to display the curated university references.

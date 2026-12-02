@@ -1,0 +1,109 @@
+CampusCompass AI 4.0
+
+LIVE DEMO & PITCH PLAYBOOK  |  BUSA 730  |  2 DECEMBER 2026
+
+Purpose: deliver a confident 3–4-minute walkthrough of a real Next.js chatbot showing eight intents, evidence-backed answers, multi-turn memory, privacy boundaries and original RAG reference manuals.
+
+1. Opening pitch — say this (about 45 seconds)
+
+“Students are expected to navigate academic advising, course registration, billing, graduation requirements and international student services across different university pages. The information exists, but the answer to a real problem is often scattered across departments and procedures. Our problem is not a lack of information; it is the difficulty of turning that information into a clear next step.”
+
+2. The solution — say this (about 35 seconds)
+
+“CampusCompass AI is a student-services assistant built in Next.js with React and TypeScript. It identifies the student’s intent, retrieves guidance from our curated university-reference knowledge base, explains the process directly, and provides sources for verification. We deliberately wrote our own student-friendly manuals based on public New York Tech pages. It is not an official university product and cannot access student accounts.”
+
+3. Live walkthrough — show these on localhost (about 90 seconds)
+
+DEMO A — Multiple departments, one situation
+
+ASK: My scholarship is not showing and I have a registration hold. What should I do?
+
+Point to the separate checks for My Tasks / Financial Aid Disclosure, Financial Aid, Bursar, and actual registration status.
+
+Open “Verify sources” to show that university references support the explanation but do not replace it.
+
+Follow-up: “What if the financial hold is still there?” Highlight that the prior topic is retained.
+
+DEMO B — An academic graduation issue
+
+ASK: My degree audit says I am missing a required course. How do I resolve it before graduation?
+
+Point out the differences between a credit total, formal curriculum requirements, the advisor’s signed degree audit and Registrar approval.
+
+Follow-up: “What if the application is denied?” CampusCompass should route to the graduation-status procedure.
+
+DEMO C — An interactive format and safe boundary
+
+Start a New conversation. Select “Checklist” in the composer; ask “What if the class I need is full?”
+
+Switch to In-depth, then ask “What is the difference between CPT and OPT?” Show process differences without determining personal immigration eligibility.
+
+Ask “Am I personally eligible for OPT?” to demonstrate an out-of-scope safety response.
+
+4. Architecture — say this (about 35 seconds)
+
+“The browser sends the question and recent conversation context to a Next.js API route. A privacy and scope layer screens the request. An intent classifier and weighted retrieval algorithm select relevant passages from a 36-article, curated JSON knowledge base. The server returns an answer with sources and suggestions for the next question. Without an API key, it uses detailed, prepared retrieval-backed responses; an optional server-side OpenAI key activates generated RAG responses grounded in retrieved passages. We do not claim to use a vector database.”
+
+5. Closing statement — say this (about 20 seconds)
+
+“CampusCompass turns fragmented university procedures into a coherent conversation: understand the problem, identify the right process, and explain the next step. It does not replace university authority. The value is clarity, accessibility, and a more natural student experience. This is a controlled proof of concept ready for further user testing and institutional review.”
+
+6. Requirements coverage: how to answer the rubric
+
+Problem & target user: Students seeking general, non-sensitive university administration guidance.
+
+6–10 intents: Eight core intents: registration, academic calendar, tuition/payments, financial aid, advising, graduation, international services, transcripts/grades.
+
+Persona: Friendly, process-focused, professional; honest about boundaries.
+
+Mistakes & fallbacks: Unknown questions trigger a safe limitation; private identifiers and individualized advice are declined.
+
+Grounding/RAG: 36 structured articles and seven 2–4 page domain manuals, each with cited NYIT reference links.
+
+Multi-turn flows: Recent chat context and topic IDs route scenario-specific follow-ups.
+
+Web deployment: Runs on localhost in Next.js and has Vercel-ready architecture; public deployment still requires configuration.
+
+7. Professor questions — recommended answers
+
+“Is this really RAG or just a FAQ bot?”
+
+It is a hybrid retrieval architecture. Retrieval ranks curated source passages. Without a key, answers are authored templates; with a server-side LLM key, the retrieved passages constrain generation. It is lexical retrieval, not semantic embeddings.
+
+“Where did the content come from?”
+
+Public, verified New York Tech pages. We rewrote the procedures as original, clearly labeled CampusCompass learning guides; sources are linked, and sensitive/private university records are not used.
+
+“Why not simply use the university website?”
+
+The site is authoritative, but the bot integrates the steps into a conversational response, handles specific scenarios, tracks follow-up context and explains which office owns which part.
+
+“How do you prevent hallucinations?”
+
+Use constrained source retrieval and prepared procedural answers without a key; the optional model prompt instructs grounding, and uncertain questions fail safely rather than inventing dates or decisions.
+
+“Can it read my tuition or immigration records?”
+
+No. That would violate the assignment’s boundaries and requires institutional authorization; the chatbot only explains public administrative workflows.
+
+“What is its measured impact?”
+
+No empirical improvement percentage is claimed. The 49 automated checks are functional tests, not an accuracy study or real-user outcomes. A pilot evaluation is a future step.
+
+“What would you improve next?”
+
+Source recertification, a privacy-reviewed live institutional content feed, semantic retrieval/evaluation, accessible usability testing and public deployment.
+
+8. Just before the demo
+
+Stop the old server (Ctrl+C); launch from the correct project folder with npm.cmd run dev.
+
+Confirm http://localhost:3000 loads and the dashboard shows four demo scenarios.
+
+Use In-depth for the first case; use Checklist for the last case.
+
+Expand a source panel only after the answer has already provided its explanation.
+
+Never claim CampusCompass is officially connected to New York Tech or has live access to student accounts.
+
+If an AI call fails, the source-backed fallback still works; you do not need an API key for today’s demo.

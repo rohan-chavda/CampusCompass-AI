@@ -1,0 +1,110 @@
+CAMPUSCOMPASS KNOWLEDGE HANDBOOK — Registration and Enrollment
+
+Course selection, enrollment confirmation, holds, waitlists and permissions
+
+Reviewed 2026-12-02. Independent educational reference, not university policy.
+
+Do not submit private student data to the chatbot.
+
+
+## Step-by-Step Course Registration
+
+For current graduate and undergraduate students, the class-registration process has three parts: advising, clearing registration barriers, and completing enrollment. The assigned academic advisor helps choose appropriate courses and can release an advising hold. The Student Service HUB contains a My Tasks area for to-do items and holds, plus a My Registration tile for enrollment. Schedule Planner produces possible course schedules. A student should Validate Schedule to identify eligibility or enrollment conflicts, send the schedule to the shopping cart, then complete registration; placing classes in a cart alone does not demonstrate successful enrollment. Eligibility, prerequisites, available seats, and registration periods can affect the outcome. The online steps are educational, not a guarantee that a particular course will be available.
+
+Action-oriented interpretation:
+
+- Meet your academic advisor, confirm the courses you plan to take, and ask whether an advising hold needs to be released.
+
+- Sign in to the Student Service HUB and open My Tasks. Resolve outstanding holds or to-do items that could block registration.
+
+- Open My Registration → Schedule Planner. Select courses, preferred class times, and possible schedules.
+
+- Choose Validate Schedule to check whether the selected classes can be registered.
+
+University reference: https://www.nyit.edu/students/classes-schedules-and-transcripts/register/
+
+
+## Registration Holds and Blocked Enrollment
+
+A registration hold is an unresolved item that can prevent enrollment. New York Tech describes advising requirements, unpaid balances, missing admissions records, and immunization information as examples. Students can review holds and tasks in the Student Service HUB. An academic advising hold requires meeting with an assigned advisor for course planning and release; an unpaid-balance issue generally involves the Office of the Bursar. A student with a missing documentation hold should follow the specific task instructions instead of guessing which office is responsible. CampusCompass cannot remove a hold or access private student records.
+
+Action-oriented interpretation:
+
+- Open the Student Service HUB and check My Tasks, To-Do List, and registration holds.
+
+- If it says Student Must See Advisor or advising hold, book an advising appointment. Your advisor can review your planned classes and help release that hold.
+
+- If it concerns tuition or an unpaid balance, contact the Bursar after checking your account and payment-plan options.
+
+- If it concerns transcripts, admission documents, or immunization records, follow the specific missing-item instructions in the portal.
+
+University reference: https://www.nyit.edu/students/classes-schedules-and-transcripts/register/
+
+
+## Adding, Dropping, Swapping, or Withdrawing
+
+During the published add/drop period, a student may add, drop, or swap courses using the Student Service HUB, subject to course access and registration rules. A swap is a combined drop-and-add transaction, but it can change enrolled credits. If online registration fails for an exception, New York Tech provides a registration form and department approval route. A withdrawal is a distinct process during the published withdrawal period; it may result in a W on the transcript and can have implications for tuition, aid, student status, and graduation progress. The withdrawal form is completed and sent to the instructor, who forwards it to the Registrar. Students should consult the relevant academic or student-services offices before changes that could affect full-time enrollment or aid.
+
+Action-oriented interpretation:
+
+- Open the Student Service HUB, review your schedule, and check that the requested course is available.
+
+- Use the appropriate Add, Drop, or Swap option. A swap attempts to replace one class with another in one transaction.
+
+- Confirm the updated enrolled credit total and verify the new schedule.
+
+University reference: https://www.nyit.edu/students/classes-schedules-and-transcripts/manage-your-schedule/
+
+
+## Waitlisting a Full Class
+
+University registration guidance provides a waitlisting workflow for classes offering a waitlist. Students should first build a conflict-free schedule in Schedule Planner, transfer eligible classes to the shopping cart and then use available waitlist controls. A waitlist is not the same as enrollment. Students should monitor official email and their registered schedule for changes. Departmental permission or registration exception is a separate process and should not be assumed. A student should not drop a confirmed class merely because a waitlist opportunity exists without understanding the consequences. The possibility of future seats or success on a waitlist cannot be predicted.
+
+Action-oriented interpretation:
+
+- Open the Student Service HUB and find the exact course section and its enrollment status.
+
+- In Schedule Planner, build a schedule that avoids overlapping class times. Review prerequisites and other holds first.
+
+- If the section offers waitlisting, move the selected class through the shopping cart and use the available waitlist option. Not every section permits this.
+
+- Recheck your registered schedule and university email for official changes. A class appearing on a waitlist is not the same as a class appearing on your confirmed schedule.
+
+University reference: https://www.nyit.edu/academics/academic-success/advising/how-tos-and-resources/
+
+
+## Prerequisite, Permission and Consent Errors
+
+University class management distinguishes ordinary registration from exceptions requiring faculty or department authorization. A prerequisite is a course required before an advanced course. A corequisite is taken together or as otherwise specified. When the enrollment system reports a prerequisite or instructor consent issue, students should not assume it can be bypassed independently. A registration form or designated approval route may be available for some exceptions. Academic departments, chairs or authorized university personnel decide whether to approve exceptions, and the Registrar records appropriate approved actions. Students should confirm actual enrollment after any approval.
+
+Action-oriented interpretation:
+
+- Read the exact error in the Student Service HUB, then compare the section’s stated prerequisite, corequisite and consent requirements with your completed coursework.
+
+- Verify you selected the correct course section and term. Similar course numbers may belong to different programs.
+
+- Bring the course name, section, requirement shown and your intended academic plan to your advisor or the offering department. You can describe the error without posting your private record here.
+
+- Ask whether a registration exception or course permission is available. If approved, follow the department’s specified form or permission process.
+
+University reference: https://www.nyit.edu/students/classes-schedules-and-transcripts/manage-your-schedule/
+
+
+## Confirming Enrollment After Registration
+
+Course registration involves planning, validating and completing enrollment. A course in Schedule Planner or an enrollment shopping cart is not evidence that registration succeeded. A reliable verification is the registered schedule and status in the Student Service HUB. Students should check that class sections, credit totals and modes of instruction are correct. Holds, full sections and prerequisite errors can block completion. The student may need advisor or Registrar assistance for unresolved errors.
+
+Action-oriented interpretation:
+
+- Return to the enrolled/registered class schedule rather than the Schedule Planner preview.
+
+- Confirm each course’s title, section, term, meeting details and credit hours match your intended plan.
+
+- If a course is absent, check whether the registration transaction ended with an error, a waitlist status, or an unresolved hold.
+
+- If the section is full or needs permission, use the corresponding advisor or department workflow; repeatedly pressing Enroll is unlikely to clear an eligibility rule.
+
+University reference: https://www.nyit.edu/students/classes-schedules-and-transcripts/register/
+
+Safety and source governance
+The material explains general processes only. Never collect or infer student IDs, account credentials, grades, tuition details, immigration eligibility or individual approval outcomes. If the current university page disagrees with a reference here, the current institution-issued instruction controls.

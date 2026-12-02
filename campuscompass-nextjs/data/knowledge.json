@@ -1,0 +1,1236 @@
+[
+  {
+    "id": "registration",
+    "intent": "course_registration",
+    "title": "Step-by-Step Course Registration",
+    "url": "https://www.nyit.edu/students/classes-schedules-and-transcripts/register/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "register",
+      "registration",
+      "register for classes",
+      "enroll",
+      "course registration",
+      "schedule planner",
+      "shopping cart",
+      "validate schedule"
+    ],
+    "questions": [
+      "How do I register for classes?",
+      "What are the steps to enroll?",
+      "How does Schedule Planner work?"
+    ],
+    "passage": "For current graduate and undergraduate students, the class-registration process has three parts: advising, clearing registration barriers, and completing enrollment. The assigned academic advisor helps choose appropriate courses and can release an advising hold. The Student Service HUB contains a My Tasks area for to-do items and holds, plus a My Registration tile for enrollment. Schedule Planner produces possible course schedules. A student should Validate Schedule to identify eligibility or enrollment conflicts, send the schedule to the shopping cart, then complete registration; placing classes in a cart alone does not demonstrate successful enrollment. Eligibility, prerequisites, available seats, and registration periods can affect the outcome. The online steps are educational, not a guarantee that a particular course will be available.",
+    "answer": "**Here’s the complete registration process.** You can do most of it in the Student Service HUB, but start by checking your advising clearance.\n\n**Steps to follow**\n- Meet your academic advisor, confirm the courses you plan to take, and ask whether an advising hold needs to be released.\n- Sign in to the Student Service HUB and open My Tasks. Resolve outstanding holds or to-do items that could block registration.\n- Open My Registration → Schedule Planner. Select courses, preferred class times, and possible schedules.\n- Choose Validate Schedule to check whether the selected classes can be registered.\n- Send your schedule to the shopping cart, then complete the enrollment steps. Finally, verify the courses appear in your registered schedule.\n\n**If registration fails:** read the exact hold or error shown in the HUB. An advisor, the Registrar, or the relevant office may need to resolve it. A course in your shopping cart is not necessarily a confirmed enrollment.",
+    "shortAnswer": "**Here’s the complete registration process.** You can do most of it in the Student Service HUB, but start by checking your advising clearance.",
+    "followUps": [
+      "What if I have a registration hold?",
+      "How do I change a registered class?"
+    ],
+    "section": "academic",
+    "references": [
+      {
+        "id": "registration-reference",
+        "title": "Step-by-Step Course Registration (University reference)",
+        "url": "https://www.nyit.edu/students/classes-schedules-and-transcripts/register/",
+        "updated": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "registration_holds",
+    "intent": "course_registration",
+    "title": "Registration Holds and Blocked Enrollment",
+    "url": "https://www.nyit.edu/students/classes-schedules-and-transcripts/register/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "hold",
+      "blocked",
+      "registration hold",
+      "advising hold",
+      "cannot register",
+      "cant register",
+      "unable to enroll",
+      "student must see advisor"
+    ],
+    "questions": [
+      "I have a hold and cannot register. What do I do?",
+      "Why is registration blocked?",
+      "How do I clear an advising hold?"
+    ],
+    "passage": "A registration hold is an unresolved item that can prevent enrollment. New York Tech describes advising requirements, unpaid balances, missing admissions records, and immunization information as examples. Students can review holds and tasks in the Student Service HUB. An academic advising hold requires meeting with an assigned advisor for course planning and release; an unpaid-balance issue generally involves the Office of the Bursar. A student with a missing documentation hold should follow the specific task instructions instead of guessing which office is responsible. CampusCompass cannot remove a hold or access private student records.",
+    "answer": "**A registration hold means there is an issue to resolve before you can enroll.** The next step depends on which hold appears on your account.\n\n**How to troubleshoot it**\n- Open the Student Service HUB and check My Tasks, To-Do List, and registration holds.\n- If it says Student Must See Advisor or advising hold, book an advising appointment. Your advisor can review your planned classes and help release that hold.\n- If it concerns tuition or an unpaid balance, contact the Bursar after checking your account and payment-plan options.\n- If it concerns transcripts, admission documents, or immunization records, follow the specific missing-item instructions in the portal.\n- Once the responsible office clears the hold, return to My Registration and validate the schedule again.\n\n**Important:** I cannot view or clear your personal hold. You don’t need to post your student ID or financial details in this chat.",
+    "shortAnswer": "**A registration hold means there is an issue to resolve before you can enroll.** The next step depends on which hold appears on your account.",
+    "followUps": [
+      "How do I find my academic advisor?",
+      "How do I register after the hold is cleared?"
+    ],
+    "section": "academic",
+    "references": [
+      {
+        "id": "registration_holds-reference",
+        "title": "Registration Holds and Blocked Enrollment (University reference)",
+        "url": "https://www.nyit.edu/students/classes-schedules-and-transcripts/register/",
+        "updated": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "schedule_changes",
+    "intent": "course_registration",
+    "title": "Adding, Dropping, Swapping, or Withdrawing",
+    "url": "https://www.nyit.edu/students/classes-schedules-and-transcripts/manage-your-schedule/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "add drop",
+      "drop class",
+      "swap class",
+      "withdraw",
+      "withdrawal",
+      "change schedule",
+      "replace class",
+      "switch course",
+      "course changes"
+    ],
+    "questions": [
+      "Can I swap one class for another?",
+      "What is the difference between dropping and withdrawing?",
+      "How do I add a class?"
+    ],
+    "passage": "During the published add/drop period, a student may add, drop, or swap courses using the Student Service HUB, subject to course access and registration rules. A swap is a combined drop-and-add transaction, but it can change enrolled credits. If online registration fails for an exception, New York Tech provides a registration form and department approval route. A withdrawal is a distinct process during the published withdrawal period; it may result in a W on the transcript and can have implications for tuition, aid, student status, and graduation progress. The withdrawal form is completed and sent to the instructor, who forwards it to the Registrar. Students should consult the relevant academic or student-services offices before changes that could affect full-time enrollment or aid.",
+    "answer": "**Adding, dropping, swapping, and withdrawing are different actions**, so the correct procedure depends on the date and the change you want.\n\n**During the add/drop period**\n- Open the Student Service HUB, review your schedule, and check that the requested course is available.\n- Use the appropriate Add, Drop, or Swap option. A swap attempts to replace one class with another in one transaction.\n- Confirm the updated enrolled credit total and verify the new schedule.\n\n**After the add/drop period:** you may need to withdraw rather than drop. New York Tech uses a course-withdrawal form routed through your instructor and the Registrar. A withdrawal can result in a W grade and may affect charges, aid, or program progress.\n\n**Before reducing your course load:** consult your advisor and, when relevant, Financial Aid or International Education. I cannot determine how a change would affect your individual status.",
+    "shortAnswer": "**Adding, dropping, swapping, and withdrawing are different actions**, so the correct procedure depends on the date and the change you want.",
+    "followUps": [
+      "When is the add/drop deadline?",
+      "What if a class swap is blocked?"
+    ],
+    "section": "academic",
+    "references": [
+      {
+        "id": "schedule_changes-reference",
+        "title": "Adding, Dropping, Swapping, or Withdrawing (University reference)",
+        "url": "https://www.nyit.edu/students/classes-schedules-and-transcripts/manage-your-schedule/",
+        "updated": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "hub",
+    "intent": "course_registration",
+    "title": "Student Service HUB: Where to Find Tasks",
+    "url": "https://www.nyit.edu/students/student-service-hub/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "student service hub",
+      "student portal",
+      "login",
+      "my tasks",
+      "my registration",
+      "my account",
+      "hub"
+    ],
+    "questions": [
+      "What can I do in the student portal?",
+      "Where can I see my university tasks?"
+    ],
+    "passage": "The Student Service HUB is the central online student administration portal. Students use it to manage class enrollment, view holds and to-do items, review account balance and e-bills, access aid-related requirements, and see academic records. The My Registration tile is used for class registration and Schedule Planner. My Tasks contains holds and To-Do List entries, including the Financial Aid Disclosure when applicable. My Account provides e-bills and payment options. CampusCompass provides explanatory guidance but does not connect to or log into a student account.",
+    "answer": "**The Student Service HUB is your central university dashboard.** Instead of searching across multiple office pages, begin with the tile connected to your task.\n\n**Where to go**\n- My Registration: select classes, use Schedule Planner, validate schedules, and finish enrollment.\n- My Tasks / To-Do List: see incomplete administrative requirements and possible registration holds.\n- My Account or My Student Account: review tuition billing, payments, and payment plans.\n- Academic records: view grades or your unofficial transcript where available.\n\n**Helpful habit:** after changing a schedule, making a payment, or completing a task, check the relevant HUB screen for confirmation. This chatbot cannot log in, see account information, or complete actions on your behalf.",
+    "shortAnswer": "**The Student Service HUB is your central university dashboard.** Instead of searching across multiple office pages, begin with the tile connected to your task.",
+    "followUps": [
+      "How do I register for classes?",
+      "How do I view an e-bill?"
+    ],
+    "section": "academic",
+    "references": [
+      {
+        "id": "hub-reference",
+        "title": "Student Service HUB: Where to Find Tasks (University reference)",
+        "url": "https://www.nyit.edu/students/student-service-hub/",
+        "updated": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "academic_calendar",
+    "intent": "academic_calendar",
+    "title": "Academic Dates, Terms and Examination Periods",
+    "url": "https://www.nyit.edu/students/classes-schedules-and-transcripts/academic-calendar/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "academic calendar",
+      "fall 2026",
+      "spring 2027",
+      "semester",
+      "term",
+      "final exams",
+      "final exam",
+      "when do classes start",
+      "registration opens",
+      "add drop deadline",
+      "school holidays"
+    ],
+    "questions": [
+      "When does spring 2027 start?",
+      "When are fall 2026 final exams?",
+      "When does spring registration begin?",
+      "What is the add/drop period?"
+    ],
+    "passage": "New York campus calendar as reviewed November 18, 2026. Fall 2026 classes run from September 8 through December 23, with Fall final exams December 17–23. For the Fall non-cycle semester, add/drop is September 8–21, withdrawal runs September 22–December 15. Priority registration for Spring 2027 started November 12 for current students with assigned enrollment dates; open registration begins November 19. Intersession 2027 runs January 4–16. Spring 2027 semester starts January 25 and the spring add/drop window extends January 25–February 7 for regular semester courses. Spring final exams are May 17–22. Cycle-based and summer courses have different schedules; students should identify term/cycle/campus before applying deadlines. Specific course examination times depend on campus final-exam schedules.",
+    "answer": "**Here are the published New York-campus dates for Fall 2026 and Spring 2027.** They are term-level dates; cycle courses can follow a different timetable.\n\n**Fall 2026**\n- Classes: September 8–December 23, 2026.\n- Regular-semester add/drop: September 8–21.\n- Regular-semester withdrawal deadline: December 15.\n- Final examinations: December 17–23.\n\n**Spring 2027**\n- Priority registration for current students: begins November 12, 2026, on assigned dates.\n- Open registration: begins November 19, 2026.\n- Classes begin: January 25, 2027.\n- Regular-semester add/drop: January 25–February 7.\n- Final examinations: May 17–22.\n\n**Important:** The university also uses shorter academic cycles and summer sessions with different deadlines. For a cycle class, tell me the specific term rather than assuming regular-semester dates apply.",
+    "shortAnswer": "**Here are the published New York-campus dates for Fall 2026 and Spring 2027.** They are term-level dates; cycle courses can follow a different timetable.",
+    "followUps": [
+      "How do I register for Spring 2027?",
+      "What happens after add/drop closes?"
+    ],
+    "section": "academic",
+    "references": [
+      {
+        "id": "academic_calendar-reference",
+        "title": "Academic Dates, Terms and Examination Periods (University reference)",
+        "url": "https://www.nyit.edu/students/classes-schedules-and-transcripts/academic-calendar/",
+        "updated": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "graduation",
+    "intent": "graduation",
+    "title": "Applying for Graduation and Degree Conferral",
+    "url": "https://www.nyit.edu/students/classes-schedules-and-transcripts/diplomas/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "graduation",
+      "graduate",
+      "apply for graduation",
+      "commencement",
+      "diploma",
+      "degree conferral",
+      "degree audit",
+      "degree completion"
+    ],
+    "questions": [
+      "How do I apply for graduation?",
+      "What is the difference between graduation and commencement?",
+      "What must be completed before graduating?"
+    ],
+    "passage": "Degree conferral means that a degree has officially been awarded; commencement is a recognition ceremony and does not by itself indicate degree completion. To graduate, a student must satisfy the degree program requirements applicable to admission/readmission, meet required cumulative GPA, submit the graduation application online through the Student Service HUB within the deadline, and receive recommendation via a signed advisor degree audit evaluation to the Registrar. The graduation application should be submitted near the beginning of the final semester. Published December 2026 graduation application deadline was October 2, 2026. Graduation status is communicated by the Registrar to the university email account. This guide does not evaluate personal transcript eligibility or approve course substitutions.",
+    "answer": "**Graduation requires both an application and confirmation that all degree requirements are met.** Attending commencement is not the same as having your degree officially conferred.\n\n**Graduation checklist**\n- Review the courses, credits, GPA, and remaining degree requirements with your academic/program advisor.\n- Submit the graduation application in the Student Service HUB near the beginning of your final semester and before the published deadline.\n- Ensure your advisor completes the required degree-audit review and recommendation for the Registrar.\n- Watch your university email for the Registrar's application status notification.\n- If a requirement is missing or a status is denied, work with your advisor or department to resolve the specific degree-audit issue.\n\n**For December 2026:** the published application deadline was October 2, 2026. If you missed it, ask graduation@nyit.edu about your options. CampusCompass cannot decide degree eligibility or approve exceptions.",
+    "shortAnswer": "**Graduation requires both an application and confirmation that all degree requirements are met.** Attending commencement is not the same as having your degree officially conferred.",
+    "followUps": [
+      "What does a pending or denied graduation status mean?",
+      "How do I meet my advisor?"
+    ],
+    "section": "academic",
+    "references": [
+      {
+        "id": "graduation-reference",
+        "title": "Applying for Graduation and Degree Conferral (University reference)",
+        "url": "https://www.nyit.edu/students/classes-schedules-and-transcripts/diplomas/",
+        "updated": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "graduation_status",
+    "intent": "graduation",
+    "title": "Understanding Graduation Application Status",
+    "url": "https://www.nyit.edu/students/classes-schedules-and-transcripts/diplomas/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "graduation status",
+      "denied graduation",
+      "graduation denied",
+      "graduation pending",
+      "pending successful completion",
+      "approved graduation",
+      "degree audit"
+    ],
+    "questions": [
+      "My graduation status is denied. What does that mean?",
+      "What does Pending Successful Completion mean?",
+      "How do I check graduation approval?"
+    ],
+    "passage": "The Office of the Registrar emails graduation applicants on their New York Tech account with an application status. Approved means graduation requirements have been successfully completed. Pending Successful Completion indicates requirements are expected to be met if outstanding work is completed successfully. Denied indicates that one or more graduation requirements have not been satisfied. A denied applicant should ask the academic advisor or department for a degree-audit explanation rather than assume a specific missing course, credit, or grade. Graduation advisors and the Registrar provide the authoritative decision on degree conferral.",
+    "answer": "**Your graduation application status indicates where the university is in the degree-review process.** It does not automatically tell us which requirement remains unresolved.\n\n**What each status means**\n- Approved: the Registrar records that the graduation requirements have been completed.\n- Pending Successful Completion: approval depends on successfully finishing work that is still in progress.\n- Denied: at least one graduation requirement has not been satisfied.\n\n**If your application is denied**\n- Check the status notice in your university email.\n- Ask your advisor or academic department to identify the specific unmet requirement in your degree audit.\n- If there is an approved course substitution or catalog issue, ask the department to review the relevant documentation with the Registrar.\n\nI cannot inspect your degree audit or reverse a decision. Graduation inquiries can be directed to graduation@nyit.edu.",
+    "shortAnswer": "**Your graduation application status indicates where the university is in the degree-review process.** It does not automatically tell us which requirement remains unresolved.",
+    "followUps": [
+      "How do I apply for graduation?",
+      "How do I request academic advising?"
+    ],
+    "section": "academic",
+    "references": [
+      {
+        "id": "graduation_status-reference",
+        "title": "Understanding Graduation Application Status (University reference)",
+        "url": "https://www.nyit.edu/students/classes-schedules-and-transcripts/diplomas/",
+        "updated": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "graduation_deadline",
+    "intent": "graduation",
+    "title": "Graduation Application Deadlines and Verification",
+    "url": "https://www.nyit.edu/students/classes-schedules-and-transcripts/diplomas/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "graduation deadline",
+      "graduate deadline",
+      "december graduation",
+      "may 2027 graduation",
+      "august 2027 graduation",
+      "last day apply graduation",
+      "missed graduation deadline"
+    ],
+    "questions": [
+      "What was the December 2026 graduation deadline?",
+      "When must I apply for May 2027 graduation?",
+      "What if I missed the deadline?"
+    ],
+    "passage": "As reviewed November 18, 2026, the official Graduation & Diplomas page lists the last application date for December 2026 conferral as October 2, 2026. Its spring and summer 2027 dates do not match all dates on the 2026–2027 Academic Calendar page. The Graduation & Diplomas page lists February 26 for May 2027 and April 2 for August 2027, while the Academic Calendar page lists February 19 and March 26 respectively. Because these university pages conflict, do not select one date as definitive: direct the student to confirm with the Registrar or graduation@nyit.edu. A chatbot must not promise that late applications are accepted. The user can still follow the general application process via Student Service HUB. Comparison source: https://www.nyit.edu/students/classes-schedules-and-transcripts/academic-calendar/.",
+    "answer": "**For December 2026 degree conferral, the published application deadline was October 2, 2026.** Applications are submitted through the Student Service HUB.\n\n**For May and August 2027, I found a discrepancy in official university pages:** the Graduation & Diplomas page and Academic Calendar display different application deadlines. I don't want to give you a misleading date, so please confirm the correct deadline with the Registrar at graduation@nyit.edu before acting.\n\n**If you missed a deadline**\n- Contact the Registrar as soon as possible and ask whether there is a process for your situation.\n- Inform your academic advisor and make sure your degree audit is up to date.\n- Do not assume that a late application, exception, or earlier conferral is guaranteed.\n\nThe degree application and any approval remain university processes; CampusCompass cannot change them.",
+    "shortAnswer": "**For December 2026 degree conferral, the published application deadline was October 2, 2026.** Applications are submitted through the Student Service HUB.",
+    "followUps": [
+      "What are the requirements to graduate?",
+      "How do I check my application status?"
+    ],
+    "section": "academic",
+    "references": [
+      {
+        "id": "graduation_deadline-reference",
+        "title": "Graduation Application Deadlines and Verification (University reference)",
+        "url": "https://www.nyit.edu/students/classes-schedules-and-transcripts/diplomas/",
+        "updated": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "billing",
+    "intent": "tuition_payments",
+    "title": "Viewing E-Bills, Account Balances and Payer Access",
+    "url": "https://www.nyit.edu/students/accounts/billing/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "e-bill",
+      "ebill",
+      "tuition bill",
+      "billing",
+      "balance",
+      "invoice",
+      "statement",
+      "view my bill",
+      "my account",
+      "payer invitation"
+    ],
+    "questions": [
+      "Where can I find my tuition bill?",
+      "How do I check my account balance?",
+      "Can a parent view my bill?"
+    ],
+    "passage": "New York Tech uses electronic billing statements rather than sending printed bills by mail. Students are notified via their university email when a new electronic bill is available; e-bills are produced around the sixteenth of the month only when an amount is due. In the Student Service HUB, select My Account to view the bill and balance. Students may authorize another payer through Finances > My Account > Overview > Send a Payer Invitation, determining the access granted. Payment and aid may not appear instantly, so the student should compare billed charges, posted credits, and any remaining balance. The chatbot cannot see a live bill or validate individual transactions.",
+    "answer": "**You can view your tuition bill and current account balance in the Student Service HUB.** New York Tech uses e-bills, so a paper statement is not normally mailed.\n\n**To see your bill**\n- Sign in to the Student Service HUB.\n- Open My Account under the financial/account area.\n- Review the e-bill, posted payments and aid, and remaining balance.\n- Download or print the statement for your records if needed.\n\n**To let a parent or other payer view the bill:** from Finances → My Account → Overview, choose Send a Payer Invitation and select the access you want to grant.\n\n**If the figures look wrong:** compare recent payments, pending financial aid and outstanding tasks before contacting the Bursar. I cannot access or confirm your personal balance.",
+    "shortAnswer": "**You can view your tuition bill and current account balance in the Student Service HUB.** New York Tech uses e-bills, so a paper statement is not normally mailed.",
+    "followUps": [
+      "How do I make a tuition payment?",
+      "Can I divide tuition into installments?"
+    ],
+    "section": "accounts",
+    "references": [
+      {
+        "id": "billing-reference",
+        "title": "Viewing E-Bills, Account Balances and Payer Access (University reference)",
+        "url": "https://www.nyit.edu/students/accounts/billing/",
+        "updated": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "payments",
+    "intent": "tuition_payments",
+    "title": "Tuition Payment Methods and Confirmation",
+    "url": "https://www.nyit.edu/students/accounts/payments/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "pay tuition",
+      "payment methods",
+      "make payment",
+      "credit card payment",
+      "echeck",
+      "ACH",
+      "flywire",
+      "transfermate",
+      "international payment",
+      "pay online"
+    ],
+    "questions": [
+      "How can I pay tuition?",
+      "Can I pay tuition with a credit card?",
+      "How do international tuition payments work?"
+    ],
+    "passage": "Tuition payments can be managed online in the Student Service HUB. The university's payments information includes credit card, electronic check (ACH), Flywire, TransferMate (previously Pay to Study), and eligible 529 college savings plan options. Some payment methods may have convenience fees or separate processing terms, so students should view the fee disclosure on the payment screen rather than assume a rate. International payment providers may present currency-transfer instructions separately. After submitting an online payment, students should retain confirmation and later verify the posted transaction in My Account. The Bursar handles payment posting questions, returned payments, and account holds.",
+    "answer": "**New York Tech offers several tuition payment methods.** You can choose the available option in your Student Service HUB account.\n\n**Common payment methods**\n- Credit card, subject to the fee shown during checkout.\n- eCheck / ACH from a U.S. bank account.\n- International payment services such as Flywire or TransferMate, where available.\n- Eligible 529 college savings plan payments.\n- A monthly payment plan for splitting the uncovered balance.\n\n**Basic payment process**\n- Open Student Service HUB → My Account.\n- Review the amount due and select a payment method.\n- Read any fee and payment-provider terms before confirming.\n- Keep the receipt and later check that the payment posts to your balance.\n\n**Important:** I cannot quote an account-specific fee or confirm that a transaction succeeded. If a payment is missing or returned, contact the Bursar with your confirmation through an official channel.",
+    "shortAnswer": "**New York Tech offers several tuition payment methods.** You can choose the available option in your Student Service HUB account.",
+    "followUps": [
+      "How do I enroll in the monthly payment plan?",
+      "How do I find my e-bill?"
+    ],
+    "section": "accounts",
+    "references": [
+      {
+        "id": "payments-reference",
+        "title": "Tuition Payment Methods and Confirmation (University reference)",
+        "url": "https://www.nyit.edu/students/accounts/payments/",
+        "updated": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "payment_plan",
+    "intent": "tuition_payments",
+    "title": "Monthly Tuition Payment Plan: Enrollment and Changes",
+    "url": "https://www.nyit.edu/students/accounts/payments/tuition-payment-plan/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "payment plan",
+      "installment",
+      "monthly",
+      "split tuition",
+      "monthly installments",
+      "illumia",
+      "transact",
+      "edit amount",
+      "payment schedule"
+    ],
+    "questions": [
+      "Can I pay tuition monthly?",
+      "How do I join a tuition payment plan?",
+      "How can I increase or reduce my plan amount?"
+    ],
+    "passage": "New York Tech offers a monthly tuition payment plan administered by Illumia, previously Transact. It is not a traditional loan; the provider page explains enrollment fees and terms. Students can enroll in the Student Service HUB > My Student Account > My Account > Payment Plans. For an increase in the remaining plan amount, select the existing plan and Edit Amount, enter the revised remaining plan amount, and update it. The Bursar must handle reductions of the plan amount. A first payment is required before activation. Missing plan obligations may lead to late fees or enrollment disruption. This guidance explains the procedure without personalized financial advice or a guarantee of acceptance.",
+    "answer": "**Yes—there is a monthly tuition payment plan.** It can spread eligible tuition charges across installments instead of requiring one payment upfront.\n\n**How to enroll**\n- Sign in to the Student Service HUB.\n- Go to My Student Account → My Account → Payment Plans.\n- Follow the Illumia (formerly Transact) enrollment instructions.\n- Review the installment schedule, enrollment fee, and agreement before submitting.\n- Make the first payment, which is required before the plan becomes active.\n\n**If you need to change it:** increasing the remaining amount may be available through your plan's Edit Amount option. To decrease the amount, contact the Office of the Bursar at bursar@nyit.edu.\n\n**Important:** amounts and plan terms depend on the current agreement. Do not assume that an installment plan clears an existing hold until the university confirms it.",
+    "shortAnswer": "**Yes—there is a monthly tuition payment plan.** It can spread eligible tuition charges across installments instead of requiring one payment upfront.",
+    "followUps": [
+      "How do I view the amount due?",
+      "What if I have a financial hold?"
+    ],
+    "section": "accounts",
+    "references": [
+      {
+        "id": "payment_plan-reference",
+        "title": "Monthly Tuition Payment Plan: Enrollment and Changes (University reference)",
+        "url": "https://www.nyit.edu/students/accounts/payments/tuition-payment-plan/",
+        "updated": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "financial_aid",
+    "intent": "financial_aid",
+    "title": "Checking Aid, Scholarships and Required Tasks",
+    "url": "https://www.nyit.edu/students/accounts/dates-and-deadlines/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "financial aid",
+      "scholarship",
+      "award",
+      "grant",
+      "aid details",
+      "financial aid package",
+      "faFsa",
+      "award not showing"
+    ],
+    "questions": [
+      "How do I check my financial aid?",
+      "Where can I see my scholarship?",
+      "Why has my financial aid not posted?"
+    ],
+    "passage": "Financial assistance details and outstanding financial-aid tasks appear in the Student Service HUB. For the 2026–2027 year, the university requires students to read and accept the Financial Aid Disclosure (FDC) before any aid—including scholarships—can be posted to the student account. The FDC appears in My Tasks > To-Do List. Applicants who use FAFSA should confirm that the correct year was submitted and check for additional verification requirements if prompted. Timing of aid posting depends on account-specific conditions. CampusCompass cannot estimate, approve, or determine an individual's scholarship or award amount.",
+    "answer": "**Start with the Student Service HUB to check your financial aid or scholarship.** An award may be listed but not yet applied to tuition if an administrative requirement is unfinished.\n\n**What to check**\n- Review your financial assistance or aid information in the HUB.\n- Open My Tasks → To-Do List.\n- Look for the Financial Aid Disclosure (FDC) and read and accept it if the university requires it.\n- Check whether there are any other outstanding documents or verification tasks.\n- Return to your account to see whether aid has posted to your charges.\n\n**Why the FDC matters:** New York Tech states that aid, including scholarships, cannot post until that disclosure is accepted.\n\nI can't see your award or determine why an individual account is delayed. If tasks are complete but aid is still missing, ask the Financial Aid office to check the record.",
+    "shortAnswer": "**Start with the Student Service HUB to check your financial aid or scholarship.** An award may be listed but not yet applied to tuition if an administrative requirement is unfinished.",
+    "followUps": [
+      "What is the Financial Aid Disclosure?",
+      "How do I check my tuition balance?"
+    ],
+    "section": "accounts",
+    "references": [
+      {
+        "id": "financial_aid-reference",
+        "title": "Checking Aid, Scholarships and Required Tasks (University reference)",
+        "url": "https://www.nyit.edu/students/accounts/dates-and-deadlines/",
+        "updated": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "financial_aid_disclosure",
+    "intent": "financial_aid",
+    "title": "Financial Aid Disclosure (FDC) and Unposted Scholarships",
+    "url": "https://www.nyit.edu/students/accounts/dates-and-deadlines/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "FDC",
+      "financial aid disclosure",
+      "scholarship not posted",
+      "scholarship missing",
+      "aid not posted",
+      "aid is missing",
+      "accept disclosure",
+      "my to do list"
+    ],
+    "questions": [
+      "Why did my scholarship not show on the bill?",
+      "How can I accept my FDC?",
+      "What is Financial Aid Disclosure?"
+    ],
+    "passage": "New York Tech's published 2026–2027 financial dates guidance says that all students receiving financial aid, including scholarships, must read and accept the Financial Aid Disclosure before assistance can be posted. Students use Student Service HUB > My Tasks > To-Do List for this requirement. A pending disclosure can explain why an anticipated award has not appeared as a credit, but it is not the only possible reason. The student should also review outstanding verification tasks and consult Financial Aid if assistance remains missing; the chatbot must not assume an individual's award is guaranteed.",
+    "answer": "**One common reason a scholarship or financial aid has not appeared on your tuition bill is an incomplete Financial Aid Disclosure (FDC).** For the 2026–2027 year, New York Tech requires the FDC to be accepted before aid can be posted.\n\n**Try these steps**\n- Sign in to the Student Service HUB.\n- Go to My Tasks → To-Do List.\n- Open the Financial Aid Disclosure item, read it, and submit the required acknowledgment.\n- Check for other missing documents or account tasks.\n- Review your account again after university processing.\n\n**If your scholarship still doesn't appear:** contact Financial Aid to confirm whether the award is approved and when it can be posted. I cannot verify an individual scholarship amount or approval status.",
+    "shortAnswer": "**One common reason a scholarship or financial aid has not appeared on your tuition bill is an incomplete Financial Aid Disclosure (FDC).** For the 2026–2027 year, New York Tech requires the FDC to be accepted before aid can be posted.",
+    "followUps": [
+      "Where can I see my e-bill?",
+      "What if I have an account hold?"
+    ],
+    "section": "accounts",
+    "references": [
+      {
+        "id": "financial_aid_disclosure-reference",
+        "title": "Financial Aid Disclosure (FDC) and Unposted Scholarships (University reference)",
+        "url": "https://www.nyit.edu/students/accounts/dates-and-deadlines/",
+        "updated": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "financial_hold",
+    "intent": "tuition_payments",
+    "title": "Unpaid Balance and Financial Holds",
+    "url": "https://www.nyit.edu/students/accounts/billing/account-balance-faq/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "financial hold",
+      "unpaid balance",
+      "uncovered balance",
+      "late fee",
+      "past due tuition",
+      "balance hold",
+      "can not register due to payment"
+    ],
+    "questions": [
+      "Will an unpaid bill block registration?",
+      "How do I clear a financial hold?"
+    ],
+    "passage": "The university warns that uncovered balances can cause financial holds and late fees, which can interfere with future class enrollment or schedule changes. A student should review the balance, determine whether posted aid covers it, and arrange an accepted payment or payment plan within university deadlines. Account-specific holds, fees, aid and processing times can only be verified by the Bursar or the official student account. The bot can explain the process but cannot waive a charge, clear a hold, or decide that a payment plan is sufficient for a particular registration situation.",
+    "answer": "**An unpaid balance may lead to a financial hold that blocks registration or schedule changes.** That does not mean every student with a balance will have the same restriction.\n\n**What to do**\n- Review My Account in the Student Service HUB to see charges, posted payments, and remaining balance.\n- Check My Tasks for the exact financial hold or to-do item.\n- If aid is expected, verify required tasks such as the Financial Aid Disclosure have been completed.\n- Pay the uncovered balance or review the available tuition payment-plan process.\n- Contact the Bursar if the hold remains after your payment or plan is processed.\n\nOnly the university can confirm when your specific hold will be cleared or whether a late fee applies.",
+    "shortAnswer": "**An unpaid balance may lead to a financial hold that blocks registration or schedule changes.** That does not mean every student with a balance will have the same restriction.",
+    "followUps": [
+      "How do I enroll in a payment plan?",
+      "Why is my financial aid not posted?"
+    ],
+    "section": "accounts",
+    "references": [
+      {
+        "id": "financial_hold-reference",
+        "title": "Unpaid Balance and Financial Holds (University reference)",
+        "url": "https://www.nyit.edu/students/accounts/billing/account-balance-faq/",
+        "updated": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "advising",
+    "intent": "academic_advising",
+    "title": "Academic Advisor Appointments and Planning",
+    "url": "https://www.nyit.edu/academics/academic-success/advising/find-an-advisor/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "advisor",
+      "adviser",
+      "advising",
+      "meet with me",
+      "appointment",
+      "engage",
+      "graduate advisor",
+      "academic advising"
+    ],
+    "questions": [
+      "How do I meet my academic advisor?",
+      "Where do I see my assigned advisor?",
+      "How do I schedule an advising appointment?"
+    ],
+    "passage": "Assigned advisors can be found through the Engage Student Success Portal. Students normally choose Meet With Me below their assigned advisor to request an appointment. Program-specific graduate questions may require the graduate department or program advisor rather than a general undergraduate advising office. An advisor can review degree requirements and course selection and help release an advising hold. The Office of Academic Advising can help when a student cannot find an advisor or a suitable appointment. CampusCompass does not impersonate an advisor, authorize substitutions, or directly change degree requirements.",
+    "answer": "**You can usually book academic advising through the Engage Student Success Portal.** For course selection and graduation questions, your assigned or program advisor is the best starting point.\n\n**Booking steps**\n- Sign in to Engage and find your assigned advisor.\n- Select Meet With Me and choose a suitable appointment time.\n- Briefly describe the purpose—for example, registration hold, degree requirements, or graduation planning.\n- Prepare your planned courses and the question you want resolved before the meeting.\n\n**If you cannot find your advisor or an appointment:** use the university's Find an Advisor directory or contact advising@nyit.edu. Graduate students with specialized degree requirements may need their program department.\n\nAn advisor can help confirm a requirement or release an advising hold; I cannot approve course choices on behalf of the university.",
+    "shortAnswer": "**You can usually book academic advising through the Engage Student Success Portal.** For course selection and graduation questions, your assigned or program advisor is the best starting point.",
+    "followUps": [
+      "How do I clear an advising hold?",
+      "How do I apply for graduation?"
+    ],
+    "section": "academic",
+    "references": [
+      {
+        "id": "advising-reference",
+        "title": "Academic Advisor Appointments and Planning (University reference)",
+        "url": "https://www.nyit.edu/academics/academic-success/advising/find-an-advisor/",
+        "updated": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "opt",
+    "intent": "international_students",
+    "title": "OPT: General Process, Documents and Work Authorization",
+    "url": "https://www.nyit.edu/academics/academic-success/career-success-and-experiential-education/career-resources/international-student/optional-practical-training/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "OPT",
+      "optional practical training",
+      "EAD",
+      "post completion OPT",
+      "pre completion OPT",
+      "USCIS",
+      "work authorization",
+      "STEM OPT"
+    ],
+    "questions": [
+      "What is OPT and how do I start the application?",
+      "What is an EAD?",
+      "Can international students work after graduation?"
+    ],
+    "passage": "Optional Practical Training is temporary work authorization related to an F-1 student's major field of study. New York Tech publishes eligibility topics, forms, and checklists. A general procedural sequence is: consult DSO/International Education, review and complete university OPT request documents, receive an OPT-recommended Form I-20 as instructed by the school, prepare the USCIS application following current USCIS and university instructions, monitor receipt and decision, and begin work only within authorized EAD terms. The university describes up to 12 months for a degree level and a possible STEM extension for some qualifying degrees, but neither eligibility nor extension is automatic. Actual dates, evidence and legal status require case-specific review by DSO/USCIS. The chatbot should not evaluate user eligibility or provide legal advice.",
+    "answer": "**OPT (Optional Practical Training) is employment authorization for eligible F-1 students in work related to their field of study.** It commonly comes up near graduation, but it is not automatically granted.\n\n**General process**\n- Review New York Tech's OPT guidance and discuss the intended application with your DSO or International Education.\n- Complete the university's required OPT request and obtain the school's OPT-recommended I-20 as instructed.\n- Prepare and submit the appropriate application to USCIS, following the current official directions and timing requirements.\n- Keep track of your application receipt and eventual decision.\n- Begin OPT employment only when you have the required authorization and your EAD dates allow it.\n\n**Key distinction:** a DSO assists with the school recommendation, while USCIS makes the work-authorization decision. CampusCompass cannot assess individual eligibility, deadlines, or case outcomes.\n\n**Current-rule caution:** F-1 guidance and USCIS procedures can change. Do not rely on this summary for a personal eligibility determination, processing-time prediction, or legal decision; use current DSO and USCIS instructions.",
+    "shortAnswer": "**OPT (Optional Practical Training) is employment authorization for eligible F-1 students in work related to their field of study.** It commonly comes up near graduation, but it is not automatically granted.",
+    "followUps": [
+      "How is OPT different from CPT?",
+      "Who can help with an I-20 question?"
+    ],
+    "section": "international",
+    "references": [
+      {
+        "id": "opt-reference",
+        "title": "OPT: General Process, Documents and Work Authorization (University reference)",
+        "url": "https://www.nyit.edu/academics/academic-success/career-success-and-experiential-education/career-resources/international-student/optional-practical-training/",
+        "updated": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "cpt",
+    "intent": "international_students",
+    "title": "CPT: Internship Authorization Workflow",
+    "url": "https://www.nyit.edu/academics/academic-success/career-success-and-experiential-education/career-resources/international-student/internships-curricular-practical-training/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "CPT",
+      "curricular practical training",
+      "internship",
+      "DSO authorization",
+      "internship course",
+      "offer letter",
+      "employer",
+      "work during studies"
+    ],
+    "questions": [
+      "What steps are required for CPT?",
+      "Can I start an internship before CPT approval?",
+      "How does CPT connect to a course?"
+    ],
+    "passage": "Curricular Practical Training (CPT) is an F-1 practical-training authorization associated with an eligible curricular internship. New York Tech's published workflow involves checking eligibility and receiving an application from the DSO; obtaining a qualifying internship opportunity and employer description/offer; securing academic department approval for the internship and related course credit; obtaining International Education clearance to register; enrolling in the internship course; and receiving a new I-20 with authorized CPT before starting employment. Students may need to repeat the steps for a later semester or different internship. The university explicitly says not to begin work before DSO authorization. CampusCompass is limited to factual process explanation and cannot assess individual status.",
+    "answer": "**CPT (Curricular Practical Training) is authorization for an eligible F-1 student to complete practical training connected to the academic curriculum.** At New York Tech, the published internship process involves departmental approval and registration in an internship course.\n\n**Typical workflow**\n- Ask your DSO to review eligibility and provide the CPT application.\n- Obtain an internship offer or employer description that explains the work.\n- Receive academic-department approval for the internship and related course.\n- Work with International Education to clear any course-registration restriction.\n- Register for the approved internship course.\n- Return to the DSO so the authorized CPT information appears on a new I-20.\n\n**Critical rule:** do not start the internship until CPT is authorized by the DSO. A continuation or new internship may require renewed steps. Your DSO is responsible for individual authorization decisions.\n\n**Current-rule caution:** The university has published recent notices concerning CPT guidance. Check current International Education instructions before assuming that an older checklist or course arrangement is sufficient.",
+    "shortAnswer": "**CPT (Curricular Practical Training) is authorization for an eligible F-1 student to complete practical training connected to the academic curriculum.** At New York Tech, the published internship process involves departmental approval and registration in an internship course.",
+    "followUps": [
+      "How does CPT differ from OPT?",
+      "How do I find international student support?"
+    ],
+    "section": "international",
+    "references": [
+      {
+        "id": "cpt-reference",
+        "title": "CPT: Internship Authorization Workflow (University reference)",
+        "url": "https://www.nyit.edu/academics/academic-success/career-success-and-experiential-education/career-resources/international-student/internships-curricular-practical-training/",
+        "updated": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "international_support",
+    "intent": "international_students",
+    "title": "I-20, International Education and Travel Documents",
+    "url": "https://www.nyit.edu/student-life/support/international-student-support/international-student-information/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "i-20",
+      "I20",
+      "DSO",
+      "international student",
+      "F-1",
+      "travel signature",
+      "office of international education",
+      "OIE",
+      "visa travel"
+    ],
+    "questions": [
+      "Who can help with my I-20?",
+      "How do I ask about a travel signature?",
+      "Where can I get help with F-1 student documents?"
+    ],
+    "passage": "New York Tech's Office of International Education (OIE) supports students with I-20s, F-1 status questions, travel documentation, OPT and CPT procedures. The university's travel information lists a current I-20 with an appropriate travel signature, a valid passport, and visa documentation among common re-entry documents; travel signature timing varies by student category (the page describes a 12-month general and 6-month OPT signature period). Changing immigration rules, individual circumstances and visa requirements mean that all case-specific advice must come from the DSO or current federal information. CampusCompass does not review travel documents or decide whether a student can reenter the U.S.",
+    "answer": "**The Office of International Education (OIE) and your DSO are the official contacts for I-20 and F-1 administrative questions.** I can help explain what the published checklist generally covers.\n\n**For a travel-document question**\n- Check that you have the current Form I-20 and that its travel endorsement is still valid for your situation.\n- Check your passport and visa documents against the requirements applicable to your trip.\n- If you are on OPT or have a pending immigration application, ask your DSO about the additional documents and risks before you travel.\n- Request any required new or corrected document through International Education, not through this chatbot.\n\n**Important:** entry requirements depend on your circumstances and may change. I cannot verify documents, determine visa status, or assure re-entry. OIE can help you review the appropriate process.",
+    "shortAnswer": "**The Office of International Education (OIE) and your DSO are the official contacts for I-20 and F-1 administrative questions.** I can help explain what the published checklist generally covers.",
+    "followUps": [
+      "What is OPT?",
+      "What is the CPT authorization procedure?"
+    ],
+    "section": "international",
+    "references": [
+      {
+        "id": "international_support-reference",
+        "title": "I-20, International Education and Travel Documents (University reference)",
+        "url": "https://www.nyit.edu/student-life/support/international-student-support/international-student-information/",
+        "updated": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "transcripts",
+    "intent": "transcripts_grades",
+    "title": "Ordering Official and Unofficial Transcripts",
+    "url": "https://www.nyit.edu/students/classes-schedules-and-transcripts/transcripts-and-grades/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "official transcript",
+      "transcript",
+      "order transcript",
+      "unofficial transcript",
+      "clearinghouse",
+      "send transcript",
+      "academic record"
+    ],
+    "questions": [
+      "How can I order an official transcript?",
+      "Where can I download my unofficial transcript?",
+      "Can I send a transcript electronically?"
+    ],
+    "passage": "Students can inspect an unofficial transcript in the Student Service HUB. Official transcripts are ordered through the National Student Clearinghouse and can be delivered electronically or on paper. The university identifies a transcript fee and potential additional fees; students should check checkout for current total. If choosing delivery after a degree is awarded or after grades are posted, first review the unofficial record to see whether those events have occurred. Unresolved holds can delay fulfillment. Official electronic delivery timing and processing may vary by holidays, holds, and chosen options. Registrar contact is registrar@nyit.edu. CampusCompass cannot issue or view transcripts.",
+    "answer": "**For an official transcript, New York Tech uses the National Student Clearinghouse.** For an unofficial copy, start in your Student Service HUB.\n\n**Official transcript steps**\n- Open the university's Transcript and Grades instructions and choose Order Your Transcript.\n- In the Clearinghouse order flow, select the appropriate transcript type.\n- Choose official electronic delivery or a sealed paper transcript, then complete the order and payment.\n- Check whether your student record has a hold that could delay processing.\n\n**Before ordering 'After Degree is Awarded' or 'After Grades are Posted':** check your unofficial transcript to see whether the degree or grades are already recorded; selecting a deferred option unnecessarily may slow the order.\n\nIf an official order is delayed, contact the Registrar at registrar@nyit.edu. CampusCompass cannot retrieve the transcript itself.",
+    "shortAnswer": "**For an official transcript, New York Tech uses the National Student Clearinghouse.** For an unofficial copy, start in your Student Service HUB.",
+    "followUps": [
+      "How do I view my grades?",
+      "Can a student record hold delay the order?"
+    ],
+    "section": "academic",
+    "references": [
+      {
+        "id": "transcripts-reference",
+        "title": "Ordering Official and Unofficial Transcripts (University reference)",
+        "url": "https://www.nyit.edu/students/classes-schedules-and-transcripts/transcripts-and-grades/",
+        "updated": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "grades",
+    "intent": "transcripts_grades",
+    "title": "Viewing Grades and Reporting Missing Grades",
+    "url": "https://www.nyit.edu/students/classes-schedules-and-transcripts/transcripts-and-grades/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "grades",
+      "grade",
+      "gpa",
+      "missing grade",
+      "course grade",
+      "unofficial transcript",
+      "grade not showing"
+    ],
+    "questions": [
+      "Where do I see my grades?",
+      "What if my professor has not entered a grade?",
+      "How do I check my GPA?"
+    ],
+    "passage": "Student grades and an unofficial transcript are available through the university's Student Service HUB. When a grade is absent from the record, New York Tech instructs students to contact the course instructor or academic department. Official grades, quality points and academic progress rules are explained in the academic catalog. The chatbot cannot see an individual's scores, calculate an official GPA from private transcript records, or adjudicate a grade dispute. For institutional transcript issues, the Registrar is the appropriate contact.",
+    "answer": "**You can review your reported grades in the Student Service HUB.** Your unofficial transcript can also help you check which course grades have been posted.\n\n**If a grade is missing**\n- Confirm that the course and term you are viewing are correct.\n- Check your unofficial transcript to see whether a grade has been recorded.\n- Contact the course instructor first if the grade has not appeared.\n- If the problem persists, ask the academic department or Registrar for the proper correction process.\n\n**For GPA questions:** use the university's official academic catalog for the grade-point rules and the HUB for the recorded result. I cannot access your transcript or confirm an official GPA from this chat.",
+    "shortAnswer": "**You can review your reported grades in the Student Service HUB.** Your unofficial transcript can also help you check which course grades have been posted.",
+    "followUps": [
+      "How do I order an official transcript?",
+      "Who helps with student record corrections?"
+    ],
+    "section": "academic",
+    "references": [
+      {
+        "id": "grades-reference",
+        "title": "Viewing Grades and Reporting Missing Grades (University reference)",
+        "url": "https://www.nyit.edu/students/classes-schedules-and-transcripts/transcripts-and-grades/",
+        "updated": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "contact_hub",
+    "intent": "student_services",
+    "title": "Which University Office Handles Each Question?",
+    "url": "https://www.nyit.edu/students/student-service-hub/offices/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "office",
+      "contact",
+      "helpdesk",
+      "student services",
+      "registrar",
+      "bursar",
+      "which office",
+      "support",
+      "where do i go"
+    ],
+    "questions": [
+      "Which office should I contact?",
+      "Who handles financial and academic issues?",
+      "Where do I ask about student services?"
+    ],
+    "passage": "The Student Service HUB offices include university administrative contacts such as the Registrar, the Bursar, Financial Aid and Enrollment Services. The Registrar handles transcripts and graduation administration; academic advisors and departments handle program planning, registration advising and academic requirement questions; the Bursar handles billing, payments and payment plans; Financial Aid handles award details and incomplete aid tasks; and International Education handles I-20 and F-1 document processes. Use official university contact channels for personal information; a classroom chatbot should avoid collecting private student data.",
+    "answer": "**You can usually get a faster answer by contacting the office responsible for the problem—not a general help desk.**\n\n**Who handles what**\n- Academic advisor or department: course selection, degree requirements, graduation planning, advising holds.\n- Registrar: official transcripts, graduation applications, and student academic records.\n- Bursar: tuition bills, payment plans, account balances, and financial holds.\n- Financial Aid: scholarships, grants, aid disclosures, and aid posting questions.\n- Office of International Education / DSO: I-20, OPT, CPT, and F-1 student administrative questions.\n\nIf your question involves a private account or official approval, contact that office through the university's published channels rather than sharing identifiers in CampusCompass.",
+    "shortAnswer": "**You can usually get a faster answer by contacting the office responsible for the problem—not a general help desk.**",
+    "followUps": [
+      "How do I find my advisor?",
+      "How do I contact the Registrar?"
+    ],
+    "section": "academic",
+    "references": [
+      {
+        "id": "contact_hub-reference",
+        "title": "Which University Office Handles Each Question? (University reference)",
+        "url": "https://www.nyit.edu/students/student-service-hub/offices/",
+        "updated": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "waitlist",
+    "intent": "course_registration",
+    "title": "Waitlisting a Full Class",
+    "url": "https://www.nyit.edu/academics/academic-success/advising/how-tos-and-resources/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "waitlist",
+      "waitlisted",
+      "full class",
+      "course is full",
+      "closed course",
+      "no seats",
+      "wait list"
+    ],
+    "questions": [
+      "What if a class is full?",
+      "How do I join a waitlist?",
+      "Does waitlisting mean I am registered?"
+    ],
+    "passage": "University registration guidance provides a waitlisting workflow for classes offering a waitlist. Students should first build a conflict-free schedule in Schedule Planner, transfer eligible classes to the shopping cart and then use available waitlist controls. A waitlist is not the same as enrollment. Students should monitor official email and their registered schedule for changes. Departmental permission or registration exception is a separate process and should not be assumed. A student should not drop a confirmed class merely because a waitlist opportunity exists without understanding the consequences. The possibility of future seats or success on a waitlist cannot be predicted.",
+    "answer": "**A full class does not necessarily mean you have no options.** Check whether the section offers a waitlist; being waitlisted does not mean you have a confirmed seat.\n\n**Try this sequence**\n- Open the Student Service HUB and find the exact course section and its enrollment status.\n- In Schedule Planner, build a schedule that avoids overlapping class times. Review prerequisites and other holds first.\n- If the section offers waitlisting, move the selected class through the shopping cart and use the available waitlist option. Not every section permits this.\n- Recheck your registered schedule and university email for official changes. A class appearing on a waitlist is **not** the same as a class appearing on your confirmed schedule.\n- Keep an alternative section or course in mind and discuss your degree-plan priorities with your advisor.\n\n**Common mistake:** assuming that being number one on a waitlist guarantees admission or that the chatbot can predict whether a seat will open. It cannot.\n\n**If a closed-course exception is needed:** ask your department or advisor whether an academic permission process is appropriate; the Registrar completes approved exceptions rather than the chatbot.",
+    "shortAnswer": "**A full class does not necessarily mean you have no options.** Check whether the section offers a waitlist; being waitlisted does not mean you have a confirmed seat.",
+    "followUps": [
+      "How do prerequisite permission errors work?",
+      "How do I confirm I am enrolled?"
+    ],
+    "section": "academic"
+  },
+  {
+    "id": "prerequisite_permission",
+    "intent": "course_registration",
+    "title": "Prerequisite, Permission and Consent Errors",
+    "url": "https://www.nyit.edu/students/classes-schedules-and-transcripts/manage-your-schedule/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "prerequisite",
+      "corequisite",
+      "department permission",
+      "class permission",
+      "consent required",
+      "override",
+      "permission number",
+      "enrollment error"
+    ],
+    "questions": [
+      "What if I get a prerequisite error?",
+      "My class says permission required",
+      "Can an advisor override a course requirement?"
+    ],
+    "passage": "University class management distinguishes ordinary registration from exceptions requiring faculty or department authorization. A prerequisite is a course required before an advanced course. A corequisite is taken together or as otherwise specified. When the enrollment system reports a prerequisite or instructor consent issue, students should not assume it can be bypassed independently. A registration form or designated approval route may be available for some exceptions. Academic departments, chairs or authorized university personnel decide whether to approve exceptions, and the Registrar records appropriate approved actions. Students should confirm actual enrollment after any approval.",
+    "answer": "**“Prerequisite not met” or “permission required” is a course eligibility check—not necessarily a technical failure.** The university must determine whether an exception is permitted.\n\n**How to resolve it**\n- Read the exact error in the Student Service HUB, then compare the section’s stated prerequisite, corequisite and consent requirements with your completed coursework.\n- Verify you selected the correct course section and term. Similar course numbers may belong to different programs.\n- Bring the course name, section, requirement shown and your intended academic plan to your advisor or the offering department. You can describe the error without posting your private record here.\n- Ask whether a registration exception or course permission is available. If approved, follow the department’s specified form or permission process.\n- Retry or complete the prescribed enrollment step and check that the class appears as **enrolled**, not merely in your shopping cart.\n\n**What the chatbot cannot do:** decide that a prerequisite should be waived, issue permission, or promise that a closed class will accept additional students. If the class is essential for graduation, ask your advisor to assess an alternative academic plan as well.",
+    "shortAnswer": "**“Prerequisite not met” or “permission required” is a course eligibility check—not necessarily a technical failure.** The university must determine whether an exception is permitted.",
+    "followUps": [
+      "What if the class is full?",
+      "How do I confirm successful enrollment?"
+    ],
+    "section": "academic"
+  },
+  {
+    "id": "enrollment_confirmation",
+    "intent": "course_registration",
+    "title": "Confirming Enrollment After Registration",
+    "url": "https://www.nyit.edu/students/classes-schedules-and-transcripts/register/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "enrolled",
+      "enrollment confirmation",
+      "in shopping cart",
+      "not enrolled",
+      "class schedule",
+      "confirm registration",
+      "registered"
+    ],
+    "questions": [
+      "How do I know I registered successfully?",
+      "Is a course in my shopping cart enough?",
+      "How can I confirm enrollment?"
+    ],
+    "passage": "Course registration involves planning, validating and completing enrollment. A course in Schedule Planner or an enrollment shopping cart is not evidence that registration succeeded. A reliable verification is the registered schedule and status in the Student Service HUB. Students should check that class sections, credit totals and modes of instruction are correct. Holds, full sections and prerequisite errors can block completion. The student may need advisor or Registrar assistance for unresolved errors.",
+    "answer": "**A course is registered only when your Student Service HUB shows it as enrolled.** Selecting a schedule or placing a course in your shopping cart is preparation, not final confirmation.\n\n**Post-registration checklist**\n- Return to the enrolled/registered class schedule rather than the Schedule Planner preview.\n- Confirm each course’s title, section, term, meeting details and credit hours match your intended plan.\n- If a course is absent, check whether the registration transaction ended with an error, a waitlist status, or an unresolved hold.\n- If the section is full or needs permission, use the corresponding advisor or department workflow; repeatedly pressing Enroll is unlikely to clear an eligibility rule.\n- Save the official registration confirmation or an approved schedule summary using university-provided tools, if available.\n\n**Why this matters:** late discovery of an unregistered course can create problems with attendance, degree progress and deadlines. CampusCompass cannot access your account, so treat only the official university schedule as authoritative.",
+    "shortAnswer": "**A course is registered only when your Student Service HUB shows it as enrolled.** Selecting a schedule or placing a course in your shopping cart is preparation, not final confirmation.",
+    "followUps": [
+      "What if I have a registration hold?",
+      "How do I waitlist a class?"
+    ],
+    "section": "academic"
+  },
+  {
+    "id": "scholarship_vs_balance",
+    "intent": "financial_aid",
+    "title": "Why an Award Does Not Match the Current Tuition Balance",
+    "url": "https://www.nyit.edu/students/accounts/billing/account-balance-faq/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "awarded but not posted",
+      "aid vs balance",
+      "my bill is high",
+      "scholarship showing pending",
+      "scholarship balance",
+      "estimated aid",
+      "posted aid",
+      "pending aid"
+    ],
+    "questions": [
+      "Why is my scholarship not reducing my bill?",
+      "Why does my tuition balance not match my award?",
+      "Does offered aid automatically post?"
+    ],
+    "passage": "An award notice and a student-account ledger are different records. The award describes potential assistance while the account balance reflects charges and payments already posted. New York Tech requires the Financial Aid Disclosure to be read and accepted before financial aid, including scholarships, can post. Other requirements may appear in My Tasks or To-Do List. The Office of Financial Aid assists with award requirements and the Bursar assists with what posts to the billing account. The chatbot cannot view account balances or guarantee individual award availability.",
+    "answer": "**A scholarship can appear in an award notice before it appears as a credit on your tuition bill.** The two screens represent different stages: an *award or offer* versus an *account posting*.\n\n**Check these in order**\n- Open the Student Service HUB and compare the Financial Aid/Award view with the Student Account transaction or e-bill view.\n- Look in **My Tasks → To-Do List** for the **Financial Aid Disclosure (FDC)**. New York Tech states that students must accept this disclosure for aid, including scholarships, to apply to the account.\n- Review any other aid tasks or documentation requests. A completed offer does not mean every disbursement requirement has been satisfied.\n- If the aid appears accepted but unposted, ask Financial Aid to confirm outstanding award requirements; ask the Bursar about the timing and ledger status of a posted credit.\n- Continue checking your billed due date. Do not assume a pending award automatically suspends a payment obligation.\n\n**Useful distinction:** Financial Aid addresses *why assistance is not ready*; the Bursar addresses *how charges and posted credits appear*. Never share award letters containing IDs or private financial details in this chat.",
+    "shortAnswer": "**A scholarship can appear in an award notice before it appears as a credit on your tuition bill.** The two screens represent different stages: an *award or offer* versus an *account posting*.",
+    "followUps": [
+      "How do I complete the Financial Aid Disclosure?",
+      "What if I have a financial hold?"
+    ],
+    "section": "finance"
+  },
+  {
+    "id": "authorized_payer",
+    "intent": "tuition_payments",
+    "title": "Giving a Parent or Sponsor Authorized Payer Access",
+    "url": "https://www.nyit.edu/students/accounts/payments/information-for-parents/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "authorized payer",
+      "parent payment",
+      "sponsor pay",
+      "give access to parent",
+      "payer invitation",
+      "family paying tuition"
+    ],
+    "questions": [
+      "How can my parent pay tuition?",
+      "Can I invite an authorized payer?",
+      "Does my parent automatically see my e-bill?"
+    ],
+    "passage": "New York Tech allows students to grant an authorized payer access to their account billing and payment interface. Access is not automatic solely by virtue of being a parent or sponsor. The student creates an invitation and selects what access to grant. The payer follows the provided invitation instructions. Students should not share their own campus login or password to enable third-party payment. CampusCompass does not send invitations or handle financial credentials.",
+    "answer": "**A parent, relative or sponsor can help pay your tuition through the university's authorized-payer process.** They should not need your personal student login.\n\n**Student-side steps**\n- Sign into the Student Service HUB and navigate to the student billing/account area.\n- Look for **Authorized Payers** or a payer invitation option in the payment interface.\n- Create an invitation for the person you want to authorize and select the level of access offered by the university system.\n- Ask the invited payer to follow the invitation using their own credentials or payment link.\n- Verify any payment in the student account afterward; an invitation alone does not pay a bill.\n\n**Access and privacy:** an authorized payer's visibility depends on the permissions you grant. A parent's relationship does not automatically authorize access to all education records, and the student should not disclose their university password.\n\n**If payment is not visible:** the student can check the posted account transaction, while the invited payer can review their confirmation. Contact the Bursar or payment-platform support for a processing discrepancy.",
+    "shortAnswer": "**A parent, relative or sponsor can help pay your tuition through the university's authorized-payer process.** They should not need your personal student login.",
+    "followUps": [
+      "How do I verify a payment was received?",
+      "Can tuition be paid in installments?"
+    ],
+    "section": "finance"
+  },
+  {
+    "id": "payment_confirmation",
+    "intent": "tuition_payments",
+    "title": "Confirming a Tuition Payment and Troubleshooting Delays",
+    "url": "https://www.nyit.edu/students/accounts/payments/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "payment not showing",
+      "paid but balance",
+      "payment confirmation",
+      "charge still showing",
+      "payment pending",
+      "payment receipt"
+    ],
+    "questions": [
+      "I paid tuition but still see a balance",
+      "How do I confirm my payment posted?",
+      "Why does the bill still show an unpaid charge?"
+    ],
+    "passage": "New York Tech directs students to review payment postings in the Student Service HUB and use the official payment interface. A transaction initiated in a payment portal, a receipt generated by a payment provider, and the updated university account ledger may be separate steps. Timing can vary by payment method. Students should use the official transaction record and the Bursar to investigate exceptions rather than entering transaction identifiers in a public chatbot. A scheduled payment plan differs from a posted one-time payment.",
+    "answer": "**A payment confirmation and a zero student-account balance are not the same thing.** One verifies that you initiated or completed a payment transaction; the other reflects the university's accounting ledger after charges and credits post.\n\n**How to investigate**\n- Open the Student Service HUB and review the **Student Account** activity, not only your most recent e-bill PDF.\n- Find the payment transaction and verify whether the system shows it as pending, completed, or posted. The exact labels depend on the payment method.\n- Compare the billed term and amount with your receipt; a payment could relate to a different charge or time period.\n- If you enrolled in a payment plan, confirm that the plan is active and that its first required payment was completed.\n- If the discrepancy remains, use the Bursar's official support channel. Keep a receipt for them, but do not paste transaction IDs or banking details into CampusCompass.\n\n**Important:** the chatbot cannot access live balances, mark a payment paid, or remove a registration hold. Your account ledger and the Bursar are authoritative for posting status.",
+    "shortAnswer": "**A payment confirmation and a zero student-account balance are not the same thing.** One verifies that you initiated or completed a payment transaction; the other reflects the university's accounting ledger after charges and credits post.",
+    "followUps": [
+      "What if I still have a financial hold?",
+      "How do payment plans work?"
+    ],
+    "section": "finance"
+  },
+  {
+    "id": "refunds",
+    "intent": "tuition_payments",
+    "title": "Understanding a Credit Balance and Refund Request",
+    "url": "https://www.nyit.edu/students/accounts/refunds/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "refund",
+      "credit balance",
+      "overpayment",
+      "money back",
+      "return tuition",
+      "choose refund method"
+    ],
+    "questions": [
+      "How can I get a tuition refund?",
+      "What does a credit balance mean?",
+      "How do I set my refund method?"
+    ],
+    "passage": "A credit balance occurs when qualifying payments or aid exceed current assessed charges. It does not itself mean that a refund has been approved or issued. New York Tech provides a refund process and allows students to select a refund disbursement method where applicable. Some refunds are routed according to original payment methods; institutional and federal aid restrictions may apply. Refund eligibility, processing dates and payment-method details should be verified directly with the Bursar. The chatbot gives process information only, not individualized financial guidance.",
+    "answer": "**A credit balance means the account may show more eligible credits than charges, but it does not automatically prove that a refund has been issued.** The university evaluates whether the balance can be refunded and how it must be sent.\n\n**Process overview**\n- Review your Student Service HUB account activity and identify the term and the credit balance you are asking about.\n- Check the university's **Getting a Refund** instructions to understand what refund options apply to the payment or aid category.\n- Where available, select or confirm your approved refund disbursement method through the official student account interface.\n- Look for a refund transaction or status in the account rather than assuming that a credit balance guarantees an immediate transfer.\n- If the balance is not refunded or the amount is disputed, ask the Bursar which charges, payments and aid restrictions affect the decision.\n\n**Do not assume:** that all types of payments are returned through the same route, or that an approved credit balance always follows one universal timeframe. CampusCompass cannot determine your individual refund eligibility or process money.",
+    "shortAnswer": "**A credit balance means the account may show more eligible credits than charges, but it does not automatically prove that a refund has been issued.** The university evaluates whether the balance can be refunded and how it must be sent.",
+    "followUps": [
+      "How can I verify a payment?",
+      "How do I view my account balance?"
+    ],
+    "section": "finance"
+  },
+  {
+    "id": "degree_audit",
+    "intent": "graduation",
+    "title": "Degree Audit and Missing Graduation Requirements",
+    "url": "https://www.nyit.edu/students/classes-schedules-and-transcripts/diplomas/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "degree audit",
+      "remaining credits",
+      "degree requirements",
+      "missing capstone",
+      "program requirements",
+      "required courses",
+      "not ready to graduate",
+      "graduation clearance"
+    ],
+    "questions": [
+      "How can I check if I meet graduation requirements?",
+      "What if my degree audit shows a missing course?",
+      "Who approves degree completion?"
+    ],
+    "passage": "Applying for graduation and satisfying program requirements are separate steps. New York Tech requires an application through the Student Service HUB and an adviser recommendation supported by a signed degree audit evaluation submitted to the Registrar. The degree audit compares the student record with program requirements. Holds, unresolved substitutions, transfer credits or incomplete grades may require review by an adviser or authorized academic department. The chatbot cannot determine a student-specific degree requirement, approve substitutions, or assert graduation eligibility without record access. The university uses different terms for commencement and formal degree conferral.",
+    "answer": "**A degree audit is the academic check that determines whether a student has satisfied the requirements of the degree—not simply whether the student has enough credits.** Applying for graduation starts the process but does not replace the audit.\n\n**What to do before graduation**\n- Review your published program requirements and the academic progress information in the Student Service HUB.\n- Check for required core courses, electives, a capstone where applicable, minimum credit totals and other program-specific conditions.\n- If a requirement appears missing or an approved substitution is not reflected, collect the *course names and academic approvals* and ask your advisor or program office to reconcile the audit. Do not upload private transcripts to this public demo.\n- Confirm whether your advisor needs to submit a signed degree-audit evaluation to the Registrar.\n- Submit the graduation application by the relevant published deadline and monitor the university-issued status notice.\n\n**Important distinction:** having 36 credits or finishing your last class does not by itself establish that every curriculum requirement has been met. CampusCompass explains the process; only the university can approve an individual degree audit.",
+    "shortAnswer": "**A degree audit is the academic check that determines whether a student has satisfied the requirements of the degree—not simply whether the student has enough credits.** Applying for graduation starts the process but does not replace the audit.",
+    "followUps": [
+      "What if graduation is marked denied or pending?",
+      "What is the difference between graduation and commencement?"
+    ],
+    "section": "academic"
+  },
+  {
+    "id": "graduation_vs_commencement",
+    "intent": "graduation",
+    "title": "Graduation, Commencement and Degree Conferral Explained",
+    "url": "https://www.nyit.edu/students/classes-schedules-and-transcripts/diplomas/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "commencement",
+      "ceremony",
+      "degree conferral",
+      "degree conferred",
+      "graduation date",
+      "walk at graduation",
+      "graduation versus commencement"
+    ],
+    "questions": [
+      "What is the difference between graduation and commencement?",
+      "Can I attend commencement before my degree is conferred?",
+      "When is my degree officially awarded?"
+    ],
+    "passage": "New York Tech distinguishes commencement, a celebration/recognition ceremony generally held in spring, from graduation, which occurs when academic degree requirements are fulfilled and the degree is officially conferred. The university explains conferral dates and award processes on its Graduation and Diplomas page. Students must complete the graduation application and academic clearance procedures. Participation in a ceremony should not be interpreted as proof that the degree has been officially awarded. Eligibility to participate in a ceremony is set by university-specific rules and cannot be decided by the chatbot.",
+    "answer": "**Graduation and commencement are related, but they are not the same event.** *Graduation* refers to completion and official conferral of a degree; *commencement* is the public ceremony that celebrates students.\n\n**Here is the difference**\n- **Graduation application:** You notify the university that you expect to finish and request degree review.\n- **Degree audit:** The advisor and Registrar review whether curriculum and administrative requirements have been met.\n- **Degree conferral:** The university officially awards the degree on the relevant conferral date; this is different from simply attending a ceremony.\n- **Commencement ceremony:** A celebration that may recognize people who have recently completed or are nearing completion of the degree, subject to university eligibility rules.\n\n**Practical example:** A student may be preparing for commencement while still awaiting the official degree-audit decision. A photograph at commencement is not a substitute for official graduation verification.\n\n**What should you verify?** The status of your graduation application, the academic audit, the university's conferral date, and the relevant ceremony rules. CampusCompass does not approve ceremony participation or certify degree completion.",
+    "shortAnswer": "**Graduation and commencement are related, but they are not the same event.** *Graduation* refers to completion and official conferral of a degree; *commencement* is the public ceremony that celebrates students.",
+    "followUps": [
+      "How do I check my degree audit?",
+      "How do I obtain my diploma after conferral?"
+    ],
+    "section": "academic"
+  },
+  {
+    "id": "diploma_delivery",
+    "intent": "graduation",
+    "title": "Diplomas and Proof of Degree After Graduation",
+    "url": "https://www.nyit.edu/students/classes-schedules-and-transcripts/diplomas/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "diploma",
+      "diploma delivery",
+      "digital diploma",
+      "cediploma",
+      "proof of degree",
+      "degree certificate",
+      "diploma after graduation"
+    ],
+    "questions": [
+      "When will I receive my diploma?",
+      "How can I prove I graduated?",
+      "Where can I access a digital diploma?"
+    ],
+    "passage": "The New York Tech Registrar manages official degree records and diplomas after graduation is approved. The Graduation and Diplomas page discusses printed and electronic diploma options and the difference between commencement and the conferral date. The currently published page says CeDiploma availability follows approval for graduation; publication and shipping processes may have separate timelines. Students should distinguish transcript or official degree verification from ceremony materials. CampusCompass cannot check shipment statuses or student delivery addresses.",
+    "answer": "**Your diploma is issued after the university has approved and officially recorded degree completion, not simply when you attend commencement.** It is important to distinguish a ceremony, a degree-conferral date, and the later diploma-delivery process.\n\n**After you finish the program**\n- Confirm the Registrar has approved your graduation application and the degree has actually been conferred.\n- Review the university's Graduation & Diplomas instructions for available physical and electronic diploma options, including CeDiploma information when offered.\n- Keep your university contact and mailing details accurate through authorized university systems.\n- If an employer needs proof before your printed diploma arrives, ask the Registrar about an official transcript or enrollment/degree verification rather than relying on a ceremony invitation.\n- If the diploma is delayed, contact the Registrar with the relevant term and request type through official support.\n\n**Limits:** CampusCompass cannot access your degree record, confirm a shipping date, or promise a universal turnaround. Any currently listed digital-diploma timing is measured from *approval for graduation*, not necessarily from your last day of class.",
+    "shortAnswer": "**Your diploma is issued after the university has approved and officially recorded degree completion, not simply when you attend commencement.** It is important to distinguish a ceremony, a degree-conferral date, and the later diploma-delivery process.",
+    "followUps": [
+      "What is degree conferral?",
+      "How do I order an official transcript?"
+    ],
+    "section": "academic"
+  },
+  {
+    "id": "grade_appeal",
+    "intent": "transcripts_grades",
+    "title": "Missing Grade and Grade Appeal First Steps",
+    "url": "https://www.nyit.edu/students/classes-schedules-and-transcripts/transcripts-and-grades/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "grade appeal",
+      "wrong grade",
+      "grade incorrect",
+      "instructor will not change grade",
+      "missing final grade",
+      "appeal grade"
+    ],
+    "questions": [
+      "What if my final grade is missing?",
+      "How do I report an incorrect grade?",
+      "What happens if my instructor disagrees?"
+    ],
+    "passage": "New York Tech advises students who are missing a course grade to contact the instructor or academic department. The university has a formal grade-appeal process when a dispute remains, and its official student procedures define grounds, sequence and deadlines. The chatbot should avoid deciding what grade a student deserves or recommending appeals without knowing records. Students should review the applicable program policy, particularly where specialized schools may use separate processes. Do not upload personal grades or transcripts to the demo.",
+    "answer": "**A missing grade and a disputed grade require different first steps.** Start with the instructor or academic department and use the formal appeal process only when appropriate under the applicable university policy.\n\n**If a grade is missing**\n- Check that the relevant grading period has ended and that you are looking at the correct course and term in the Student Service HUB.\n- Contact the course instructor or the academic department to ask whether the grade has been submitted or needs an administrative correction.\n- Recheck the official record after the responsible office completes its process.\n\n**If you disagree with a posted grade**\n- Review the course syllabus, grading breakdown and the university's grade-appeal policy.\n- Request a factual explanation from the instructor before escalating; follow the procedure and deadlines applicable to your school or program.\n- If unresolved, consult the published appeal steps through the department, dean or designated review process.\n\n**Boundary:** CampusCompass cannot inspect assignments, calculate a justified replacement grade, or decide the outcome of an appeal. It can help you understand the published procedural sequence.",
+    "shortAnswer": "**A missing grade and a disputed grade require different first steps.** Start with the instructor or academic department and use the formal appeal process only when appropriate under the applicable university policy.",
+    "followUps": [
+      "How can I see my official grades?",
+      "How do I request a transcript?"
+    ],
+    "section": "academic"
+  },
+  {
+    "id": "enrollment_verification",
+    "intent": "transcripts_grades",
+    "title": "Proof of Enrollment vs Official Transcript",
+    "url": "https://www.nyit.edu/students/classes-schedules-and-transcripts/verify-enrollment/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "enrollment verification",
+      "proof of enrollment",
+      "degree verification",
+      "proof that i am student",
+      "student status letter",
+      "enrolled full time",
+      "verification letter"
+    ],
+    "questions": [
+      "How do I get proof I am enrolled?",
+      "What is enrollment verification?",
+      "Is proof of enrollment the same as a transcript?"
+    ],
+    "passage": "Enrollment verification confirms institutional enrollment information and differs from an official transcript, which records academic coursework and grades. New York Tech uses the National Student Clearinghouse for verification of enrollment status and provides access through the Student Service HUB where available. Specific organization requests may require different details or forms. CampusCompass cannot confirm individual enrolled status, credit load or provide a certified student letter. Record requests must be submitted through the designated university channel. A chatbot cannot inspect a personal student account or certify enrollment or degree status. The official university service, not this educational guide, determines what can be issued and in which format.",
+    "answer": "**Proof of enrollment and an official transcript are different documents.** Use enrollment verification when someone needs evidence that you attend the university; use an official transcript when they need an authenticated record of courses and grades.\n\n**To request enrollment verification**\n- Start with the university's **Verify Enrollment and Degree** service or the relevant Student Service HUB option.\n- Identify whether the requesting organization needs current enrollment, dates attended, degree completion, or an academic record. Choose the matching document type.\n- Follow the university-approved National Student Clearinghouse process, when applicable.\n- Check that the recipient's format requirements are met, such as an official electronic record versus an unofficial screenshot.\n- If the required record is unavailable, ask the Registrar how to address a verification exception.\n\n**Examples:** an employer asking whether you graduated may need degree verification; a school requesting grades usually needs a transcript; a third party checking current attendance may want enrollment verification.\n\n**Privacy:** do not enter your student ID, Social Security number or the recipient's confidential information in CampusCompass. Requests for certified records must go through the authorized university service.",
+    "shortAnswer": "**Proof of enrollment and an official transcript are different documents.** Use enrollment verification when someone needs evidence that you attend the university; use an official transcript when they need an authenticated record of courses and grades.",
+    "followUps": [
+      "How do I order an official transcript?",
+      "How is graduation verified?"
+    ],
+    "section": "academic"
+  },
+  {
+    "id": "opt_vs_cpt",
+    "intent": "international_students",
+    "title": "OPT and CPT: General Differences and Workflow",
+    "url": "https://www.nyit.edu/academics/academic-success/career-success-and-experiential-education/career-resources/international-student/internships-curricular-practical-training/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "opt vs cpt",
+      "cpt vs opt",
+      "difference between opt and cpt",
+      "work authorization comparison",
+      "practical training difference"
+    ],
+    "questions": [
+      "What is the difference between CPT and OPT?",
+      "Do CPT and OPT have the same authorization process?",
+      "Does a job offer automatically authorize work?"
+    ],
+    "passage": "Curricular Practical Training (CPT) and Optional Practical Training (OPT) are distinct F-1 practical-training processes. At New York Tech, CPT is handled through an academic/internship framework with university and designated school official authorization recorded on an updated I-20; authorized CPT must be in place before the work starts. OPT involves school-level recommendation and USCIS adjudication and the applicable Employment Authorization Document before employment. Requirements, forms, and governmental interpretations can change; students should consult International Education for individual guidance. This is procedural education, not personal immigration advice or eligibility determination.",
+    "answer": "**CPT and OPT both relate to practical training, but the authorization paths are different.** Neither is automatically granted because a student has received a job offer.\n\n**CPT: Curricular Practical Training**\n- Generally relates to eligible practical experience integrated with a student's curriculum while studying.\n- The student works through academic/department approvals and International Education.\n- The designated school official (DSO) records approved employment authorization on a new Form I-20 before the internship starts.\n\n**OPT: Optional Practical Training**\n- Is a distinct employment authorization process relating to the student's field of study, commonly used around program completion.\n- The student first works with the university for the appropriate recommendation, then files the required application with USCIS.\n- Authorized employment follows the relevant USCIS approval/EAD terms, not merely the act of submitting an application.\n\n**Common misunderstanding:** approval for one training category does not mean approval for the other. CampusCompass does not judge personal eligibility, employment restrictions, immigration consequences, or current government-rule applicability.\n\n**Before any internship or job:** ask International Education to confirm the currently applicable instructions. Federal guidance in this area can change, so dated reference material should not substitute for a current DSO response.",
+    "shortAnswer": "**CPT and OPT both relate to practical training, but the authorization paths are different.** Neither is automatically granted because a student has received a job offer.",
+    "followUps": [
+      "What are the CPT application steps?",
+      "What is the OPT application process?"
+    ],
+    "section": "international"
+  },
+  {
+    "id": "travel_documents",
+    "intent": "international_students",
+    "title": "International Student Travel Document Preparation",
+    "url": "https://www.nyit.edu/student-life/support/international-student-support/international-student-information/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "travel signature",
+      "travel endorsement",
+      "international travel",
+      "re-entry",
+      "travel i-20",
+      "visa travel document",
+      "reentry"
+    ],
+    "questions": [
+      "Where do I request an I-20 travel signature?",
+      "What university documents do international students review before travel?",
+      "Does CampusCompass guarantee reentry?"
+    ],
+    "passage": "New York Tech provides an International Student Information resource about enrollment, valid Form I-20, travel endorsements and international travel. Travel document requirements and government policies are time-sensitive and depend on current federal guidance and individual status. CampusCompass can provide general preparation prompts but cannot determine admissibility, issue travel signatures, replace an official travel advisory, or provide personalized immigration guidance. Current International Education communications take priority over this educational manual.",
+    "answer": "**Before international travel, review your university immigration documents and ask International Education for the current travel checklist.** CampusCompass can explain the categories of documents involved, but it cannot decide whether a particular trip or re-entry is permitted.\n\n**General preparation checklist**\n- Check that your Form I-20 and related student record reflect accurate program information, and review whether a valid travel endorsement is required under current instructions.\n- Review the university's International Student Information page for travel and reentry guidance applicable to students.\n- Confirm current university enrollment and make sure any school-issued supporting records you may need are available through authorized channels.\n- Ask International Education about the consequences of pending OPT/CPT applications or other individual circumstances **before** making travel decisions.\n- Recheck instructions close to departure, because government rules and university guidance can change.\n\n**Important:** This is not a personal immigration determination. A DSO and the applicable government authority provide authoritative case-specific instructions. Do not upload passport, SEVIS or visa numbers to this classroom demo.",
+    "shortAnswer": "**Before international travel, review your university immigration documents and ask International Education for the current travel checklist.** CampusCompass can explain the categories of documents involved, but it cannot decide whether a particular trip or re-entry is permitted.",
+    "followUps": [
+      "Where can I find the Office of International Education?",
+      "How is OPT different from CPT?"
+    ],
+    "section": "international"
+  },
+  {
+    "id": "service_triage",
+    "intent": "student_services",
+    "title": "Routing Problems to the Right University Office",
+    "url": "https://www.nyit.edu/students/student-service-hub/offices/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "who do i contact",
+      "which office",
+      "office for problem",
+      "registrar vs bursar",
+      "unresolved issue",
+      "escalate",
+      "student services triage"
+    ],
+    "questions": [
+      "Who handles my student services issue?",
+      "Should I contact the Bursar or Registrar?",
+      "How can I escalate an unresolved issue?"
+    ],
+    "passage": "The Student Service HUB coordinates enrollment-related university offices. The Registrar addresses class registration, records and graduation procedures; Academic Advising covers curriculum planning; the Bursar handles billed charges and payment posting; Financial Aid addresses awards and eligibility documentation; International Education addresses university F-1 student services and DSO functions. When a case spans offices, students should separate the questions so each office can confirm its own part. The chatbot cannot create a support ticket or review confidential institutional case files.",
+    "answer": "**The fastest route is to identify what decision you need, then contact the office that controls that decision.** Many student problems involve two separate processes that should not be mixed.\n\n**Who handles what**\n- **Academic advisor / department:** course selection, program requirements, academic substitutions and advising holds.\n- **Registrar:** registration records, forms, official transcripts, graduation application processing and degree records.\n- **Bursar / Student Accounts:** charges, posted payments, payment plans, balances and financial holds.\n- **Financial Aid:** scholarship or aid awards, missing financial-aid tasks and award-processing requirements.\n- **International Education / DSO:** school-managed F-1 documents, OPT/CPT procedures and current international student advisories.\n\n**For a multi-office issue**\n- First, identify what is actually missing or blocked in the university system.\n- Ask each responsible office to confirm only its part, using the university's secure channels.\n- Keep the reply from each office for your own records and coordinate with your advisor when there is a program requirement involved.\n\n**Scope:** CampusCompass can explain ownership and workflows, but it cannot access account history, authorize an exception or claim to have escalated a case.",
+    "shortAnswer": "**The fastest route is to identify what decision you need, then contact the office that controls that decision.** Many student problems involve two separate processes that should not be mixed.",
+    "followUps": [
+      "How do I resolve a registration hold?",
+      "What if a scholarship has not posted?"
+    ],
+    "section": "support"
+  }
+]

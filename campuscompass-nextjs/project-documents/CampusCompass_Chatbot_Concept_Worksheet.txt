@@ -1,0 +1,67 @@
+Chatbot Concept Worksheet — Completed
+
+Based on the six-section sample worksheet supplied for BUSA 730
+
+Source reference check: November 18, 2026  |  Not an official New York Tech publication.
+
+1. Bot Domain
+
+University student services: academic administration and procedural assistance, modeled on public New York Institute of Technology (New York Tech) resources.
+
+2. Bot Role
+
+CampusCompass AI is a virtual student-service information agent. It identifies a student’s question, retrieves relevant passages from a curated university knowledge base, explains general steps, presents original source links, and handles appropriate follow-up questions. It does not impersonate the university or execute account transactions.
+
+3. Target User
+
+Current and prospective university students seeking quick, understandable public information about registration, academic dates, advising, graduation, billing, financial aid, transcripts, and international student administrative procedures. This prototype is explicitly not designed to review private student information.
+
+4. Boundaries (Do and Do Not)
+
+Will do:
+
+Answer administrative FAQs with documents and clickable sources.
+
+Explain published procedures and direct students to the right university portal or office.
+
+Remember the topic of a question within a multi-turn conversation.
+
+Disclose uncertainty and use a fallback when verified material is missing.
+
+Will NOT do:
+
+Access grades, student IDs, financial balances, immigration files or any private records.
+
+Predict admissions, graduation, tuition, aid, employment or immigration outcomes.
+
+Give legal, medical or financial advice, personalized recommendations, or immigration eligibility decisions.
+
+Train or fine-tune models, ingest historical private datasets, scrape websites as an unverified knowledge base, or make account changes.
+
+5. Value Proposition
+
+Reduce time spent searching multiple university pages and improve consistency for common procedural questions. Students get concise information and direct university-source links while offices remain responsible for sensitive or individualized decisions. These are intended benefits, not proven outcome statistics; success should be measured through a demo test set rather than assumed.
+
+6. Initial Intent Ideas
+
+Implementation notes
+
+Eight user intents match the professor’s 6–10 intent expectation. RAG is demonstrated by retrieving curated university passages and supplying them to the generative model when enabled. The no-key mode is extractive retrieval, not full generative RAG. Website deployment is still necessary before submission.
+
+User intent | Example question
+
+Course registration | How do I register for classes?
+
+Academic calendar | When do Spring classes begin?
+
+Tuition and payments | How can I access my e-bill?
+
+Financial aid | Where do I review my scholarship tasks?
+
+Academic advising | How do I meet my academic advisor?
+
+Graduation | How do I apply for graduation?
+
+International students | Where is the university OPT guidance?
+
+Transcripts and grades | How can I request my official transcript?

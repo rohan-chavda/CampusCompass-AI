@@ -1,0 +1,95 @@
+CAMPUSCOMPASS KNOWLEDGE HANDBOOK — Advising and Student Service Navigation
+
+Academic dates, advisor responsibilities and correct university office routing
+
+Reviewed 2026-12-02. Independent educational reference, not university policy.
+
+Do not submit private student data to the chatbot.
+
+
+## Student Service HUB: Where to Find Tasks
+
+The Student Service HUB is the central online student administration portal. Students use it to manage class enrollment, view holds and to-do items, review account balance and e-bills, access aid-related requirements, and see academic records. The My Registration tile is used for class registration and Schedule Planner. My Tasks contains holds and To-Do List entries, including the Financial Aid Disclosure when applicable. My Account provides e-bills and payment options. CampusCompass provides explanatory guidance but does not connect to or log into a student account.
+
+Action-oriented interpretation:
+
+- My Registration: select classes, use Schedule Planner, validate schedules, and finish enrollment.
+
+- My Tasks / To-Do List: see incomplete administrative requirements and possible registration holds.
+
+- My Account or My Student Account: review tuition billing, payments, and payment plans.
+
+- Academic records: view grades or your unofficial transcript where available.
+
+University reference: https://www.nyit.edu/students/student-service-hub/
+
+
+## Academic Dates, Terms and Examination Periods
+
+New York campus calendar as reviewed November 18, 2026. Fall 2026 classes run from September 8 through December 23, with Fall final exams December 17–23. For the Fall non-cycle semester, add/drop is September 8–21, withdrawal runs September 22–December 15. Priority registration for Spring 2027 started November 12 for current students with assigned enrollment dates; open registration begins November 19. Intersession 2027 runs January 4–16. Spring 2027 semester starts January 25 and the spring add/drop window extends January 25–February 7 for regular semester courses. Spring final exams are May 17–22. Cycle-based and summer courses have different schedules; students should identify term/cycle/campus before applying deadlines. Specific course examination times depend on campus final-exam schedules.
+
+Action-oriented interpretation:
+
+- Classes: September 8–December 23, 2026.
+
+- Regular-semester add/drop: September 8–21.
+
+- Regular-semester withdrawal deadline: December 15.
+
+- Final examinations: December 17–23.
+
+University reference: https://www.nyit.edu/students/classes-schedules-and-transcripts/academic-calendar/
+
+
+## Academic Advisor Appointments and Planning
+
+Assigned advisors can be found through the Engage Student Success Portal. Students normally choose Meet With Me below their assigned advisor to request an appointment. Program-specific graduate questions may require the graduate department or program advisor rather than a general undergraduate advising office. An advisor can review degree requirements and course selection and help release an advising hold. The Office of Academic Advising can help when a student cannot find an advisor or a suitable appointment. CampusCompass does not impersonate an advisor, authorize substitutions, or directly change degree requirements.
+
+Action-oriented interpretation:
+
+- Sign in to Engage and find your assigned advisor.
+
+- Select Meet With Me and choose a suitable appointment time.
+
+- Briefly describe the purpose—for example, registration hold, degree requirements, or graduation planning.
+
+- Prepare your planned courses and the question you want resolved before the meeting.
+
+University reference: https://www.nyit.edu/academics/academic-success/advising/find-an-advisor/
+
+
+## Which University Office Handles Each Question?
+
+The Student Service HUB offices include university administrative contacts such as the Registrar, the Bursar, Financial Aid and Enrollment Services. The Registrar handles transcripts and graduation administration; academic advisors and departments handle program planning, registration advising and academic requirement questions; the Bursar handles billing, payments and payment plans; Financial Aid handles award details and incomplete aid tasks; and International Education handles I-20 and F-1 document processes. Use official university contact channels for personal information; a classroom chatbot should avoid collecting private student data.
+
+Action-oriented interpretation:
+
+- Academic advisor or department: course selection, degree requirements, graduation planning, advising holds.
+
+- Registrar: official transcripts, graduation applications, and student academic records.
+
+- Bursar: tuition bills, payment plans, account balances, and financial holds.
+
+- Financial Aid: scholarships, grants, aid disclosures, and aid posting questions.
+
+University reference: https://www.nyit.edu/students/student-service-hub/offices/
+
+
+## Routing Problems to the Right University Office
+
+The Student Service HUB coordinates enrollment-related university offices. The Registrar addresses class registration, records and graduation procedures; Academic Advising covers curriculum planning; the Bursar handles billed charges and payment posting; Financial Aid addresses awards and eligibility documentation; International Education addresses university F-1 student services and DSO functions. When a case spans offices, students should separate the questions so each office can confirm its own part. The chatbot cannot create a support ticket or review confidential institutional case files.
+
+Action-oriented interpretation:
+
+- Academic advisor / department: course selection, program requirements, academic substitutions and advising holds.
+
+- Registrar: registration records, forms, official transcripts, graduation application processing and degree records.
+
+- Bursar / Student Accounts: charges, posted payments, payment plans, balances and financial holds.
+
+- Financial Aid: scholarship or aid awards, missing financial-aid tasks and award-processing requirements.
+
+University reference: https://www.nyit.edu/students/student-service-hub/offices/
+
+Safety and source governance
+The material explains general processes only. Never collect or infer student IDs, account credentials, grades, tuition details, immigration eligibility or individual approval outcomes. If the current university page disagrees with a reference here, the current institution-issued instruction controls.

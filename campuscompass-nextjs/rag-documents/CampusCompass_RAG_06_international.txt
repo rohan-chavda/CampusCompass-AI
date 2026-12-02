@@ -1,0 +1,95 @@
+CAMPUSCOMPASS KNOWLEDGE HANDBOOK — International Student Administrative Services
+
+General procedures for OPT, CPT, travel documentation and OIE support
+
+Reviewed 2026-12-02. Independent educational reference, not university policy.
+
+Do not submit private student data to the chatbot.
+
+
+## OPT: General Process, Documents and Work Authorization
+
+Optional Practical Training is temporary work authorization related to an F-1 student's major field of study. New York Tech publishes eligibility topics, forms, and checklists. A general procedural sequence is: consult DSO/International Education, review and complete university OPT request documents, receive an OPT-recommended Form I-20 as instructed by the school, prepare the USCIS application following current USCIS and university instructions, monitor receipt and decision, and begin work only within authorized EAD terms. The university describes up to 12 months for a degree level and a possible STEM extension for some qualifying degrees, but neither eligibility nor extension is automatic. Actual dates, evidence and legal status require case-specific review by DSO/USCIS. The chatbot should not evaluate user eligibility or provide legal advice.
+
+Action-oriented interpretation:
+
+- Review New York Tech's OPT guidance and discuss the intended application with your DSO or International Education.
+
+- Complete the university's required OPT request and obtain the school's OPT-recommended I-20 as instructed.
+
+- Prepare and submit the appropriate application to USCIS, following the current official directions and timing requirements.
+
+- Keep track of your application receipt and eventual decision.
+
+University reference: https://www.nyit.edu/academics/academic-success/career-success-and-experiential-education/career-resources/international-student/optional-practical-training/
+
+
+## CPT: Internship Authorization Workflow
+
+Curricular Practical Training (CPT) is an F-1 practical-training authorization associated with an eligible curricular internship. New York Tech's published workflow involves checking eligibility and receiving an application from the DSO; obtaining a qualifying internship opportunity and employer description/offer; securing academic department approval for the internship and related course credit; obtaining International Education clearance to register; enrolling in the internship course; and receiving a new I-20 with authorized CPT before starting employment. Students may need to repeat the steps for a later semester or different internship. The university explicitly says not to begin work before DSO authorization. CampusCompass is limited to factual process explanation and cannot assess individual status.
+
+Action-oriented interpretation:
+
+- Ask your DSO to review eligibility and provide the CPT application.
+
+- Obtain an internship offer or employer description that explains the work.
+
+- Receive academic-department approval for the internship and related course.
+
+- Work with International Education to clear any course-registration restriction.
+
+University reference: https://www.nyit.edu/academics/academic-success/career-success-and-experiential-education/career-resources/international-student/internships-curricular-practical-training/
+
+
+## I-20, International Education and Travel Documents
+
+New York Tech's Office of International Education (OIE) supports students with I-20s, F-1 status questions, travel documentation, OPT and CPT procedures. The university's travel information lists a current I-20 with an appropriate travel signature, a valid passport, and visa documentation among common re-entry documents; travel signature timing varies by student category (the page describes a 12-month general and 6-month OPT signature period). Changing immigration rules, individual circumstances and visa requirements mean that all case-specific advice must come from the DSO or current federal information. CampusCompass does not review travel documents or decide whether a student can reenter the U.S.
+
+Action-oriented interpretation:
+
+- Check that you have the current Form I-20 and that its travel endorsement is still valid for your situation.
+
+- Check your passport and visa documents against the requirements applicable to your trip.
+
+- If you are on OPT or have a pending immigration application, ask your DSO about the additional documents and risks before you travel.
+
+- Request any required new or corrected document through International Education, not through this chatbot.
+
+University reference: https://www.nyit.edu/student-life/support/international-student-support/international-student-information/
+
+
+## OPT and CPT: General Differences and Workflow
+
+Curricular Practical Training (CPT) and Optional Practical Training (OPT) are distinct F-1 practical-training processes. At New York Tech, CPT is handled through an academic/internship framework with university and designated school official authorization recorded on an updated I-20; authorized CPT must be in place before the work starts. OPT involves school-level recommendation and USCIS adjudication and the applicable Employment Authorization Document before employment. Requirements, forms, and governmental interpretations can change; students should consult International Education for individual guidance. This is procedural education, not personal immigration advice or eligibility determination.
+
+Action-oriented interpretation:
+
+- Generally relates to eligible practical experience integrated with a student's curriculum while studying.
+
+- The student works through academic/department approvals and International Education.
+
+- The designated school official (DSO) records approved employment authorization on a new Form I-20 before the internship starts.
+
+- Is a distinct employment authorization process relating to the student's field of study, commonly used around program completion.
+
+University reference: https://www.nyit.edu/academics/academic-success/career-success-and-experiential-education/career-resources/international-student/internships-curricular-practical-training/
+
+
+## International Student Travel Document Preparation
+
+New York Tech provides an International Student Information resource about enrollment, valid Form I-20, travel endorsements and international travel. Travel document requirements and government policies are time-sensitive and depend on current federal guidance and individual status. CampusCompass can provide general preparation prompts but cannot determine admissibility, issue travel signatures, replace an official travel advisory, or provide personalized immigration guidance. Current International Education communications take priority over this educational manual.
+
+Action-oriented interpretation:
+
+- Check that your Form I-20 and related student record reflect accurate program information, and review whether a valid travel endorsement is required under current instructions.
+
+- Review the university's International Student Information page for travel and reentry guidance applicable to students.
+
+- Confirm current university enrollment and make sure any school-issued supporting records you may need are available through authorized channels.
+
+- Ask International Education about the consequences of pending OPT/CPT applications or other individual circumstances before making travel decisions.
+
+University reference: https://www.nyit.edu/student-life/support/international-student-support/international-student-information/
+
+Safety and source governance
+The material explains general processes only. Never collect or infer student IDs, account credentials, grades, tuition details, immigration eligibility or individual approval outcomes. If the current university page disagrees with a reference here, the current institution-issued instruction controls.

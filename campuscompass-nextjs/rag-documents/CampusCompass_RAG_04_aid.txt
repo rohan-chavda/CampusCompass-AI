@@ -1,0 +1,73 @@
+CAMPUSCOMPASS KNOWLEDGE HANDBOOK — Financial Aid and Scholarship Posting
+
+Awards, disclosures, missing scholarships and billing reconciliation
+
+Reviewed 2026-12-02. Independent educational reference, not university policy.
+
+Do not submit private student data to the chatbot.
+
+
+## Checking Aid, Scholarships and Required Tasks
+
+Financial assistance details and outstanding financial-aid tasks appear in the Student Service HUB. For the 2026–2027 year, the university requires students to read and accept the Financial Aid Disclosure (FDC) before any aid—including scholarships—can be posted to the student account. The FDC appears in My Tasks > To-Do List. Applicants who use FAFSA should confirm that the correct year was submitted and check for additional verification requirements if prompted. Timing of aid posting depends on account-specific conditions. CampusCompass cannot estimate, approve, or determine an individual's scholarship or award amount.
+
+Action-oriented interpretation:
+
+- Review your financial assistance or aid information in the HUB.
+
+- Open My Tasks → To-Do List.
+
+- Look for the Financial Aid Disclosure (FDC) and read and accept it if the university requires it.
+
+- Check whether there are any other outstanding documents or verification tasks.
+
+University reference: https://www.nyit.edu/students/accounts/dates-and-deadlines/
+
+
+## Financial Aid Disclosure (FDC) and Unposted Scholarships
+
+New York Tech's published 2026–2027 financial dates guidance says that all students receiving financial aid, including scholarships, must read and accept the Financial Aid Disclosure before assistance can be posted. Students use Student Service HUB > My Tasks > To-Do List for this requirement. A pending disclosure can explain why an anticipated award has not appeared as a credit, but it is not the only possible reason. The student should also review outstanding verification tasks and consult Financial Aid if assistance remains missing; the chatbot must not assume an individual's award is guaranteed.
+
+Action-oriented interpretation:
+
+- Sign in to the Student Service HUB.
+
+- Go to My Tasks → To-Do List.
+
+- Open the Financial Aid Disclosure item, read it, and submit the required acknowledgment.
+
+- Check for other missing documents or account tasks.
+
+University reference: https://www.nyit.edu/students/accounts/dates-and-deadlines/
+
+
+## Why an Award Does Not Match the Current Tuition Balance
+
+An award notice and a student-account ledger are different records. The award describes potential assistance while the account balance reflects charges and payments already posted. New York Tech requires the Financial Aid Disclosure to be read and accepted before financial aid, including scholarships, can post. Other requirements may appear in My Tasks or To-Do List. The Office of Financial Aid assists with award requirements and the Bursar assists with what posts to the billing account. The chatbot cannot view account balances or guarantee individual award availability.
+
+Action-oriented interpretation:
+
+- Open the Student Service HUB and compare the Financial Aid/Award view with the Student Account transaction or e-bill view.
+
+- Look in My Tasks → To-Do List for the Financial Aid Disclosure (FDC). New York Tech states that students must accept this disclosure for aid, including scholarships, to apply to the account.
+
+- Review any other aid tasks or documentation requests. A completed offer does not mean every disbursement requirement has been satisfied.
+
+- If the aid appears accepted but unposted, ask Financial Aid to confirm outstanding award requirements; ask the Bursar about the timing and ledger status of a posted credit.
+
+University reference: https://www.nyit.edu/students/accounts/billing/account-balance-faq/
+
+An award letter, posted aid and a registration hold are separate institutional facts. The student should first verify the named hold in the HUB; then review the Financial Aid Disclosure and other required tasks. Financial Aid confirms award prerequisites; the Bursar confirms account balances and financial-hold clearance; the Registrar or advisor confirms actual enrollment. This sequence does not assume that one item caused another.
+
+- Identify the exact hold in My Tasks
+
+- Confirm the Financial Aid Disclosure and other award tasks
+
+- Ask Financial Aid about unposted awards
+
+- Ask the Bursar about posted credits and holds
+
+- Recheck registration after authorized resolution
+
+Safety and source governance
+The material explains general processes only. Never collect or infer student IDs, account credentials, grades, tuition details, immigration eligibility or individual approval outcomes. If the current university page disagrees with a reference here, the current institution-issued instruction controls.
