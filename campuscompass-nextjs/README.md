@@ -79,3 +79,9 @@ The test suite covers intent classification, retrieval, multi-turn follow-ups, c
 - There is no claim of measured time savings, accuracy score or reduced staffing burden without real evaluation.
 
 Use this as an academic proof of concept rather than a production university service.
+
+## Optional Python RAG backend (FastAPI integration)
+
+The original Next.js frontend and TypeScript chat engine remain in place. An optional Python API is now available under `../python-api`, powered by the existing 36-article corpus. Follow `python-api/README.md` to start the Python server on port 8000 and set `PYTHON_API_URL=http://127.0.0.1:8000` in `.env.local`. Restart Next.js after updating environment variables. This backend is an **experimental feature** and defaults to disabled. If unavailable, Next.js will continue answering using the current TypeScript engine.
+
+This initial bridge does **not** add the Colab student-success guides or live web research yet; those require reviewed source synchronization and explicit API configuration.
