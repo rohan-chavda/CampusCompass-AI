@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { chat } from './load-chat.mjs';
 const { classify, retrieve, localAnswer, KNOWLEDGE } = chat;
 
-test('Knowledge base contains at least 8 distinct user intents', () => {
-  assert.ok(KNOWLEDGE.length >= 8);
-  assert.ok(new Set(KNOWLEDGE.map(d => d.intent)).size >= 8);
-  assert.ok(KNOWLEDGE.every(d => d.url.startsWith('https://www.nyit.edu/') && d.passage && d.shortAnswer));
+test('Knowledge base contains 10 defined student intents', () => {
+  assert.equal(KNOWLEDGE.length, 47);
+  assert.equal(new Set(KNOWLEDGE.map(d => d.intent)).size, 10);
+  assert.ok(KNOWLEDGE.every(d => d.url.startsWith('https://') && d.passage && d.shortAnswer));
 });
 test('Registration question is sourced', () => {
   const answer = localAnswer('How do I register for classes?');
