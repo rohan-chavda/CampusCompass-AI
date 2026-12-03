@@ -9,14 +9,24 @@ from collections import Counter
 from math import log, sqrt
 from pathlib import Path
 import json
+import os
 import re
 from typing import Literal
+from dotenv import load_dotenv
+from conversation import respond_to_context, safer_sources, compose_with_ai
 
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
 
-DATA = Path(__file__).resolve().parent.parent / "campuscompass-nextjs" / "data" / "knowledge.json"
-DOCS = json.loads(DATA.read_text(encoding="utf-8"))
+ROOT = Path(__file__).resolve().parent
+load_dotenv(ROOT / ".env")
+DATA = ROOT.parent / "campuscompass-nextjs" / "data" / "knowledge.json"
+STUDENT_GUIDES = ROOT / "data" / "student-guides.json"
+DOCS = json.loads(DATA.read_text(encoding="utf-8")) + json.loads(STUDENT_GUIDES.read_text(encoding="utf-8"))
+# Keep service-contact navigation grouped with academic advising: 10 intents total.
+for document in DOCS:
+    if document["intent"] == "student_services":
+        document["intent"] = "academic_advising"
 BY_ID = {doc["id"]: doc for doc in DOCS}
 STOP = set("a an and are as at be by can could do does for from have has how i if in is it me my of on or our please should that the their there these this to was what when where which who why will with would you your help need want about".split())
 
@@ -32,6 +42,7 @@ def index_text(doc: dict) -> str:
         (" ".join(doc.get("questions", [])) + " ") * 2,
         doc.get("passage", ""),
         doc.get("shortAnswer", ""),
+        doc.get("answer", "")[:800],
     ])
 
 
@@ -65,6 +76,17 @@ def match_id(question: str, prior: str | None = None) -> str | None:
         (r"payment plan|installment|pay monthly", "payment_plan"),
         (r"refund|overpayment|credit balance", "refunds"),
         (r"who.*contact|which office|who handles", "service_triage"),
+        (r"active recall|spaced repetition|spaced practice|memorize", "study_methods"),
+        (r"study plan|study schedule|time management|procrastinat", "study_plan"),
+        (r"cornell note|take.*notes|note taking", "notes"),
+        (r"research.*(credible|scholarly|sources)|evaluate.*sources|academic research", "research"),
+        (r"citation|plagiarism|paraphras|reference list", "citations"),
+        (r"academic writing|essay|write.*paper", "writing"),
+        (r"presentation|public speaking|pitch", "presentation"),
+        (r"phishing|suspicious email|fake login|online safety", "digital_safety"),
+        (r"resume|curriculum vitae|\\bcv\\b", "resume"),
+        (r"interview|star method|behavioral questions", "interviews"),
+        (r"networking|career fair|linkedin", "networking"),
         (r"travel endorsement|travel signature|reentry|re-entry", "travel_documents"),
         (r"\bopt\b|optional practical training", "opt"),
         (r"\bcpt\b|curricular practical training", "cpt"),
@@ -98,6 +120,10 @@ def retrieve(question: str, prior: str | None = None) -> dict | None:
 
 
 def sources_for(doc: dict) -> list[dict]:
+    references = doc.get("references") or []
+    if references:
+        return [{"id": src.get("id", doc["id"]), "title": src.get("title", doc["title"]), "url": src["url"]}
+                for src in references if src.get("url", "").startswith("https://")]
     return [{"id": doc["id"], "title": doc["title"], "url": doc["url"]}]
 
 
@@ -142,12 +168,14 @@ class ChatRequest(BaseModel):
     style: Literal["detailed", "concise", "checklist"] = "detailed"
 
 
-app = FastAPI(title="CampusCompass — Python RAG API", version="1.0.0")
+app = FastAPI(title="CampusCompass — Conversational Python RAG API", version="2.0.0")
 
 
 @app.get("/health")
 def health() -> dict:
-    return {"ok": True, "engine": "python-tfidf", "documents": len(DOCS), "mode": "knowledge-only"}
+    ai_enabled = bool(os.getenv("OPENAI_API_KEY")) and os.getenv("CAMPUSCOMPASS_ENABLE_AI", "true").lower() in ("1", "true", "yes")
+    return {"ok": True, "engine": "python-conversational-tfidf", "documents": len(DOCS),
+            "intents": len({item["intent"] for item in DOCS}), "mode": "ai-rag" if ai_enabled else "knowledge-only"}
 
 
 @app.post("/chat")
@@ -159,6 +187,9 @@ def chat(payload: ChatRequest) -> dict:
     restricted = safe_reply(message)
     if restricted:
         return {"answer": restricted, "intent": "out-of-scope", "sources": [], "followUps": [], "mode": "knowledge-only"}
+    conversation = respond_to_context(message, payload.history, BY_ID, formatted, sources_for, payload.style)
+    if conversation is not None:
+        return conversation
     if cleaned in ("hello", "hi", "hey"):
         return {"answer": "Hi! I can help with registration, tuition, holds, advising, graduation and international student procedures. What would you like to know?",
                 "intent": "greeting", "sources": [], "followUps": [], "mode": "knowledge-only"}
@@ -179,7 +210,7 @@ def chat(payload: ChatRequest) -> dict:
         doc = retrieve(message, prior_id)
 
     if doc is None:
-        return {"answer": "I couldn't match that to a verified CampusCompass guide yet. I can explain university procedures for registration, financial holds, scholarships, graduation, transcripts, CPT and OPT. What student process are you asking about?",
+        return {"answer": "I want to help rather than guess. **What are you trying to accomplish?** You can describe a university hold, a missing scholarship, a degree requirement, study techniques, or an internship question, and I'll guide you from there.",
                 "intent": "fallback", "sources": [], "followUps": ["I have a registration hold", "How do I register for classes?"], "mode": "knowledge-only"}
 
     # Compound campus scenario: a scholarship posting issue and a separate hold.
@@ -188,13 +219,16 @@ def chat(payload: ChatRequest) -> dict:
         answer = ("**These are two related but separate checks.** A missing scholarship does not prove it caused a hold.\n\n"
                   "**1. Check the scholarship or aid posting**\n" + formatted(aid, payload.style) +
                   "\n\n**2. Check the actual registration hold**\n" + formatted(hold, payload.style))
-        return {"answer": answer, "intent": aid["intent"], "topicId": aid["id"],
-                "sources": sources_for(aid) + sources_for(hold),
-                "followUps": ["What if the hold remains?", "Who should I contact?"], "mode": "knowledge-only"}
+        citations = safer_sources([aid, hold, BY_ID["financial_aid_disclosure"]], sources_for)
+        generated = compose_with_ai(message, payload.history, [aid, hold, BY_ID["financial_aid_disclosure"]], payload.style)
+        return {"answer": generated or answer, "intent": aid["intent"], "topicId": aid["id"],
+                "sources": citations,
+                "followUps": ["What if the hold remains?", "Who should I contact?"], "mode": "ai-rag" if generated else "knowledge-only"}
 
+    generated = compose_with_ai(message, payload.history, [doc], payload.style)
     return {
-        "answer": formatted(doc, payload.style), "intent": doc["intent"],
+        "answer": generated or formatted(doc, payload.style), "intent": doc["intent"],
         "topicId": doc["id"], "sources": sources_for(doc),
-        "followUps": doc.get("followUps", [])[:3], "mode": "knowledge-only",
+        "followUps": doc.get("followUps", [])[:3], "mode": "ai-rag" if generated else "knowledge-only",
         "notice": "Independent educational guide; verify current requirements with the university.",
     }
