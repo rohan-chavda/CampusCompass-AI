@@ -171,8 +171,10 @@ def chat(payload: ChatRequest) -> dict:
         }
     if prior_id in ("registration_holds", "financial_hold") and cleaned in ("financial", "financial hold", "it is financial", "it's financial"):
         doc = BY_ID["financial_hold"]
-    elif prior_id in ("registration_holds", "financial_hold") and re.search(r"already paid|i paid|paid already", cleaned):
+    elif prior_id in ("registration_holds", "financial_hold", "scholarship_vs_balance") and re.search(r"already paid|i paid|paid already", cleaned):
         doc = BY_ID["payment_confirmation"]
+    elif prior_id in ("registration_holds", "financial_hold", "scholarship_vs_balance") and re.search(r"hold.*(still|remain|there|active)|still.*hold", cleaned):
+        doc = BY_ID["financial_hold"]
     else:
         doc = retrieve(message, prior_id)
 
