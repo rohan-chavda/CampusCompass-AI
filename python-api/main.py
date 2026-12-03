@@ -21,7 +21,7 @@ from pydantic import BaseModel, Field
 ROOT = Path(__file__).resolve().parent
 load_dotenv(ROOT / ".env")
 DATA = ROOT.parent / "campuscompass-nextjs" / "data" / "knowledge.json"
-STUDENT_GUIDES = ROOT / "data" / "student-guides.json"
+STUDENT_GUIDES = ROOT.parent / "campuscompass-nextjs" / "data" / "student-guides.json"
 DOCS = json.loads(DATA.read_text(encoding="utf-8")) + json.loads(STUDENT_GUIDES.read_text(encoding="utf-8"))
 # Keep service-contact navigation grouped with academic advising: 10 intents total.
 for document in DOCS:
