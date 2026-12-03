@@ -64,7 +64,7 @@ export async function POST(request: NextRequest) {
           if (
             typeof parsed.answer !== 'string' || !parsed.answer.trim() ||
             typeof parsed.intent !== 'string' || !Array.isArray(parsed.sources) ||
-            !Array.isArray(parsed.followUps) || parsed.mode !== 'knowledge-only'
+            !Array.isArray(parsed.followUps) || (parsed.mode !== 'knowledge-only' && parsed.mode !== 'ai-rag')
           ) throw new Error('Unexpected Python response');
           return NextResponse.json(parsed, { headers: { 'Cache-Control': 'no-store' } });
         } finally {
