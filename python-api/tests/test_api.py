@@ -15,6 +15,9 @@ class CampusCompassBridgeTests(unittest.TestCase):
     def test_paid_followup(self):
         response = chat(ChatRequest(message='I already paid', history=[{'role':'assistant','content':'A hold can affect registration','topicId':'registration_holds'}]))
         self.assertEqual(response['topicId'], 'payment_confirmation')
+    def test_hold_remains_followup(self):
+        response = chat(ChatRequest(message='What if the hold is still there?', history=[{'role':'assistant','content':'Check both the scholarship and the hold','topicId':'scholarship_vs_balance'}]))
+        self.assertEqual(response['topicId'], 'financial_hold')
     def test_registration(self):
         response = chat(ChatRequest(message='How do I register for classes?'))
         self.assertEqual(response['topicId'], 'registration')
