@@ -1,4 +1,5 @@
 import knowledge from '@/data/knowledge.json';
+import studentGuides from '@/data/student-guides.json';
 
 export type IntentKey = 'course_registration' | 'academic_calendar' | 'tuition_payments' | 'financial_aid' | 'academic_advising' | 'graduation' | 'international_students' | 'transcripts_grades' | 'student_services';
 export type HistoryEntry = { role: 'user' | 'assistant'; content: string; topicId?: string };
@@ -7,7 +8,7 @@ export type BotAnswer = { answer: string; intent: string; topicId?: string; sour
 export type AnswerStyle = 'detailed' | 'concise' | 'checklist';
 export type KnowledgeDocument = { id: string; intent: string; title: string; url: string; updated: string; keywords: string[]; questions: string[]; passage: string; shortAnswer: string; answer: string; followUps: string[]; section: string; references?: Source[] };
 type ScoredDocument = KnowledgeDocument & { score: number };
-export const KNOWLEDGE: KnowledgeDocument[] = knowledge;
+export const KNOWLEDGE: KnowledgeDocument[] = [...knowledge, ...studentGuides].map(doc => doc.intent === 'student_services' ? { ...doc, intent: 'academic_advising' } : doc);
 
 export const INTENT_LABELS: Record<string, string> = {
   course_registration: 'Course registration',
@@ -18,7 +19,9 @@ export const INTENT_LABELS: Record<string, string> = {
   graduation: 'Graduation',
   international_students: 'International students',
   transcripts_grades: 'Transcripts & grades',
-  student_services: 'Student service contacts'
+  student_services: 'Student service contacts',
+  study_skills: 'Study & research skills',
+  career_readiness: 'Career readiness'
 };
 
 const STOPWORDS = new Set('a an and are at be can could do does for from has have how i if in is it me my of on or our the their there these this to was what when where which who why will with would you your about please help need want tell know let thanks thank that get some can not'.split(' '));
@@ -31,7 +34,9 @@ const PHRASE_ALIASES: Record<string, string[]> = {
   'graduation': ['graduate', 'graduation', 'commencement', 'diploma', 'degree audit', 'degree completion', 'conferred', 'conferral'],
   'international_students': ['opt', 'cpt', 'f-1', 'visa', 'i-20', 'immigration', 'international', 'dso', 'ead', 'travel endorsement'],
   'transcripts_grades': ['transcript', 'grades', 'gpa', 'records', 'enrollment verification', 'grade appeal'],
-  'student_services': ['office', 'student service', 'registrar', 'contact', 'helpdesk']
+  'student_services': ['office', 'student service', 'registrar', 'contact', 'helpdesk'],
+  'study_skills': ['study', 'active recall', 'spaced repetition', 'notes', 'academic research', 'citation', 'writing', 'presentation', 'phishing'],
+  'career_readiness': ['resume', 'career', 'internship', 'interview', 'job search', 'networking', 'career fair']
 };
 const SYNONYMS: Record<string, string> = {
   registration: 'register', registering: 'register', enrolled: 'enroll', enrollment: 'enroll',
@@ -97,6 +102,17 @@ function preferredArticle(query: string): string | null {
   const grad = matches(/graduat|commencement|confer|degree audit/);
   const reg = matches(/registr|class|course|enroll|schedule|advis/);
   if (matches(/\bopt\b/) && matches(/\bcpt\b/)) return 'opt_vs_cpt';
+  if (matches(/active recall|spaced repetition|spaced practice|memorization/)) return 'study_methods';
+  if (matches(/study plan|study schedule|time management|procrastinat/)) return 'study_plan';
+  if (matches(/cornell note|note taking|lecture notes/)) return 'notes';
+  if (matches(/credible source|evaluate.*sources|academic research|research paper/)) return 'research';
+  if (matches(/citation|plagiarism|paraphras/)) return 'citations';
+  if (matches(/academic writing|essay|write.*paper/)) return 'writing';
+  if (matches(/presentation|public speaking|project pitch/)) return 'presentation';
+  if (matches(/phishing|suspicious email|fake login/)) return 'digital_safety';
+  if (matches(/resume|curriculum vitae|\bcv\b/)) return 'resume';
+  if (matches(/interview|star method|behavioral question/)) return 'interviews';
+  if (matches(/networking|career fair|linkedin/)) return 'networking';
   if (matches(/waitlist|wait listed|class is full|course is full|no seats|closed section/)) return 'waitlist';
   if (matches(/prerequisit|corequisit|consent required|permission required|override|permission to enroll/)) return 'prerequisite_permission';
   if (matches(/am i enrolled|confirm.*enroll|registered successfully|in my cart|shopping cart.*enroll|did i register/)) return 'enrollment_confirmation';
