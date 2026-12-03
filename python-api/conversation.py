@@ -40,7 +40,7 @@ def respond_to_context(message, history, by_id, formatted, sources_for, style):
         return response("I see my response was confusing. What are you trying to do—clear a university hold, register for classes, handle tuition, or something else? I'll explain it in simpler steps.")
     if q in ("thanks", "thank you", "got it", "okay thanks"):
         return response("You're welcome! We can work through the next step whenever you're ready.")
-    if re.search(r"\bhold\b", q) and len(q.split()) <= 6 and not re.search(r"financial|advising|registration|immuniz|paid|payment|balance", q):
+    if not previous and re.search(r"\bhold\b", q) and len(q.split()) <= 6 and not re.search(r"financial|advising|registration|immuniz|paid|payment|balance", q):
         doc = by_id.get("registration_holds")
         return response(
             "**A university hold is a restriction on your account that may block registration or other services.**\n\n"
