@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import { chat } from './load-chat.mjs';
 const { localAnswer, retrieve, KNOWLEDGE } = chat;
 
-test('36 articles exist and all original intents are preserved', () => {
-  assert.equal(KNOWLEDGE.length, 36);
-  assert.equal(new Set(KNOWLEDGE.map(x => x.id)).size, 36);
+test('47 articles exist and all ten defined intents are preserved', () => {
+  assert.equal(KNOWLEDGE.length, 47);
+  assert.equal(new Set(KNOWLEDGE.map(x => x.id)).size, 47);
+  assert.equal(new Set(KNOWLEDGE.map(x => x.intent)).size, 10);
 });
 test('Waitlist is distinguished from confirmed enrollment', () => {
   const a = localAnswer('The class is full. How do I join the waitlist?');
