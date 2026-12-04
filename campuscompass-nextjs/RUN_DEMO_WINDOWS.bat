@@ -2,7 +2,7 @@
 setlocal
 cd /d "%~dp0"
 echo ============================================
-echo   CampusCompass AI 4.0 - BUSA 730 Demo
+echo   CampusCompass AI 5.0 - BUSA 730 Demo
 echo ============================================
 echo.
 where node >nul 2>&1
@@ -20,7 +20,14 @@ if not exist "node_modules\next\package.json" (
     exit /b 1
   )
 )
-echo Starting the demo. Open http://localhost:3000
+if not exist "..\python-api\.venv\Scripts\python.exe" (
+  echo First run: creating the Python environment for the answer service...
+  py -m venv "..\python-api\.venv"
+  "..\python-api\.venv\Scripts\python.exe" -m pip install -r "..\python-api\requirements.txt"
+)
+echo Starting the Python answer service on http://127.0.0.1:8000 ...
+start "CampusCompass Python API" /D "%~dp0..\python-api" cmd /k ".venv\Scripts\python.exe -m uvicorn main:app --host 127.0.0.1 --port 8000"
+echo Starting the website. Open http://localhost:3000
 call npm.cmd run dev
 if errorlevel 1 (
   echo Startup failed. Check the error above.

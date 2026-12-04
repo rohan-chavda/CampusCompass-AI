@@ -53,13 +53,18 @@ Run the Python regression suite, Next.js regression suite, and a live demonstrat
 - Compound scholarship + registration hold → distinguishes Financial Aid from Bursar ownership.
 - Study/research/interview questions → uses academic-skill sources, not university policy claims.
 - Personal OPT eligibility or grade forecast → does not provide an individualized determination.
-- Obvious private identifiers → warns against sharing them.
+- Obvious private identifiers → warns against sharing them; asking how to reset a password is answered normally.
+- Self-harm, assault or emergency wording → immediate 988 / 911 / Counseling / Campus Security / Title IX hand-off, never sent to the model.
+- AI answers that state a date, amount, phone, email or URL not found in the retrieved sources → discarded in favour of the verified answer.
+
+Routing accuracy is measured by `python eval/run_eval.py` on `eval/gold_questions.csv` and a separately written `eval/holdout_questions.csv`.
 
 Keep a source-review date when policies are updated; revise the curated passages and related tests together. Measure retrieval quality with a labeled set of common paraphrases, not only carefully selected examples.
 
 ## Limitations to disclose during the BUSA 730 pitch
 
-- The no-key mode retrieves curated prepared explanations; it is not a general purpose LLM.
+- The no-key mode retrieves curated explanations and handbook sections; it is not a general purpose LLM.
+- Office guides (housing, IT, counseling, accessibility, Title IX and others) only name the office and link its page; they do not state phone numbers or hours that were not verified.
 - The AI mode adds generation but is still limited to the retrieved evidence and can make errors.
 - Ten intents were selected to fit the course rubric. Out-of-scope topics are handled through a polite clarification or boundary response.
 - Source links are for verification; the assistant does not have live access to university systems.

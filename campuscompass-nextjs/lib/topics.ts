@@ -32,4 +32,7 @@ export const SUGGESTED_QUESTIONS = [
   'When do Spring 2027 classes start?',
   'How does active recall work?',
   'How do I improve my internship resume?',
+  'How do I reset my NYIT password?',
+  'Where can I talk to a counselor?',
+  'Can I take a class at another college?',
 ];

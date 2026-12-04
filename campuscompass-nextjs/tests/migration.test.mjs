@@ -28,10 +28,11 @@ test('Theme, command search, responsive layout, sources and follow-ups are wired
   assert.match(css,/max-width:620px/);
   assert.match(css,/prefers-reduced-motion:reduce/);
 });
-test('Private key only used on the server and chat is not stored in localStorage', () => {
+test('AI key lives only in the Python backend and chat is not stored in localStorage', () => {
   const app = read('components/CampusApp.tsx');
   assert.doesNotMatch(app,/OPENAI_API_KEY/);
-  assert.match(read('lib/chat.ts'),/process\.env\.OPENAI_API_KEY/);
+  for (const file of ['app/api/chat/route.ts','app/api/health/route.ts','lib/backend.ts']) assert.doesNotMatch(read(file),/OPENAI_API_KEY/, `${file} must not touch the AI key; Python owns it`);
+  assert.match(read('app/api/chat/route.ts'),/backendUrl\('chat'\)/);
   assert.match(app,/localStorage\.setItem\('campuscompass-theme'/);
   assert.doesNotMatch(app,/localStorage\.setItem\(['"](?:chat|messages|history|conversation)/);
 });

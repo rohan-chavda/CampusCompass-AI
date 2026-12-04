@@ -1,2 +1,64 @@
-# CampusCompass-AI
-Project
+# CampusCompass AI
+
+An AI student-services guide for New York Tech (NYIT) students, built for BUSA 730 (Practical AI). It is an independent classroom prototype, not an official NYIT service, and it cannot see any student's records.
+
+| Layer | Folder | Job |
+|---|---|---|
+| **Next.js** (UX/UI) | `campuscompass-nextjs/` | Chat interface, topic cards, sources panel, answer depth. Proxies `/api/chat` to Python. |
+| **Python / FastAPI** (AI) | `python-api/` | The only answer engine: safety, routing, hybrid retrieval, grounded LLM, evaluation. |
+| **Google Colab** (team) | `notebooks/CampusCompass_Colab.ipynb` | Runs the same engine for testing, evaluation and experiments. |
+| **Knowledge base** | `campuscompass-nextjs/data/`, `rag-documents/` | 47 curated articles, 16 "where to go" office guides, 7 handbooks (36 sections). |
+
+## How a question is answered
+
+1. **Safety first.** Self-harm, assault, stalking or emergencies get an immediate hand-off (988, 911, Counseling & Wellness, Campus Security, Title IX). This never goes to the model.
+2. **Privacy.** Passwords, SSNs, card numbers and ID *values* are refused; asking *about* them ("how do I reset my password?") is answered. Personal emails and phone numbers are redacted before anything is sent to OpenAI; `@nyit.edu` office addresses are kept.
+3. **Scope.** No grade/aid/visa predictions, no personal medical, legal, financial or immigration rulings, per the course handout. The bot explains the process and the deciding office instead.
+4. **Understanding.** Follow-up context ("what if it's denied?"), word-boundary routing rules for common scenarios, and hybrid search (BM25, plus OpenAI embeddings when a key is set) over articles, office guides and every handbook section.
+5. **Answering.**
+   - *With an OpenAI key:* the model answers from the retrieved sources and cites them as [1], [2]. NYIT facts must come from the sources; general study or career advice is allowed and labelled. If the answer contains a date, dollar amount, phone, email or URL that isn't in the sources, it is discarded and the verified answer is shown instead.
+   - *Without a key (free):* the curated article, else the most relevant handbook section, else an honest "I don't have verified information; here's who can help."
+
+## Run it locally (two terminals)
+
+```bash
+# 1. Python answer service
+cd python-api
+python -m venv .venv && source .venv/bin/activate     # Windows: py -m venv .venv; .venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env                                   # optional: add OPENAI_API_KEY for AI mode
+uvicorn main:app --reload --port 8000
+
+# 2. Website
+cd campuscompass-nextjs
+npm install
+npm run dev                                            # http://localhost:3000
+```
+
+On Windows, `campuscompass-nextjs/RUN_DEMO_WINDOWS.bat` starts both. The site reads `PYTHON_API_URL` (default `http://127.0.0.1:8000`).
+
+## Quality checks
+
+```bash
+cd python-api && python -m unittest discover -s tests && python eval/run_eval.py
+cd campuscompass-nextjs && npm test && npm run lint && npm run build
+```
+
+Routing accuracy without AI (December 4, 2026):
+
+| Set | Questions | Accuracy |
+|---|---|---|
+| `eval/gold_questions.csv` (used while tuning) | 85 | 100% |
+| `eval/holdout_questions.csv` (written separately) | 40 | 75% before tuning, 97.5% after |
+
+The holdout number before tuning is the honest estimate for brand-new phrasing; the gap is why AI mode adds embeddings and lets the model compose from several sources. Add real classmates' questions to both files over time.
+
+## Deploying
+
+Deploy the Python API (for example Render, Railway, Fly.io or Vercel's Python runtime) and the Next.js site (Vercel), then set `PYTHON_API_URL` on the site. Before sharing a public URL with an API key attached: set a monthly spend cap in OpenAI, keep the rate limit, and move it to a shared store (for example Upstash) because the in-memory limiter resets per serverless instance.
+
+## Limits to state in the pitch
+
+- University information is a reviewed snapshot (December 2026), not a live feed; the model is told today's date and asked to flag passed dates.
+- Office guides point to the right NYIT page but deliberately omit phone numbers and hours that could not be verified.
+- FERPA: the bot uses only public procedures and never connects to Student Service HUB data. Showing grades, holds or balances would need NYIT SSO, a vendor data agreement, audit logging and a records-office review.

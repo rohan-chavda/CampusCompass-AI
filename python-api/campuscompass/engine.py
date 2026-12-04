@@ -1,0 +1,330 @@
+"""CampusCompass answer engine: the single place where questions are understood and answered.
+
+Pipeline for every message:
+
+1. Safety: crisis hand-off, private-data warning, course-handout boundaries.
+2. Conversation: greetings, thanks, "that's confusing", "what now?", hold clarification.
+3. Understanding: follow-up context + precise routing rules + hybrid search.
+4. Answering:
+   * With an OpenAI key: the model writes an answer grounded in the retrieved
+     article, handbook sections and office cards, with [n] citations. Any date,
+     amount or contact detail it states must appear in those sources or the
+     curated answer is shown instead.
+   * Without a key: the curated article, else the best handbook section,
+     else an honest "here's who can help" answer.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import re
+from typing import Any
+
+from . import llm
+from .corpus import BY_ID, PASSAGE_BY_ID, Passage, sources_for
+from .retrieval import normalize, route_rule, search, tokenize
+from .safety import PRIVATE_REPLY, boundary, crisis_response, private_data
+
+INTENT_LABELS = {
+    "course_registration": "Course registration", "academic_calendar": "Academic calendar",
+    "tuition_payments": "Tuition & payments", "financial_aid": "Financial aid",
+    "academic_advising": "Advising & student services", "graduation": "Graduation",
+    "international_students": "International students", "transcripts_grades": "Transcripts & grades",
+    "study_skills": "Study & research skills", "career_readiness": "Career readiness",
+}
+HUB = {"id": "student_service_hub", "title": "Student Service HUB", "url": "https://www.nyit.edu/students/student-service-hub/"}
+OFFICES = {"id": "offices", "title": "Student Service HUB: Offices", "url": "https://www.nyit.edu/students/student-service-hub/offices/"}
+
+ARTICLE_THRESHOLD = 0.62   # minimum relevance for a curated article / office card picked by search alone
+MANUAL_THRESHOLD = 0.6    # minimum relevance for a handbook section to be quoted without AI
+SUPPORT_THRESHOLD = 0.4   # minimum relevance for extra evidence given to the model
+
+
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
+def _get(item: Any, key: str) -> Any:
+    return item.get(key) if isinstance(item, dict) else getattr(item, key, None)
+
+
+def previous_topic(history: list) -> str | None:
+    for item in reversed(history):
+        topic = _get(item, "topicId")
+        if _get(item, "role") == "assistant" and topic in BY_ID:
+            return topic
+    return None
+
+
+def previous_user(history: list) -> str:
+    for item in reversed(history):
+        if _get(item, "role") == "user":
+            return str(_get(item, "content") or "")[:300]
+    return ""
+
+
+def formatted(doc: dict, style: str) -> str:
+    answer = doc["answer"].strip()
+    points = [line.lstrip()[2:] for line in answer.splitlines() if line.lstrip().startswith(("- ", "* "))]
+    short = doc.get("shortAnswer") or answer.splitlines()[0]
+    if style == "concise":
+        return short + ("\n\n**Key steps**\n" + "\n".join("- " + p for p in points[:3]) if points else "") + \
+            "\n\n**Switch to In-depth for the full workflow.**"
+    if style == "checklist":
+        items = "\n".join("- ☐ " + p for p in points[:8]) if points else "- ☐ Review the steps on the official page."
+        return f"{short}\n\n**Action checklist**\n{items}\n\n**Before finishing:** confirm the result in the official university system."
+    return answer
+
+
+def reply(answer: str, *, doc: dict | None = None, intent: str | None = None, sources: list | None = None,
+          follow_ups: list | None = None, mode: str = "knowledge-only", notice: str | None = None) -> dict:
+    out = {
+        "answer": answer,
+        "intent": intent or (doc["intent"] if doc else "conversation"),
+        "topicId": doc["id"] if doc else None,
+        "sources": _dedupe(sources if sources is not None else (sources_for(doc) if doc else [])),
+        "followUps": (follow_ups if follow_ups is not None else (doc.get("followUps", []) if doc else []))[:3],
+        "mode": mode,
+    }
+    out["intentLabel"] = INTENT_LABELS.get(out["intent"], out["intent"])
+    if notice:
+        out["notice"] = notice
+    return out
+
+
+def _dedupe(sources: list[dict]) -> list[dict]:
+    seen, out = set(), []
+    for s in sources:
+        url = s.get("url", "")
+        if url.startswith("https://") and url not in seen:
+            seen.add(url)
+            out.append({k: v for k, v in s.items() if v is not None})
+    return out[:6]
+
+
+# ---------------------------------------------------------------------------
+# Conversation layer (kept from the original Python bridge)
+# ---------------------------------------------------------------------------
+GREETING = re.compile(r"^(hi|hey|hello|hiya|good (morning|afternoon|evening)|yo)( there)?$")
+THANKS = re.compile(r"^(thanks|thank you|thank you so much|thx|ty|got it|okay thanks|ok thanks|perfect|great thanks)$")
+CONFUSED = re.compile(r"\b(confusing|confused|unclear|don'?t understand|makes no sense|not helpful|you are wrong|that'?s wrong)\b")
+VAGUE = {"what should i do", "what do i do", "what now", "what next", "then what", "tell me more", "explain more",
+         "who do i contact", "can you explain", "what should i do now", "and then"}
+
+
+def conversation(message: str, history: list, style: str) -> dict | None:
+    q = re.sub(r"\s+", " ", message.lower().strip()).strip("!?., ")
+    prior_id = previous_topic(history)
+    previous = BY_ID.get(prior_id) if prior_id else None
+    if GREETING.match(q):
+        return reply("Hi! I'm CampusCompass, a student-services guide for New York Tech. Ask me about registration, holds, "
+                     "tuition, financial aid, advising, graduation, international student services, transcripts, housing, "
+                     "IT, wellbeing, study skills or careers. What do you need help with?",
+                     intent="greeting", follow_ups=["How do I register for classes?", "I have a hold", "How do I reset my NYIT password?"])
+    if THANKS.match(q):
+        return reply("You're welcome! Ask me anything else whenever you're ready.", intent="courtesy",
+                     follow_ups=["How do I check my tuition bill?", "How do I order my transcript?"])
+    if CONFUSED.search(q):
+        if previous:
+            return reply(f"Thanks for telling me. Let me explain **{previous['title'].lower()}** more simply.\n\n"
+                         + formatted(previous, "concise") + "\n\n**Which part would you like me to explain differently?**",
+                         doc=previous)
+        return reply("Sorry that was confusing. What are you trying to do: clear a hold, register, pay tuition, or something else? "
+                     "I'll walk you through it in simpler steps.", intent="conversation")
+    if not previous and not previous_user(history) and re.search(r"\bhold\b", q) and len(q.split()) <= 6 and \
+            not re.search(r"financial|advising|registration|immuniz|paid|payment|balance|tuition|bill", q):
+        doc = BY_ID["registration_holds"]
+        return reply("**A hold is a restriction on your account that can block registration or other services.**\n\n"
+                     "Common causes are **financial holds** (account balance), **advising holds** (academic clearance) and "
+                     "**missing-document or immunization holds**.\n\n"
+                     "**First step:** open the Student Service HUB and check **My Tasks / Holds** to read the hold name. "
+                     "You don't need to share your student ID.\n\n**Does it say financial, advising, or documentation?**",
+                     doc=doc, follow_ups=["It says financial", "It's an advising hold", "It's an immunization hold"])
+    if previous and prior_id in ("registration_holds", "financial_hold", "scholarship_vs_balance", "payment_confirmation"):
+        if q in ("financial", "it is financial", "it says financial", "it's financial", "financial hold"):
+            doc = BY_ID["financial_hold"]
+            return reply(formatted(doc, style) + "\n\n**Have you already paid, enrolled in a payment plan, or not paid yet?**",
+                         doc=doc, follow_ups=["I already paid", "How do payment plans work?"])
+        if re.search(r"already paid|i paid|paid already|payment.*(not|still)", q):
+            doc = BY_ID["payment_confirmation"]
+            return reply(formatted(doc, style) + "\n\n**If the payment has posted but the hold remains, ask the Bursar to "
+                         "check its release. Don't pay twice.**", doc=doc)
+        if re.search(r"hold.*(still|remain|there|active)|still.*hold", q):
+            doc = BY_ID["financial_hold"]
+            return reply("**If the hold is still showing, confirm the reason before doing anything else.**\n\n"
+                         "1. Check the hold description and payment posting in the Student Service HUB.\n"
+                         "2. Check pending scholarship and Financial Aid Disclosure tasks if relevant.\n"
+                         "3. Ask the Bursar whether the financial restriction has been cleared; Financial Aid can explain missing award requirements.\n\n"
+                         "**Is your payment already posted, or are you waiting for a scholarship credit?**",
+                         doc=doc, follow_ups=["My payment is posted", "My scholarship is pending"])
+    if q in VAGUE:
+        if previous:
+            return reply(f"**For {previous['title'].lower()}, here's what I'd do next:**\n\n" + formatted(previous, "concise")
+                         + "\n\n**Which step have you already tried?**", doc=previous)
+        return reply("I can help you figure that out. **What situation are you facing?** For example a registration hold, "
+                     "a missing scholarship, a graduation requirement, a housing question or exam stress.", intent="conversation",
+                     follow_ups=["I have a registration hold", "How do I apply for graduation?"])
+    return None
+
+
+# ---------------------------------------------------------------------------
+# Understanding
+# ---------------------------------------------------------------------------
+FOLLOW_UP = re.compile(r"^(and |what about|what if|how about|is it|does it|can i|where is it|why|when|that |it |also |"
+                       r"what does|what happens|then |so |how long|who )")
+
+
+def contextual_article(message: str, history: list) -> str | None:
+    q = normalize(message)
+    prior = previous_topic(history) or route_rule(previous_user(history))
+    if not prior or prior not in BY_ID:
+        return None
+    group = BY_ID[prior]["intent"]
+    if group == "graduation":
+        if re.search(r"denied|rejected|pending|not approved|status", q): return "graduation_status"
+        if re.search(r"diploma|proof of degree|certificate", q): return "diploma_delivery"
+        if re.search(r"degree audit|requirement|missing course|capstone", q): return "degree_audit"
+    if group == "course_registration":
+        if re.search(r"full|wait.?list|no seats|closed", q): return "waitlist"
+        if re.search(r"prerequisit|permission|consent", q): return "prerequisite_permission"
+        if re.search(r"\bhold\b|block", q): return "registration_holds"
+        if re.search(r"really got in|confirm|am i (in|enrolled)", q): return "enrollment_confirmation"
+    if group in ("financial_aid", "tuition_payments") and re.search(r"\bhold\b|block", q): return "financial_hold"
+    if group == "financial_aid" and re.search(r"posted|on my bill|balance|still missing", q): return "scholarship_vs_balance"
+    if group == "tuition_payments" and re.search(r"confirmation|receipt|still owe|not showing", q): return "payment_confirmation"
+    if FOLLOW_UP.search(q) and not route_rule(message) and len(tokenize(message)) <= 6:
+        return prior
+    return None
+
+
+def understand(message: str, history: list) -> tuple[dict | None, str]:
+    """Return (primary article or office card, search query)."""
+    remembered = contextual_article(message, history)
+    prev = previous_user(history)
+    query = f"{prev} {message}" if (remembered or (FOLLOW_UP.search(normalize(message)) and len(tokenize(message)) <= 6)) and prev else message
+    article_id = route_rule(message) or remembered
+    if not article_id:
+        hits = search(query, k=3, kinds=("article", "directory"))
+        if hits and hits[0][1] >= ARTICLE_THRESHOLD:
+            article_id = hits[0][0].article_id
+    return (BY_ID.get(article_id) if article_id else None), query
+
+
+PRIVATE_LOOKUP = re.compile(r"\b(what('?s| is) my (gpa|balance|grade|scholarship amount|application status)|how much do i owe|"
+                            r"how much (was i|am i|have i been) awarded|check my (account|balance|grades?|records?))\b")
+
+
+# ---------------------------------------------------------------------------
+# Answering
+# ---------------------------------------------------------------------------
+def related_docs(message: str, doc: dict) -> list[dict]:
+    q = normalize(message)
+    ids: list[str] = []
+    if re.search(r"scholarship|financial aid|\baid\b", q) and re.search(r"\bhold\b|regist", q):
+        ids = ["scholarship_vs_balance", "financial_aid_disclosure", "financial_hold", "registration_holds"]
+    elif doc["id"] == "opt_vs_cpt":
+        ids = ["opt", "cpt"]
+    elif doc["id"] == "payment_confirmation" and re.search(r"\bhold\b", q):
+        ids = ["financial_hold"]
+    return [BY_ID[i] for i in ids if i in BY_ID and i != doc["id"]]
+
+
+def local_answer(message: str, doc: dict, related: list[dict], style: str) -> str:
+    q = normalize(message)
+    if doc["id"] in ("scholarship_vs_balance", "financial_aid_disclosure", "financial_aid") and \
+            any(r["id"] == "financial_hold" for r in related):
+        aid, hold = BY_ID["scholarship_vs_balance"], BY_ID["financial_hold"]
+        return ("**When aid is missing and registration is blocked, treat it as a two-part workflow, not one mystery error.** "
+                "A missing scholarship doesn't prove what caused a hold, so check both.\n\n"
+                "**1. Check the scholarship or aid posting**\n" + formatted(aid, style) +
+                "\n\n**2. Check the actual hold**\n" + formatted(hold, style) +
+                "\n\n**Privacy:** I can't see your student ledger. Don't share student IDs, account screenshots or payment credentials here.")
+    if doc["id"] == "payment_confirmation" and re.search(r"\bhold\b", q):
+        return formatted(doc, style) + ("\n\n**If your payment has posted but the hold is still there,** ask the Bursar to "
+                                        "confirm the hold has been released. Don't pay a second time.")
+    return formatted(doc, style)
+
+
+def extractive_answer(passage: Passage, style: str) -> str:
+    lines = [ln.strip() for ln in passage.text.splitlines() if ln.strip()]
+    prose = [ln for ln in lines if not ln.startswith("-") and not ln.lower().startswith("action-oriented")]
+    steps = [ln.lstrip("- ").strip() for ln in lines if ln.startswith("-")]
+    title = passage.title.split(" (")[0]
+    intro = f"**Here's what the CampusCompass handbook says about {title.lower()}.**"
+    body = " ".join(prose)[:900]
+    if style == "concise":
+        return f"{intro}\n\n{body[:350].rsplit(' ', 1)[0]}…"
+    if style == "checklist":
+        items = "\n".join("- ☐ " + s for s in steps) or "- ☐ Review the official page linked below."
+        return f"{intro}\n\n**Action checklist**\n{items}"
+    step_text = ("\n\n**Steps**\n" + "\n".join("- " + s for s in steps)) if steps else ""
+    return f"{intro}\n\n{body}{step_text}\n\nCheck the linked university page for the current details."
+
+
+FALLBACK = ("**I don't have verified NYIT information on that yet, so I won't guess.**\n\n"
+            "**Where to get a reliable answer**\n"
+            "- The **Student Service HUB** lists every student-services office and your own tasks and holds.\n"
+            "- Not sure which office? The HUB's **Offices** page explains who handles what (Registrar, Bursar, Financial Aid, Advising, OIE).\n"
+            "- Your **academic advisor** is a good first stop for anything academic.\n\n"
+            "I can help with registration, holds, tuition and aid, advising, graduation, international students, transcripts, "
+            "housing, IT and passwords, counseling and accessibility, campus safety, study skills and careers.")
+
+
+def answer(message: str, history: list | None = None, style: str = "detailed", today: dt.date | None = None) -> dict:
+    history = list(history or [])
+    message = str(message or "").strip()[:1000]
+    style = style if style in ("detailed", "concise", "checklist") else "detailed"
+
+    crisis = crisis_response(message)
+    if crisis:
+        return crisis
+    if private_data(message):
+        return reply(PRIVATE_REPLY, intent="out-of-scope", sources=[],
+                     follow_ups=["How do I reset my NYIT password?", "Who can help with my account?"])
+    limit = boundary(message)
+    if limit:
+        return reply(limit, intent="out-of-scope", sources=[],
+                     follow_ups=["Which office handles my question?", "How do I find my academic advisor?"])
+    chat = conversation(message, history, style)
+    if chat:
+        return chat
+
+    doc, query = understand(message, history)
+    related = related_docs(message, doc) if doc else []
+
+    # Evidence for the model: primary + related articles, then the best handbook sections and office cards.
+    evidence: list[Passage] = [PASSAGE_BY_ID[d["id"]] for d in ([doc] if doc else []) + related]
+    hits = search(query, k=8)
+    for passage, score in hits:
+        if len(evidence) >= 6:
+            break
+        if score >= SUPPORT_THRESHOLD and passage.id not in {p.id for p in evidence}:
+            evidence.append(passage)
+    if not evidence:
+        evidence = [PASSAGE_BY_ID["service_triage"], PASSAGE_BY_ID["contact_hub"]]
+
+    private_prefix = ("**I can't see your student account or personal records,** but here's how to check it yourself.\n\n"
+                      if PRIVATE_LOOKUP.search(normalize(message)) else "")
+
+    generated = llm.compose(message, history, evidence, style, today=today)
+    if generated:
+        evidence_text = "\n".join(p.title + "\n" + p.text + "\n" + p.url for p in evidence)
+        missing = llm.ungrounded_specifics(generated, evidence_text + "\n" + message)
+        if not missing:
+            cited = [evidence[n - 1] for n in llm.cited_numbers(generated) if 0 < n <= len(evidence)]
+            sources = [s for p in (cited or evidence[:3]) for s in p.sources]
+            return reply(generated, doc=doc, intent=doc["intent"] if doc else "general", sources=sources,
+                         follow_ups=(doc.get("followUps") if doc else ["Which office handles my question?"]), mode="ai-rag")
+        print(f"[campuscompass] discarded AI answer with unsupported details: {missing[:3]}")
+        notice = "The AI draft included details I couldn't verify, so this is the verified knowledge-base answer."
+    else:
+        notice = "AI generation unavailable; showing the verified knowledge-base answer." if llm.ai_enabled() else None
+
+    if doc:
+        text = private_prefix + local_answer(message, doc, related, style)
+        sources = [s for d in [doc] + related for s in sources_for(d)]
+        return reply(text, doc=doc, sources=sources, notice=notice)
+    best = next(((p, s) for p, s in hits if p.kind == "manual"), None)
+    if best and best[1] >= MANUAL_THRESHOLD:
+        return reply(extractive_answer(best[0], style), intent="handbook", sources=best[0].sources,
+                     follow_ups=["Which office handles this?", "How do I contact the Student Service HUB?"], notice=notice)
+    return reply(FALLBACK, intent="fallback", sources=[],
+                 follow_ups=["Which office handles my question?", "How do I find my academic advisor?"], notice=notice)

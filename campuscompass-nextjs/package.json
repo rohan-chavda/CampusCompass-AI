@@ -1,8 +1,8 @@
 {
   "name": "campuscompass-ai-nextjs",
-  "version": "3.1.0",
+  "version": "5.0.0",
   "private": true,
-  "description": "CampusCompass AI 3.1 Next.js student services chatbot with detailed answer-first document-grounded RAG",
+  "description": "CampusCompass AI 5.0 Next.js front end for the Python RAG answer service",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
