@@ -20,6 +20,8 @@ export const TOPICS: Topic[] = [
   { id: 'graduation', title: 'Graduation', question: 'How do I apply for graduation?', summary: 'Graduation applications and requirements.', group: 'academics', icon: 'graduation', color: 'pink', kicker: 'ACADEMICS', searchTerms: 'graduate commencement degree diploma' },
   { id: 'international', title: 'International students', question: 'What support is available for international students?', summary: 'Where to find general OPT, CPT, and I-20 help.', group: 'support', icon: 'globe', color: 'yellow', kicker: 'STUDENT SUPPORT', searchTerms: 'visa international OIE DSO F-1 CPT OPT I-20' },
   { id: 'transcripts', title: 'Transcripts & grades', question: 'How do I order my official transcript?', summary: 'Official documents and academic records.', group: 'academics', icon: 'file', color: 'indigo', kicker: 'ACADEMICS', searchTerms: 'records registrar transcripts grades GPA' },
+  { id: 'study', title: 'Study & research skills', question: 'How does active recall and spaced repetition work?', summary: 'Learn effective study habits, writing, and research.', group: 'academics', icon: 'book', color: 'purple', kicker: 'STUDENT SUCCESS', searchTerms: 'study plan active recall citations academic writing research notes' },
+  { id: 'career', title: 'Career readiness', question: 'How should I prepare for an internship interview?', summary: 'Resumes, interviews, and networking skills.', group: 'support', icon: 'award', color: 'blue', kicker: 'STUDENT SUCCESS', searchTerms: 'resume internship interview networking career fair job search' },
 ];
 export const SUGGESTED_QUESTIONS = [
   'What is the difference between graduation and commencement?',
@@ -28,4 +30,6 @@ export const SUGGESTED_QUESTIONS = [
   'Can I pay tuition in installments?',
   'How can international students get general CPT information?',
   'When do Spring 2027 classes start?',
+  'How does active recall work?',
+  'How do I improve my internship resume?',
 ];

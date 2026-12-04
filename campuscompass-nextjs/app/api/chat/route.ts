@@ -40,6 +40,40 @@ export async function POST(request: NextRequest) {
           'content' in m && typeof m.content === 'string'
         ).map((m: HistoryEntry) => ({ role: m.role, content: m.content.slice(0, 1000), topicId: typeof m.topicId === 'string' && KNOWLEDGE.some(d => d.id === m.topicId) ? m.topicId : undefined }))
       : [];
+    // Optional Python backend: server-side only. The browser still calls /api/chat.
+    // A failed local bridge does not break the existing demo experience.
+    const pythonUrl = process.env.PYTHON_API_URL?.trim();
+    if (pythonUrl) {
+      try {
+        const endpoint = new URL('/chat', pythonUrl);
+        if (!['http:', 'https:'].includes(endpoint.protocol)) throw new Error('Unsupported protocol');
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 8000);
+        try {
+          const upstream = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: input.message, history, style }),
+            cache: 'no-store',
+            signal: controller.signal,
+          });
+          if (!upstream.ok) throw new Error('Python API unavailable');
+          const response: unknown = await upstream.json();
+          if (!response || typeof response !== 'object') throw new Error('Invalid Python response');
+          const parsed = response as Record<string, unknown>;
+          if (
+            typeof parsed.answer !== 'string' || !parsed.answer.trim() ||
+            typeof parsed.intent !== 'string' || !Array.isArray(parsed.sources) ||
+            !Array.isArray(parsed.followUps) || (parsed.mode !== 'knowledge-only' && parsed.mode !== 'ai-rag')
+          ) throw new Error('Unexpected Python response');
+          return NextResponse.json(parsed, { headers: { 'Cache-Control': 'no-store' } });
+        } finally {
+          clearTimeout(timeout);
+        }
+      } catch {
+        // Fall through to the original TypeScript engine for classroom reliability.
+      }
+    }
     const answer = await aiAnswer(input.message, history, style);
     return NextResponse.json(answer, { headers: { 'Cache-Control': 'no-store' } });
   } catch {

@@ -1,0 +1,240 @@
+[
+  {
+    "id": "study_plan",
+    "intent": "study_skills",
+    "title": "Build a realistic weekly study plan",
+    "url": "https://lsc.cornell.edu/guidelines-for-creating-a-study-schedule-2/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "study schedule",
+      "time management",
+      "assignments",
+      "procrastination"
+    ],
+    "questions": [
+      "How can I build a study schedule?"
+    ],
+    "passage": "Schedule specific, achievable work rather than vaguely intending to study.",
+    "shortAnswer": "**A useful study plan starts with your actual commitments.**",
+    "answer": "**A useful study plan starts with your actual commitments.**\n\n**How to build it**\n- List fixed classes, work shifts, and assignment deadlines first.\n- Break each large task into smaller deliverables such as outlining, reading, solving examples, and revising.\n- Assign one realistic time block to each small task, with a clear finish line.\n- Include short review sessions across multiple days, not one cramming session.\n- Leave buffer time and adjust the plan each week.\n\n**Example:** Replace “study finance on Sunday” with “Sunday 3:00–3:40, solve five time-value-of-money practice questions and note mistakes.”\n\n**Common trap:** Filling every hour on a timetable leaves no flexibility and makes the schedule impossible to maintain.",
+    "followUps": [],
+    "section": "Student success (educational guidance, not institutional policy)"
+  },
+  {
+    "id": "study_methods",
+    "intent": "study_skills",
+    "title": "Active recall and spaced practice",
+    "url": "https://lsc.cornell.edu/guidelines-for-creating-a-study-schedule-2/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "active recall",
+      "spaced repetition",
+      "study better",
+      "remember material",
+      "memorization"
+    ],
+    "questions": [
+      "How does active recall work?"
+    ],
+    "passage": "Retrieval practice asks the learner to reconstruct answers before looking at notes. Spacing revisits topics over several sessions.",
+    "shortAnswer": "**Active recall means trying to remember information before you look it up.** Spaced practice means reviewing that material on multiple days.",
+    "answer": "**Active recall means trying to remember information before you look it up.** Spaced practice means reviewing that material on multiple days.\n\n**Try this**\n- Read a short section, close the notes, and write what you remember.\n- Check your answers against the material and correct missing details.\n- Convert difficult ideas into questions or flashcards.\n- Revisit those questions after a day, a few days, and again later.\n- Mix topics and practice explaining concepts to another person.\n\n**Example:** Instead of rereading an ANN chapter five times, explain the differences between SGD and Adam without notes, then check your explanation.\n\n**Common trap:** Recognizing a highlighted sentence is not the same as being able to retrieve and use it.",
+    "followUps": [],
+    "section": "Student success (educational guidance, not institutional policy)"
+  },
+  {
+    "id": "notes",
+    "intent": "study_skills",
+    "title": "Take clearer notes with the Cornell method",
+    "url": "https://lsc.cornell.edu/guidelines-for-creating-a-study-schedule-2/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "cornell notes",
+      "note taking",
+      "lecture notes",
+      "organize notes"
+    ],
+    "questions": [
+      "How can I take better lecture notes?"
+    ],
+    "passage": "Cornell note-taking separates main notes, question cues, and a short summary for later retrieval.",
+    "shortAnswer": "**Turn lecture notes into questions you can answer later.**",
+    "answer": "**Turn lecture notes into questions you can answer later.**\n\n**Simple Cornell layout**\n- Use the large right-hand area for main ideas, examples, and definitions.\n- In the narrow left-hand column, write short cue questions after class.\n- At the bottom, summarize the page in two or three sentences.\n- Hide the notes column and answer the cue questions from memory.\n- Compare the explanation with class materials before a quiz.\n\n**Example:** A lecture note saying “RAG grounds an LLM in retrieved documents” can become “Why does RAG reduce unsupported claims?” in the cue column.",
+    "followUps": [],
+    "section": "Student success (educational guidance, not institutional policy)"
+  },
+  {
+    "id": "research",
+    "intent": "study_skills",
+    "title": "Evaluate scholarly sources",
+    "url": "https://owl.purdue.edu/owl/research_and_citation/conducting_research/evaluating_sources_of_information/index.html",
+    "updated": "2026-12-02",
+    "keywords": [
+      "credible source",
+      "research",
+      "journal",
+      "academic sources",
+      "scholarly"
+    ],
+    "questions": [
+      "How can I tell whether a research source is credible?"
+    ],
+    "passage": "Check authorship, publication context, evidence, date, relevance, and corroboration when evaluating sources.",
+    "shortAnswer": "**A credible source should be relevant, traceable, and supported by evidence.**",
+    "answer": "**A credible source should be relevant, traceable, and supported by evidence.**\n\n**Source evaluation checklist**\n- Check who wrote the material and their relevant experience.\n- Identify whether it is a scholarly journal article, book, news story, marketing page, or personal opinion.\n- Look for primary evidence, references, and clear methodology where appropriate.\n- Check publication and update dates, especially in fast-changing fields.\n- Compare important claims against another independent source.\n- Distinguish a study's actual findings from the author's interpretation.\n\n**Example:** A peer-reviewed AI study may be appropriate for a methodology section; a company's marketing blog may only support a claim about its own product.",
+    "followUps": [],
+    "section": "Student success (educational guidance, not institutional policy)"
+  },
+  {
+    "id": "writing",
+    "intent": "study_skills",
+    "title": "Plan and improve an academic paper",
+    "url": "https://owl.purdue.edu/owl/research_and_citation/conducting_research/evaluating_sources_of_information/index.html",
+    "updated": "2026-12-02",
+    "keywords": [
+      "essay",
+      "write a paper",
+      "academic writing",
+      "thesis statement",
+      "outline"
+    ],
+    "questions": [
+      "How should I begin a research paper?"
+    ],
+    "passage": "Academic writing benefits from a clear question, evidence-based thesis, outlined sections, and revision.",
+    "shortAnswer": "**Start with a focused question, not a blank document.**",
+    "answer": "**Start with a focused question, not a blank document.**\n\n**Writing workflow**\n- Read the assignment rubric and define the question you must answer.\n- Create a working thesis that you can defend with sources.\n- Build a section outline around claims, evidence, and explanations.\n- Draft paragraphs with one main idea each.\n- Cite paraphrases and quotations as you write; do not rely on memory later.\n- Revise structure first, then clarity, grammar, and formatting.\n\n**Common trap:** Collecting many articles without identifying how each one supports your argument.",
+    "followUps": [],
+    "section": "Student success (educational guidance, not institutional policy)"
+  },
+  {
+    "id": "citations",
+    "intent": "study_skills",
+    "title": "Citations and responsible paraphrasing",
+    "url": "https://owl.purdue.edu/owl/avoiding_plagiarism/plagiarism_faq.html",
+    "updated": "2026-12-02",
+    "keywords": [
+      "citation",
+      "plagiarism",
+      "paraphrasing",
+      "sources",
+      "references"
+    ],
+    "questions": [
+      "How should I cite sources in my research?"
+    ],
+    "passage": "A citation identifies whose evidence or ideas support a statement, including when material is paraphrased.",
+    "shortAnswer": "**Citation is about attribution, not just quotation marks.**",
+    "answer": "**Citation is about attribution, not just quotation marks.**\n\n**Reliable process**\n- Record the full title, author, publisher or journal, publication date, and URL/DOI when collecting each source.\n- Clearly distinguish your own reasoning from another author's findings.\n- When paraphrasing, restate the idea in your own structure, then cite the original.\n- Use quotation marks for exact wording and follow the requested citation style.\n- Cross-check in-text citations against the final bibliography.\n- Verify generated citations manually; AI citation strings may contain errors.\n\n**Important:** Follow your instructor's permitted-AI and academic-integrity rules.",
+    "followUps": [],
+    "section": "Student success (educational guidance, not institutional policy)"
+  },
+  {
+    "id": "presentation",
+    "intent": "study_skills",
+    "title": "Present an academic project clearly",
+    "url": "https://owl.purdue.edu/owl/research_and_citation/conducting_research/evaluating_sources_of_information/index.html",
+    "updated": "2026-12-02",
+    "keywords": [
+      "presentation",
+      "public speaking",
+      "slides",
+      "pitch"
+    ],
+    "questions": [
+      "How do I make a better university presentation?"
+    ],
+    "passage": "A focused claim, clear structure, restrained visuals, evidence, and rehearsal improve presentations.",
+    "shortAnswer": "**Your audience should understand the problem before the technology.**",
+    "answer": "**Your audience should understand the problem before the technology.**\n\n**Presentation sequence**\n- Open with a relatable problem and explain why it matters.\n- State what the project does in one plain sentence.\n- Show three meaningful capabilities rather than every menu.\n- Explain how information is retrieved and verified.\n- State limitations and ethical boundaries honestly.\n- Rehearse transitions and have a fallback demo plan.\n\n**Example for CampusCompass:** Show an ambiguous hold question, a follow-up about payment, and the supporting university reference rather than only reading a feature list.",
+    "followUps": [],
+    "section": "Student success (educational guidance, not institutional policy)"
+  },
+  {
+    "id": "resume",
+    "intent": "career_readiness",
+    "title": "Write a focused internship resume",
+    "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "resume",
+      "cv",
+      "internship application",
+      "experience",
+      "bullet points"
+    ],
+    "questions": [
+      "How can I improve my internship resume?"
+    ],
+    "passage": "Resumes should present relevant achievements with concrete evidence and clear formatting.",
+    "shortAnswer": "**Write the resume for the role, not for every job at once.**",
+    "answer": "**Write the resume for the role, not for every job at once.**\n\n**Improvement process**\n- Read the job description and identify the requirements you can honestly demonstrate.\n- Place your most relevant education, projects, and experience near the top.\n- Use action verbs and describe the result or scope of your contributions.\n- Quantify only achievements you can verify; never invent metrics.\n- Use clear sections and readable formatting.\n- Check dates, spelling, consistency, and links before submitting.\n\n**Example:** Replace “worked on dashboards” with “built a dashboard that summarized weekly support activity for the operations team,” if that accurately describes your work.",
+    "followUps": [],
+    "section": "Student success (educational guidance, not institutional policy)"
+  },
+  {
+    "id": "interviews",
+    "intent": "career_readiness",
+    "title": "Prepare for an internship interview",
+    "url": "https://careerservices.fas.harvard.edu/resources/interviewing/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "interview",
+      "job interview",
+      "internship interview",
+      "star method",
+      "behavioral"
+    ],
+    "questions": [
+      "How should I prepare for an interview?"
+    ],
+    "passage": "Interview preparation combines knowledge of the position with practice explaining experience and asking questions.",
+    "shortAnswer": "**Prepare a few genuine stories you can explain clearly.**",
+    "answer": "**Prepare a few genuine stories you can explain clearly.**\n\n**Interview checklist**\n- Research the organization's products, customers, and role responsibilities.\n- Prepare a concise introduction connecting your experience to the role.\n- Practice situations involving teamwork, problem-solving, learning, and conflict.\n- Use Situation–Task–Action–Result to organize behavioral examples.\n- Review technical concepts genuinely relevant to the position.\n- Prepare thoughtful questions about the team's expectations and success measures.\n\n**Common trap:** Memorizing long scripts so rigidly that you cannot adapt to a follow-up question.",
+    "followUps": [],
+    "section": "Student success (educational guidance, not institutional policy)"
+  },
+  {
+    "id": "networking",
+    "intent": "career_readiness",
+    "title": "Approach networking and career fairs",
+    "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/",
+    "updated": "2026-12-02",
+    "keywords": [
+      "networking",
+      "career fair",
+      "linkedin",
+      "professional introduction"
+    ],
+    "questions": [
+      "How do I network at a career fair?"
+    ],
+    "passage": "Effective networking begins with a concise introduction, genuine curiosity, and appropriate follow-up.",
+    "shortAnswer": "**Treat networking as a conversation, not a request for a job.**",
+    "answer": "**Treat networking as a conversation, not a request for a job.**\n\n**Try these steps**\n- Research a few organizations or speakers before the event.\n- Prepare a short introduction: your studies, interests, and a relevant project.\n- Ask what kinds of problems the team works on and what early-career skills matter.\n- Listen, take brief notes, and avoid making claims you cannot support.\n- If invited, follow up with a short message mentioning something specific you discussed.\n\n**Example:** “I'm studying business analytics and building a student-services RAG assistant. I'd love to hear how your team measures the quality of AI responses.”",
+    "followUps": [],
+    "section": "Student success (educational guidance, not institutional policy)"
+  },
+  {
+    "id": "digital_safety",
+    "intent": "study_skills",
+    "title": "Recognize student phishing messages",
+    "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing",
+    "updated": "2026-12-02",
+    "keywords": [
+      "phishing",
+      "suspicious email",
+      "login security",
+      "scam",
+      "fake scholarship"
+    ],
+    "questions": [
+      "How do I tell whether a university email is phishing?"
+    ],
+    "passage": "Phishing messages often exploit urgency and impersonate trusted brands or university offices.",
+    "shortAnswer": "**Don't sign in from a suspicious link just because a message looks official.**",
+    "answer": "**Don't sign in from a suspicious link just because a message looks official.**\n\n**Basic checks**\n- Verify the sender and whether the message contains surprising urgency or requests for secrets.\n- Avoid opening attachments or clicking links you did not expect.\n- Navigate to the university's portal using a trusted bookmark or typed address.\n- Confirm suspicious instructions using an independently known official contact channel.\n- Report suspicious messages using your institution's reporting procedure.\n\n**Important:** Never share passwords, one-time sign-in codes, student IDs, or bank details with a chatbot.",
+    "followUps": [],
+    "section": "Student success (educational guidance, not institutional policy)"
+  }
+]

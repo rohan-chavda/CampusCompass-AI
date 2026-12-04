@@ -35,9 +35,9 @@ test('Private key only used on the server and chat is not stored in localStorage
   assert.match(app,/localStorage\.setItem\('campuscompass-theme'/);
   assert.doesNotMatch(app,/localStorage\.setItem\(['"](?:chat|messages|history|conversation)/);
 });
-test('Eight supported intents and required RAG handouts are retained', () => {
+test('Ten supported intents and required RAG handouts are retained', () => {
   const topics = read('lib/topics.ts');
-  assert.equal((topics.match(/kicker: '/g) || []).length,8);
+  assert.equal((topics.match(/kicker: '/g) || []).length,10);
   for (const name of ['CampusCompass_RAG_01_registration','CampusCompass_RAG_02_advising','CampusCompass_RAG_03_accounts','CampusCompass_RAG_04_aid','CampusCompass_RAG_05_graduation','CampusCompass_RAG_06_international','CampusCompass_RAG_07_records']) {
     assert.ok(existsSync(new URL(`rag-documents/${name}.docx`,root)));
     assert.ok(existsSync(new URL(`rag-documents/${name}.txt`,root)));
