@@ -1,15 +1,17 @@
-# CampusCompass AI 4.0 — Demo Release
+# CampusCompass AI 5.0 — Next.js front end
 
 **BUSA 730 • Practical AI • Next.js 16 + React 19 + TypeScript**
 
 CampusCompass is an **independently built classroom prototype**, not an official New York Tech product. It explains university administration in plain English, gives procedural instructions, retains conversation context, and displays references for fact-checking.
 
-**What's new:** 36 curated procedural articles (previously 21), seven rewritten DOCX/TXT RAG manuals (2–4 pages each), scenario-aware routing, richer multi-office answer paths, improved follow-up memory, an interactive demo scenario section, and a three-way **In-depth / Quick / Checklist** control. These changes preserve the v3.1 visual design and eight core user intents.
+**v5.0:** all answers now come from the Python API (one engine). See the root README for what changed.
+
+**v4.0:** 36 curated procedural articles (previously 21), seven rewritten DOCX/TXT RAG manuals (2–4 pages each), scenario-aware routing, richer multi-office answer paths, improved follow-up memory, an interactive demo scenario section, and a three-way **In-depth / Quick / Checklist** control. These changes preserve the v3.1 visual design and eight core user intents.
 
 ## Run on Windows in VS Code — simplest approach
 
-1. Extract ZIP. Open the enclosed **`campuscompass-nextjs`** folder containing `package.json` using VS Code → File → Open Folder.
-2. Terminal → New Terminal. Stop the prior v3.1 server using `Ctrl+C` if it is still running.
+1. Double-click `RUN_DEMO_WINDOWS.bat` (it starts the Python API and the website), or do it by hand:
+2. Start the Python API first (see `../python-api/README.md`), then open a second terminal in this folder.
 3. Run:
 
    ```powershell
@@ -35,18 +37,17 @@ The printed presenter script and rapid Q&A are in `project-documents/CampusCompa
 ## Architecture and truthful terminology
 
 ```
-React / Next.js chat page
-  ↓  {message, recent conversation, selected answer depth}
-POST /api/chat (Next.js App Router)
-  ↓  privacy / scope guard
-Intent classification and contextual routing
-  ↓  weighted keyword + phrase retrieval from data/knowledge.json
-  ↓  answer + named source links + next-step suggestions
-Without API key: curated **retrieval-backed prepared answers**
-With server-side OpenAI key: optional **generative RAG** grounded in retrieved passages
+Next.js (this folder): chat UI, topic cards, sources panel, rate limit
+  ↓ POST /api/chat  {message, recent conversation, answer depth}
+Python FastAPI (../python-api): the only answer engine
+  1. safety: crisis hand-off (988 / 911 / Counseling / Title IX), private-data warning, scope boundaries
+  2. conversation: greetings, "that's confusing", "what now?", hold clarification
+  3. routing rules + hybrid retrieval over 47 articles, 16 office guides and the 7 handbooks (36 sections)
+  4. with an OpenAI key: grounded answer with [n] citations, checked for unsupported dates/amounts/contacts
+     without a key: curated answer, else the best handbook section, else "here's who can help"
 ```
 
-The built-in retrieval system is **not an embeddings/vector database** and the documents are not parsed at request time. The `data/knowledge.json` file is the serving corpus; the DOCX/TXT reference guides organize the same domain facts as class deliverables. The no-key fallback is functional, deterministic and suitable for a classroom demo. To enable LLM-generated RAG, copy `.env.example` to `.env.local`, add a server-side `OPENAI_API_KEY`, and restart the server. Do **not** expose keys in a browser or commit `.env.local`.
+The handbooks in `rag-documents/*.txt` are read and chunked by the Python API at startup, so editing them changes answers. With an OpenAI key, embeddings (`text-embedding-3-small`) are added to keyword search. Put the key in `python-api/.env`, never in this folder. The site needs the Python API running; see the root `README.md` for the two-terminal setup.
 
 This version has no user accounts, no account data access, no institutional actions, no online scraping and no model fine-tuning. Information is versioned, not continuously updated. No predictions or individualized financial, legal, medical or immigration decisions. The app is **not yet publicly deployed**.
 
@@ -66,9 +67,9 @@ Sources are direct links to public New York Tech pages, last reviewed **December
 
 ## Tests and validation
 
-The test suite covers intent classification, retrieval, multi-turn follow-ups, compound scenarios, payment-plan flows, OPT/CPT distinctions, policy conflicts, privacy and out-of-scope refusal, 36-article coverage and source-aware answers. Run `npm.cmd test` and `npm.cmd run build` in VS Code to confirm your local environment.
+Run `npm.cmd test` and `npm.cmd run build` in VS Code to confirm your local environment.
 
-**Environment caveat:** The release's code-level automated tests and TypeScript syntax checks were run in the authoring environment, but a full Next.js build and browser interaction test could not be executed there because package registry access was unavailable. Your local computer, after installing packages, can complete those checks.
+Answer-quality tests (routing, safety, grounding, evaluation sets) live in `../python-api/tests`. This folder's tests cover the UI structure and the proxy that validates Python's replies. GitHub Actions runs both suites and `next build` on every pull request.
 
 ## Important limitations for your professor
 
@@ -76,12 +77,6 @@ The test suite covers intent classification, retrieval, multi-turn follow-ups, c
 - Student records are unavailable; chatbot cannot access grades, finances or immigration status.
 - Retrieved source text is curated and manually maintained.
 - An OpenAI key adds optional response generation; without it, the bot uses prepared sourced responses.
-- There is no claim of measured time savings, accuracy score or reduced staffing burden without real evaluation.
+- Routing accuracy is measured on labelled question sets in `python-api/eval/` (see the root README); there is no claim of time savings or reduced staffing burden.
 
 Use this as an academic proof of concept rather than a production university service.
-
-## Optional Python RAG backend (FastAPI integration)
-
-The original Next.js frontend and TypeScript chat engine remain in place. An optional Python API is now available under `../python-api`, powered by the existing 36-article corpus. Follow `python-api/README.md` to start the Python server on port 8000 and set `PYTHON_API_URL=http://127.0.0.1:8000` in `.env.local`. Restart Next.js after updating environment variables. This backend is an **experimental feature** and defaults to disabled. If unavailable, Next.js will continue answering using the current TypeScript engine.
-
-This initial bridge does **not** add the Colab student-success guides or live web research yet; those require reviewed source synchronization and explicit API configuration.

@@ -1,90 +1,47 @@
-# CampusCompass AI — Conversational Python RAG Backend
+# CampusCompass Python API
 
-This is the Python backend for the existing CampusCompass Next.js website. It uses **47 curated documents across 10 intents**: 36 campus-service articles and 11 study/research/career guides. The university guides are independent explanations based on public New York Tech pages; they are **not** official policy documents.
+The single answer engine behind the CampusCompass website and the Colab notebook. See the root `README.md` for the full picture.
 
-This is a classroom demonstration. No prediction models, medical/legal/financial advice, personalized immigration decisions, student IDs or private student records.
+## Layout
 
-## Update the existing project (Windows / VS Code)
-
-From your repository root, while already on `feat/python-fastapi-bridge-20261202`:
-
-```powershell
-git pull origin feat/python-fastapi-bridge-20261202
-cd python-api
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m uvicorn main:app --reload --host 127.0.0.1 --port 8000
+```
+main.py                     FastAPI app: GET /health, POST /chat
+campuscompass/
+  corpus.py                 loads articles, office guides and chunks the 7 handbooks (rag-documents/*.txt)
+  safety.py                 crisis hand-off, private-data check, PII redaction, scope boundaries
+  retrieval.py              routing rules, BM25, optional OpenAI embeddings (cached in .cache/)
+  llm.py                    grounded generation (OpenAI Responses API, store=false) + grounding check
+  engine.py                 the pipeline: safety -> conversation -> understanding -> answer
+eval/                       labelled question sets and run_eval.py
+tests/                      unit tests (no network; AI calls are mocked)
 ```
 
-If `.venv` does not exist yet, create it once with `py -m venv .venv`.
+## Run
 
-In a **second terminal**, from the repository root:
-
-```powershell
-cd campuscompass-nextjs
-npm.cmd install
-npm.cmd run dev
+```bash
+pip install -r requirements.txt
+cp .env.example .env        # optional key; see comments inside
+uvicorn main:app --reload --port 8000
 ```
 
-Add `PYTHON_API_URL=http://127.0.0.1:8000` to `campuscompass-nextjs/.env.local` and restart Next.js after changing it. The browser talks only to Next.js; Next.js safely proxies to local Python and uses its TypeScript answers if Python is down.
+Open http://127.0.0.1:8000/docs to try `/chat`, and `/health` to see the mode, model and corpus counts.
 
-Open [the website](http://localhost:3000), [Python API docs](http://127.0.0.1:8000/docs), and [Python API status](http://127.0.0.1:8000/health).
+## Settings (`.env`)
 
-## Two answer modes
+| Variable | Default | Purpose |
+|---|---|---|
+| `OPENAI_API_KEY` | blank | Turns on AI answers and semantic search. Leave blank for free mode. |
+| `OPENAI_MODEL` | `gpt-6-luna` | Small, low-cost model. `gpt-4.1-mini` is deprecated (shutdown Jan 14, 2027). |
+| `OPENAI_EMBEDDING_MODEL` | `text-embedding-3-small` | Embeddings for hybrid search. |
+| `CAMPUSCOMPASS_ENABLE_AI` | `true` | Set `false` to force source-backed mode even with a key. |
+| `CAMPUSCOMPASS_ENABLE_EMBEDDINGS` | `true` | Set `false` to use keyword search only. |
 
-**Curated mode (default, free, no key):** A TF-IDF-based document retrieval engine with high-priority rules for student scenarios, prepared university procedure explanations, 11 additional student-success guides, short follow-up context, feedback handling, and relevant source links. This is not a general ChatGPT-equivalent language model.
+Errors from OpenAI are logged with their type and the engine falls back to the verified answer, so the demo never breaks.
 
-**AI + RAG mode (optional, paid API):** A server-side OpenAI Responses API model uses up to three retrieved reference passages and recent non-sensitive conversation turns to generate natural-language answers. University-specific facts must be supported by the curated materials. The model has no access to private university records or personalized decisions. It can still make mistakes; source verification remains important.
+## Adding knowledge
 
-To enable AI generation:
+- A new office or topic: add a card to `campuscompass-nextjs/data/campus-directory.json` (same fields as the other entries) and, if needed, a routing rule in `retrieval.py`.
+- More detail on an existing process: edit the handbook `.txt` in `rag-documents/`; sections are split on `## ` headings and the `University reference:` line becomes the source link.
+- Then add questions to `eval/gold_questions.csv` and run `python eval/run_eval.py` and the tests.
 
-1. Copy `python-api/.env.example` to `python-api/.env`.
-2. Put your own API key into **that file only**: `OPENAI_API_KEY=...`. Use an API-enabled model name your OpenAI account can access.
-3. Keep `CAMPUSCOMPASS_ENABLE_AI=true`, and restart Python.
-4. Verify the response `mode` changes to `ai-rag` in `POST /chat`, or visit `GET /health`.
-
-**Security:** Do not put the API key into client-side React components, share it with teammates, paste it in messages, or commit it. The Python .gitignore excludes `.env`. API calls cost money separately from a ChatGPT subscription.
-
-If no key is configured, if the optional SDK fails, or if the model is unavailable, the API falls back to curated responses. This is deliberate for a stable classroom demo.
-
-## Try the conversation tests
-
-Ask these **in one chat**:
-
-1. `I have a hold`
-2. `It says financial`
-3. `I already paid`
-4. `What should I do now?`
-5. `You are confusing`
-
-Then start a fresh chat and ask:
-- `My scholarship is missing and I have a registration hold. What should I do?`
-- `Explain active recall and spaced repetition with an example.`
-- `How do I prepare for an internship interview?`
-
-Run regression checks:
-
-```powershell
-# From the repository root
-.\python-api\.venv\Scripts\python.exe -m unittest discover -s python-api/tests -v
-cd campuscompass-nextjs
-npm.cmd test
-npm.cmd run lint
-npm.cmd run build
-```
-
-GitHub Actions also runs Python tests and a Next.js build for this branch.
-
-## Source governance and limitations
-
-- University article serving data: `campuscompass-nextjs/data/knowledge.json`.
-- General student-success article serving data: `campuscompass-nextjs/data/student-guides.json`.
-- Python reads those shared files. No unsupervised scraping.
-- Original DOCX/TXT campus RAG manuals: `campuscompass-nextjs/rag-documents/`.
-- University information is a reviewed snapshot, not a live university database.
-- The AI instructions prohibit fabricated fees, deadlines, eligibility, institutional approvals, and made-up citations.
-- No training/fine-tuning on historical or personal data; no predictions and no direct actions on student accounts.
-- **Live web search is not part of this local Python integration.** It would require a separate verified-source workflow and review.
-
-Only bind this demo service to `127.0.0.1` for now. Public deployment requires rate limiting, authentication, API usage controls, and more robust input/privacy safeguards.
-
-See `SOURCE_GOVERNANCE.md` for answer-quality standards and handout compliance.
+See `SOURCE_GOVERNANCE.md` for answer-quality standards and the course handout boundaries.

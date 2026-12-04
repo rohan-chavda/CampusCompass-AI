@@ -1,0 +1,723 @@
+[
+  {
+    "id": "counseling_wellness",
+    "intent": "student_services",
+    "title": "Counseling & Wellness: mental health support",
+    "url": "https://www.nyit.edu/student-life/counseling-and-wellness/",
+    "updated": "2026-12-04",
+    "keywords": [
+      "counseling",
+      "counselor",
+      "therapist",
+      "therapy",
+      "mental health",
+      "stress",
+      "stressed",
+      "anxiety",
+      "anxious",
+      "depressed",
+      "depression",
+      "lonely",
+      "overwhelmed",
+      "burnout",
+      "wellness",
+      "grief",
+      "panic"
+    ],
+    "questions": [
+      "I need mental health counseling",
+      "Where can I talk to a counselor?",
+      "I'm really stressed and overwhelmed"
+    ],
+    "passage": "New York Tech's Counseling and Wellness Services offers confidential support for students dealing with stress, anxiety, low mood, relationships, adjustment and other personal concerns. Services for enrolled students are generally free and confidential. The office's page lists how to request an appointment on each campus and links to community mental health resources for after-hours or off-campus care. CampusCompass cannot provide counseling or clinical advice; it can only point students to the right people.",
+    "shortAnswer": "**New York Tech's Counseling and Wellness Services offers confidential support for students dealing with stress, anxiety, low mood, relationships, adjustment and other personal concerns.**",
+    "answer": "**New York Tech's Counseling and Wellness Services offers confidential support for students dealing with stress, anxiety, low mood, relationships, adjustment and other personal concerns.**\n\n**How to get help**\n- Open the Counseling & Wellness page and choose your campus to see how to request an appointment.\n- If you are not sure counseling is for you, you can still reach out; a first conversation helps decide next steps.\n- For after-hours or off-campus support, see the Community Mental Health Resources page.\n- If you are in crisis or thinking about harming yourself, call or text 988 (Suicide & Crisis Lifeline) or call 911 now.",
+    "followUps": [
+      "Where can I find disability accommodations?",
+      "How do I contact Campus Security?"
+    ],
+    "section": "Campus directory (where to go; confirm hours and contacts on the linked page)",
+    "references": [
+      {
+        "id": "counseling_wellness",
+        "title": "Counseling & Wellness",
+        "url": "https://www.nyit.edu/student-life/counseling-and-wellness/"
+      },
+      {
+        "id": "community_mental_health",
+        "title": "Community Mental Health Resources",
+        "url": "https://www.nyit.edu/student-life/counseling-and-wellness/community-mental-health-resources/"
+      }
+    ]
+  },
+  {
+    "id": "accessibility_services",
+    "intent": "student_services",
+    "title": "Accessibility Services: disability accommodations",
+    "url": "https://www.nyit.edu/student-life/counseling-and-wellness/accessibility-services/",
+    "updated": "2026-12-04",
+    "keywords": [
+      "accessibility",
+      "disability",
+      "disabilities",
+      "accommodation",
+      "accommodations",
+      "extended time",
+      "testing accommodations",
+      "ada",
+      "adhd",
+      "learning disability",
+      "504"
+    ],
+    "questions": [
+      "How do I get disability accommodations?",
+      "Can I get extra time on exams?"
+    ],
+    "passage": "Accessibility Services, part of Counseling and Wellness, works with students who have documented disabilities to arrange reasonable academic and housing accommodations such as testing adjustments. Students start by registering with the office and providing documentation; accommodations are not retroactive, so it helps to apply early in the term. Faculty receive an accommodation letter rather than medical details.",
+    "shortAnswer": "**Accessibility Services, part of Counseling and Wellness, works with students who have documented disabilities to arrange reasonable academic and housing accommodations such as testing adjustments.**",
+    "answer": "**Accessibility Services, part of Counseling and Wellness, works with students who have documented disabilities to arrange reasonable academic and housing accommodations such as testing adjustments.**\n\n**How to get help**\n- Open the Accessibility Services page and follow the steps to register and submit documentation.\n- Request accommodations early each term; they generally apply going forward, not to past exams.\n- Once approved, share your accommodation letter with each instructor as the office directs.\n- Housing accommodation requests may have separate deadlines; check with Residence Life as well.",
+    "followUps": [
+      "I need mental health counseling",
+      "How do I apply for housing?"
+    ],
+    "section": "Campus directory (where to go; confirm hours and contacts on the linked page)"
+  },
+  {
+    "id": "campus_security",
+    "intent": "student_services",
+    "title": "Campus Security and emergencies",
+    "url": "https://www.nyit.edu/about/offices/campus-security/",
+    "updated": "2026-12-04",
+    "keywords": [
+      "campus security",
+      "security",
+      "safety",
+      "emergency",
+      "unsafe",
+      "escort",
+      "lost and found",
+      "report a crime",
+      "theft",
+      "stolen",
+      "public safety",
+      "police"
+    ],
+    "questions": [
+      "How do I contact Campus Security?",
+      "Something was stolen on campus"
+    ],
+    "passage": "Campus Security responds to emergencies, safety concerns and incidents on New York Tech campuses, and publishes emergency procedures for medical, psychological and critical safety situations. In an immediate emergency, call 911 first. The Campus Security page lists campus-specific contact numbers and services such as reporting incidents.",
+    "shortAnswer": "**Campus Security responds to emergencies, safety concerns and incidents on New York Tech campuses, and publishes emergency procedures for medical, psychological and critical safety situations.**",
+    "answer": "**Campus Security responds to emergencies, safety concerns and incidents on New York Tech campuses, and publishes emergency procedures for medical, psychological and critical safety situations.**\n\n**How to get help**\n- In any immediate emergency, call 911.\n- Use the Campus Security page to find the number for your campus and save it in your phone.\n- Report theft, suspicious activity or safety concerns to Campus Security as soon as you can.\n- Review the Emergency Procedures pages so you know what to do before something happens.",
+    "followUps": [
+      "Where can I talk to a counselor?",
+      "How do I report harassment?"
+    ],
+    "section": "Campus directory (where to go; confirm hours and contacts on the linked page)",
+    "references": [
+      {
+        "id": "campus_security",
+        "title": "Campus Security",
+        "url": "https://www.nyit.edu/about/offices/campus-security/"
+      },
+      {
+        "id": "campus_safety",
+        "title": "Campus Safety",
+        "url": "https://www.nyit.edu/student-life/campus-safety/"
+      }
+    ]
+  },
+  {
+    "id": "title_ix",
+    "intent": "student_services",
+    "title": "Title IX: sexual misconduct, harassment and discrimination",
+    "url": "https://site.nyit.edu/about/title_ix",
+    "updated": "2026-12-04",
+    "keywords": [
+      "title ix",
+      "sexual harassment",
+      "sexual assault",
+      "harassment",
+      "discrimination",
+      "stalking",
+      "dating violence",
+      "domestic violence",
+      "misconduct",
+      "gender based"
+    ],
+    "questions": [
+      "How do I report harassment?",
+      "Who handles Title IX at NYIT?"
+    ],
+    "passage": "New York Tech's Title IX and Gender-Based Misconduct office handles reports of sexual harassment, sexual assault, dating or domestic violence, stalking and gender-based discrimination. Students can learn about reporting options, confidential resources and supportive measures (such as schedule or housing changes) whether or not they file a formal complaint. Counseling and Wellness offers confidential support.",
+    "shortAnswer": "**New York Tech's Title IX and Gender-Based Misconduct office handles reports of sexual harassment, sexual assault, dating or domestic violence, stalking and gender-based discrimination.**",
+    "answer": "**New York Tech's Title IX and Gender-Based Misconduct office handles reports of sexual harassment, sexual assault, dating or domestic violence, stalking and gender-based discrimination.**\n\n**How to get help**\n- If you are in danger, call 911 or Campus Security right away.\n- Open the Title IX page to see reporting options and the Title IX Coordinator's contact details.\n- You can ask about supportive measures without deciding to file a formal complaint.\n- For confidential support, contact Counseling & Wellness; the RAINN hotline (800-656-4673) is available 24/7.",
+    "followUps": [
+      "Where can I talk to a counselor?",
+      "How do I contact Campus Security?"
+    ],
+    "section": "Campus directory (where to go; confirm hours and contacts on the linked page)",
+    "references": [
+      {
+        "id": "title_ix",
+        "title": "Title IX and Gender-Based Misconduct",
+        "url": "https://site.nyit.edu/about/title_ix"
+      },
+      {
+        "id": "nondiscrimination",
+        "title": "Non-Discrimination and Discriminatory Harassment Policy",
+        "url": "https://site.nyit.edu/policies/non_discrimination_and_discriminatory_harassment_policy"
+      }
+    ]
+  },
+  {
+    "id": "health_immunization",
+    "intent": "student_services",
+    "title": "Health requirements and immunizations",
+    "url": "https://www.nyit.edu/student-life/counseling-and-wellness/immunization-policy/",
+    "updated": "2026-12-04",
+    "keywords": [
+      "immunization",
+      "vaccine",
+      "vaccination",
+      "measles",
+      "mmr",
+      "meningitis",
+      "health form",
+      "medical hold",
+      "immunization hold",
+      "sick",
+      "doctor",
+      "health insurance"
+    ],
+    "questions": [
+      "What immunizations do I need?",
+      "I have an immunization hold"
+    ],
+    "passage": "New York State requires students to submit proof of certain immunizations, and New York Tech's immunization policy explains what to submit and where. Missing immunization records can lead to a hold that blocks registration. CampusCompass cannot give medical advice; for illness or medical questions, contact a healthcare provider, and in an emergency call 911.",
+    "shortAnswer": "**New York State requires students to submit proof of certain immunizations, and New York Tech's immunization policy explains what to submit and where.**",
+    "answer": "**New York State requires students to submit proof of certain immunizations, and New York Tech's immunization policy explains what to submit and where.**\n\n**How to get help**\n- Open the Immunization Policy page to see which records are required and how to submit them.\n- If the HUB shows an immunization or health hold, submit the missing record and allow time for processing.\n- For medical symptoms or advice, contact your healthcare provider or urgent care; in an emergency call 911.",
+    "followUps": [
+      "What is a registration hold?",
+      "Where can I talk to a counselor?"
+    ],
+    "section": "Campus directory (where to go; confirm hours and contacts on the linked page)"
+  },
+  {
+    "id": "it_support",
+    "intent": "student_services",
+    "title": "IT help: passwords, NYIT email, Wi-Fi and printing",
+    "url": "https://www.nyit.edu/about/offices/information-technology-services/student-resources/",
+    "updated": "2026-12-04",
+    "keywords": [
+      "password",
+      "reset password",
+      "forgot password",
+      "locked out",
+      "nyit email",
+      "email account",
+      "wifi",
+      "wi-fi",
+      "canvas",
+      "printing",
+      "print",
+      "duo",
+      "mfa",
+      "two factor",
+      "login",
+      "software",
+      "laptop",
+      "it help",
+      "service central"
+    ],
+    "questions": [
+      "How do I reset my NYIT password?",
+      "My NYIT email isn't working",
+      "How do I print on campus?"
+    ],
+    "passage": "New York Tech's Information Technology Services supports student accounts, NYIT email, Wi-Fi, multi-factor sign-in, printing and software. Students can reset or change their NYIT password through the self-service password management site, and the IT Student Resources page links to help for email, Wi-Fi, printing and other tools. Never share your password with anyone, including chatbots or people claiming to be IT staff.",
+    "shortAnswer": "**New York Tech's Information Technology Services supports student accounts, NYIT email, Wi-Fi, multi-factor sign-in, printing and software.**",
+    "answer": "**New York Tech's Information Technology Services supports student accounts, NYIT email, Wi-Fi, multi-factor sign-in, printing and software.**\n\n**How to get help**\n- To reset a forgotten password, use NYIT Password Management (pwreset.nyit.edu) and follow the identity checks.\n- For email, Wi-Fi, printing or software problems, start at the IT Student Resources page.\n- If self-service does not work, contact the IT service desk listed on that page and describe the exact error.\n- Never type your password into a chat or email; IT will not ask for it.",
+    "followUps": [
+      "How do I spot a phishing email?",
+      "How do I log in to the Student Service HUB?"
+    ],
+    "section": "Campus directory (where to go; confirm hours and contacts on the linked page)",
+    "references": [
+      {
+        "id": "it_student_resources",
+        "title": "IT Student Resources",
+        "url": "https://www.nyit.edu/about/offices/information-technology-services/student-resources/"
+      },
+      {
+        "id": "pwreset",
+        "title": "NYIT Password Management",
+        "url": "https://pwreset.nyit.edu/reset/"
+      }
+    ]
+  },
+  {
+    "id": "housing",
+    "intent": "student_services",
+    "title": "Housing and Residence Life",
+    "url": "https://www.nyit.edu/student-life/residence-life/",
+    "updated": "2026-12-04",
+    "keywords": [
+      "housing",
+      "dorm",
+      "dorms",
+      "residence hall",
+      "residence life",
+      "roommate",
+      "room",
+      "live on campus",
+      "apartment",
+      "summer housing",
+      "move in",
+      "ra"
+    ],
+    "questions": [
+      "How do I apply for housing?",
+      "Does NYIT have dorms?"
+    ],
+    "passage": "The Office of Residence Life manages student housing, housing applications, room assignments and residential policies. Housing options differ by campus, so the New York City and Long Island housing pages each describe what is available and how to apply. Housing contracts, fees and deadlines are set by Residence Life, and housing charges appear on the student account.",
+    "shortAnswer": "**The Office of Residence Life manages student housing, housing applications, room assignments and residential policies.**",
+    "answer": "**The Office of Residence Life manages student housing, housing applications, room assignments and residential policies.**\n\n**How to get help**\n- Start at the Residence Life page, then open the housing page for your campus (New York City or Long Island).\n- Check the application steps and deadlines for the term you need, including summer housing if relevant.\n- Read the residence hall contract and community standards before you sign.\n- Contact Residence Life for roommate, room change or move-in questions.",
+    "followUps": [
+      "How do I get disability accommodations?",
+      "How do I view my e-bill?"
+    ],
+    "section": "Campus directory (where to go; confirm hours and contacts on the linked page)",
+    "references": [
+      {
+        "id": "residence_life",
+        "title": "Residence Life",
+        "url": "https://www.nyit.edu/student-life/residence-life/"
+      },
+      {
+        "id": "nyc_housing",
+        "title": "NYC Housing",
+        "url": "https://www.nyit.edu/student-life/nyc/housing/"
+      },
+      {
+        "id": "li_housing",
+        "title": "Long Island Housing",
+        "url": "https://www.nyit.edu/student-life/long-island/housing/"
+      }
+    ]
+  },
+  {
+    "id": "parking_id",
+    "intent": "student_services",
+    "title": "Parking permits, commuting and student ID cards",
+    "url": "https://www.nyit.edu/student-life/long-island/commuting/parking-permits/",
+    "updated": "2026-12-04",
+    "keywords": [
+      "parking",
+      "parking permit",
+      "commute",
+      "commuting",
+      "shuttle",
+      "car",
+      "student id card",
+      "id card",
+      "campus card",
+      "lost id"
+    ],
+    "questions": [
+      "How do I get a parking permit?",
+      "Where do I get my student ID card?"
+    ],
+    "passage": "New York Tech publishes commuting information and parking-permit instructions for the Long Island campus, and campus parking and vehicle rules apply on U.S. campuses. Student identification cards are covered by the college identification card policy, and the New Student Checklist explains early steps such as getting an ID. Rules, fees and pickup locations vary by campus.",
+    "shortAnswer": "**New York Tech publishes commuting information and parking-permit instructions for the Long Island campus, and campus parking and vehicle rules apply on U.S.**",
+    "answer": "**New York Tech publishes commuting information and parking-permit instructions for the Long Island campus, and campus parking and vehicle rules apply on U.S.**\n\n**How to get help**\n- For parking, open the Parking Permits page and follow the request steps for your campus.\n- Review the Commuting page for shuttles and transit options.\n- For a new or replacement student ID card, check the New Student Checklist and your campus's student life contact page.\n- Report a lost ID promptly so it can be deactivated.",
+    "followUps": [
+      "How do I contact Campus Security?",
+      "How do I apply for housing?"
+    ],
+    "section": "Campus directory (where to go; confirm hours and contacts on the linked page)",
+    "references": [
+      {
+        "id": "parking",
+        "title": "Parking Permits",
+        "url": "https://www.nyit.edu/student-life/long-island/commuting/parking-permits/"
+      },
+      {
+        "id": "commuting",
+        "title": "Commuting",
+        "url": "https://www.nyit.edu/student-life/long-island/commuting/"
+      },
+      {
+        "id": "new_student_checklist",
+        "title": "New Student Checklist",
+        "url": "https://www.nyit.edu/academics/academic-success/advising/how-tos-and-resources/new-student-checklist/"
+      }
+    ]
+  },
+  {
+    "id": "career_services",
+    "intent": "career_readiness",
+    "title": "Career Success and Experiential Education (NYIT career office)",
+    "url": "https://www.nyit.edu/academics/academic-success/career-success-and-experiential-education/get-experience/",
+    "updated": "2026-12-04",
+    "keywords": [
+      "career services",
+      "career office",
+      "career center",
+      "career success",
+      "experiential education",
+      "co-op",
+      "job",
+      "jobs",
+      "internship",
+      "handshake",
+      "career advisor",
+      "resume review",
+      "mock interview"
+    ],
+    "questions": [
+      "Where is the NYIT career office?",
+      "Who can review my resume?",
+      "How do I find an internship at NYIT?"
+    ],
+    "passage": "New York Tech's Office of Career Success and Experiential Education helps students explore careers, find internships and jobs, prepare resumes and practice interviews. It also coordinates experiential learning and works with the Office of International Education on CPT and OPT employment questions for F-1 students.",
+    "shortAnswer": "**New York Tech's Office of Career Success and Experiential Education helps students explore careers, find internships and jobs, prepare resumes and practice interviews.**",
+    "answer": "**New York Tech's Office of Career Success and Experiential Education helps students explore careers, find internships and jobs, prepare resumes and practice interviews.**\n\n**How to get help**\n- Start at the Career Success and Experiential Education page to see internship, job and advising resources.\n- Book a career advising session to get your resume reviewed or practice interviewing.\n- International students: confirm CPT/OPT authorization with OIE before starting any work.\n- Use CampusCompass resume, interview and networking guides to prepare before your appointment.",
+    "followUps": [
+      "How should I prepare for an internship interview?",
+      "What is CPT?"
+    ],
+    "section": "Campus directory (where to go; confirm hours and contacts on the linked page)"
+  },
+  {
+    "id": "tutoring_library",
+    "intent": "student_services",
+    "title": "Tutoring, the Learning Center and the library",
+    "url": "https://www.nyit.edu/academics/academic-success/tutoring/learning-center/",
+    "updated": "2026-12-04",
+    "keywords": [
+      "tutor",
+      "tutoring",
+      "learning center",
+      "writing help",
+      "math help",
+      "library",
+      "librarian",
+      "study room",
+      "study space",
+      "books",
+      "databases",
+      "research help"
+    ],
+    "questions": [
+      "Where can I get tutoring?",
+      "What are the library hours?",
+      "Where can I study on campus?"
+    ],
+    "passage": "The Learning Center provides tutoring and academic support for New York Tech students, and the university libraries offer study space, research databases and help from librarians on each campus. The Learning Center's page explains how to book sessions and its policies; the library pages list each campus library's hours and services.",
+    "shortAnswer": "**The Learning Center provides tutoring and academic support for New York Tech students, and the university libraries offer study space, research databases and help from librarians on each campus.**",
+    "answer": "**The Learning Center provides tutoring and academic support for New York Tech students, and the university libraries offer study space, research databases and help from librarians on each campus.**\n\n**How to get help**\n- For tutoring, open the Learning Center page and follow the steps to book a session.\n- For research help, databases or study space, visit the library page for your campus.\n- Library and tutoring hours change by term, so check the current schedule on those pages.\n- Your academic advisor can also suggest course-specific support.",
+    "followUps": [
+      "How does active recall work?",
+      "How do I find credible sources?"
+    ],
+    "section": "Campus directory (where to go; confirm hours and contacts on the linked page)",
+    "references": [
+      {
+        "id": "learning_center",
+        "title": "Learning Center",
+        "url": "https://www.nyit.edu/academics/academic-success/tutoring/learning-center/"
+      },
+      {
+        "id": "library",
+        "title": "Library",
+        "url": "https://www3.nyit.edu/library"
+      }
+    ]
+  },
+  {
+    "id": "clubs_engagement",
+    "intent": "student_services",
+    "title": "Clubs, organizations and student life",
+    "url": "https://www.nyit.edu/student-life/",
+    "updated": "2026-12-04",
+    "keywords": [
+      "club",
+      "clubs",
+      "organization",
+      "organizations",
+      "student government",
+      "events",
+      "student life",
+      "join a club",
+      "start a club",
+      "campusgroups",
+      "greek"
+    ],
+    "questions": [
+      "How do I join a club?",
+      "How do I start a student club?"
+    ],
+    "passage": "Student clubs and organizations at New York Tech are listed by campus, and students can browse and join groups through the campus clubs pages and CampusGroups. Starting a new club generally requires registering it with Student Engagement and meeting its requirements, such as a minimum number of members and an advisor.",
+    "shortAnswer": "**Student clubs and organizations at New York Tech are listed by campus, and students can browse and join groups through the campus clubs pages and CampusGroups.**",
+    "answer": "**Student clubs and organizations at New York Tech are listed by campus, and students can browse and join groups through the campus clubs pages and CampusGroups.**\n\n**How to get help**\n- Browse clubs on the Clubs & Organizations page for your campus (New York City or Long Island).\n- Join groups or RSVP to events through CampusGroups.\n- To start a new club, contact Student Engagement and ask for the club registration requirements.\n- Check Student Life for campus events and involvement opportunities.",
+    "followUps": [
+      "Where can I get tutoring?",
+      "How do I find an internship at NYIT?"
+    ],
+    "section": "Campus directory (where to go; confirm hours and contacts on the linked page)",
+    "references": [
+      {
+        "id": "student_life",
+        "title": "Student Life",
+        "url": "https://www.nyit.edu/student-life/"
+      },
+      {
+        "id": "clubs_nyc",
+        "title": "Clubs & Organizations: New York City",
+        "url": "https://www.nyit.edu/student-life/nyc/clubs-and-organizations/"
+      },
+      {
+        "id": "clubs_li",
+        "title": "Clubs & Organizations: Long Island",
+        "url": "https://www.nyit.edu/student-life/long-island/clubs-and-organizations/"
+      }
+    ]
+  },
+  {
+    "id": "tuition_rates",
+    "intent": "tuition_payments",
+    "title": "Tuition rates and fees (cost per credit)",
+    "url": "https://www.nyit.edu/bursar/undergraduate_tuition_fees",
+    "updated": "2026-12-04",
+    "keywords": [
+      "tuition rate",
+      "tuition cost",
+      "cost per credit",
+      "per credit",
+      "how much is tuition",
+      "tuition fees",
+      "fees",
+      "cost of attendance",
+      "price",
+      "how much does it cost"
+    ],
+    "questions": [
+      "What is the tuition cost per credit?",
+      "How much is tuition?"
+    ],
+    "passage": "CampusCompass does not store tuition rates because they change each academic year and differ by program, level and campus. The Bursar publishes current undergraduate and graduate tuition and fee schedules, and Admissions publishes estimated total costs of attendance. Always use the official schedule for the exact term.",
+    "shortAnswer": "**CampusCompass does not store tuition rates because they change each academic year and differ by program, level and campus.**",
+    "answer": "**CampusCompass does not store tuition rates because they change each academic year and differ by program, level and campus.**\n\n**How to get help**\n- Undergraduates: open the Bursar's Undergraduate Tuition & Fees page.\n- Graduate students: open the Graduate Tuition & Fees page.\n- For a full cost estimate (housing, books and other costs), see Tuition & Costs under Admissions.\n- Your actual charges appear on your e-bill in the Student Service HUB.\n\n**I can't quote a dollar amount** because I don't have a verified current rate; the linked schedules are the authority.",
+    "followUps": [
+      "Can I pay tuition in installments?",
+      "How do I view my e-bill?"
+    ],
+    "section": "Campus directory (where to go; confirm hours and contacts on the linked page)",
+    "references": [
+      {
+        "id": "ug_tuition",
+        "title": "Undergraduate Tuition & Fees",
+        "url": "https://www.nyit.edu/bursar/undergraduate_tuition_fees"
+      },
+      {
+        "id": "grad_tuition",
+        "title": "Graduate Tuition & Fees",
+        "url": "https://www.nyit.edu/bursar/graduate_tuition_fees"
+      },
+      {
+        "id": "tuition_costs",
+        "title": "Tuition & Costs (Estimated Costs)",
+        "url": "https://www.nyit.edu/admissions/costs-and-aid/tuition-and-costs/"
+      }
+    ]
+  },
+  {
+    "id": "transfer_credit",
+    "intent": "student_services",
+    "title": "Taking a course at another college and transferring credit",
+    "url": "https://files.nyit.edu/files/registrar/REGISTRAR_Forms_PermissionToTakeCoursesAtAnotherCollege.pdf",
+    "updated": "2026-12-04",
+    "keywords": [
+      "another college",
+      "other college",
+      "community college",
+      "transfer credit",
+      "transfer credits",
+      "take a class elsewhere",
+      "summer class elsewhere",
+      "permission to take courses",
+      "visiting student",
+      "credit transfer"
+    ],
+    "questions": [
+      "Can I take a class at another college and transfer it?",
+      "How do transfer credits work?"
+    ],
+    "passage": "Current New York Tech students who want to take a course at another college should get approval before enrolling, using the Registrar's Permission to Take Courses at Another College form. The form's rules explain which approvals are needed and conditions such as minimum grades for credit to transfer. Prospective transfer students can estimate how prior credits may apply with the Transfer Credit Evaluator.",
+    "shortAnswer": "**Current New York Tech students who want to take a course at another college should get approval before enrolling, using the Registrar's Permission to Take Courses at Another College form.**",
+    "answer": "**Current New York Tech students who want to take a course at another college should get approval before enrolling, using the Registrar's Permission to Take Courses at Another College form.**\n\n**How to get help**\n- Talk to your academic advisor first to confirm the outside course matches a requirement.\n- Complete the Permission to Take Courses at Another College form and get the approvals it lists before you register elsewhere.\n- After the course, have an official transcript sent to New York Tech so the credit can be posted.\n- Check your degree audit afterward to confirm the credit applied.",
+    "followUps": [
+      "How do I find my academic advisor?",
+      "What is a degree audit?"
+    ],
+    "section": "Campus directory (where to go; confirm hours and contacts on the linked page)",
+    "references": [
+      {
+        "id": "permission_other_college",
+        "title": "Permission to Take Courses at Another College (form)",
+        "url": "https://files.nyit.edu/files/registrar/REGISTRAR_Forms_PermissionToTakeCoursesAtAnotherCollege.pdf"
+      },
+      {
+        "id": "transfer_evaluator",
+        "title": "Transfer Credit Evaluator",
+        "url": "https://www.nyit.edu/admissions/transfer/credits/evaluator/"
+      }
+    ]
+  },
+  {
+    "id": "academic_policies",
+    "intent": "student_services",
+    "title": "Academic policies: probation, incomplete grades, leave of absence",
+    "url": "https://catalog.nyit.edu/policies_and_rules/academic_policies",
+    "updated": "2026-12-04",
+    "keywords": [
+      "academic probation",
+      "probation",
+      "academic standing",
+      "dismissal",
+      "incomplete",
+      "incomplete grade",
+      "leave of absence",
+      "take a semester off",
+      "withdraw from university",
+      "readmission",
+      "pass fail",
+      "repeat a course",
+      "retake",
+      "academic integrity",
+      "dean's list"
+    ],
+    "questions": [
+      "What happens if I'm on academic probation?",
+      "How do I get an incomplete grade?",
+      "Can I take a leave of absence?"
+    ],
+    "passage": "The New York Tech catalog's Academic Policies section is the official source for rules on academic standing and probation, incomplete grades, repeating courses, leaves of absence, withdrawal and readmission. Policies can differ between undergraduate and graduate programs and some programs have additional rules, so students should read the current catalog and confirm their situation with an academic advisor.",
+    "shortAnswer": "**The New York Tech catalog's Academic Policies section is the official source for rules on academic standing and probation, incomplete grades, repeating courses, leaves of absence, withdrawal and readmission.**",
+    "answer": "**The New York Tech catalog's Academic Policies section is the official source for rules on academic standing and probation, incomplete grades, repeating courses, leaves of absence, withdrawal and readmission.**\n\n**How to get help**\n- Open the catalog's Academic Policies page and find the section for your question.\n- Talk to your academic advisor about how the policy applies to you before acting.\n- Incomplete grades usually require instructor agreement; ask your instructor early.\n- A leave of absence or withdrawal can affect financial aid and, for F-1 students, immigration status; check with Financial Aid and OIE first.",
+    "followUps": [
+      "How do I find my academic advisor?",
+      "How do I drop a class?"
+    ],
+    "section": "Campus directory (where to go; confirm hours and contacts on the linked page)",
+    "references": [
+      {
+        "id": "catalog_academic_policies",
+        "title": "Catalog: Academic Policies",
+        "url": "https://catalog.nyit.edu/policies_and_rules/academic_policies"
+      },
+      {
+        "id": "student_handbook",
+        "title": "Student Handbook: U.S. Edition",
+        "url": "https://www3.nyit.edu/policies/collection/student_handbook_us_edition"
+      }
+    ]
+  },
+  {
+    "id": "major_minor",
+    "intent": "student_services",
+    "title": "Changing your major or declaring a minor",
+    "url": "https://site.nyit.edu/registrar/change_your_major",
+    "updated": "2026-12-04",
+    "keywords": [
+      "change major",
+      "change my major",
+      "switch major",
+      "declare major",
+      "minor",
+      "declare a minor",
+      "add a minor",
+      "double major",
+      "major modification"
+    ],
+    "questions": [
+      "How do I change my major?",
+      "How do I add a minor?"
+    ],
+    "passage": "Changing a major or declaring a minor at New York Tech uses Registrar forms that need advisor and department approvals. The Registrar's Change Your Major page and forms list explain the steps, and the Minors page lists available minors. A change can affect remaining requirements, graduation timing and, for international students, the I-20.",
+    "shortAnswer": "**Changing a major or declaring a minor at New York Tech uses Registrar forms that need advisor and department approvals.**",
+    "answer": "**Changing a major or declaring a minor at New York Tech uses Registrar forms that need advisor and department approvals.**\n\n**How to get help**\n- Meet your academic advisor to compare requirements and graduation timing.\n- Use the Registrar's Change Your Major page, or the Application to Declare an Undergraduate Minor, and collect the required signatures.\n- Check your degree audit after the change is processed.\n- F-1 students: tell OIE, because a major change may require an updated I-20.",
+    "followUps": [
+      "How do I find my academic advisor?",
+      "What is a degree audit?"
+    ],
+    "section": "Campus directory (where to go; confirm hours and contacts on the linked page)",
+    "references": [
+      {
+        "id": "change_major",
+        "title": "Change Your Major",
+        "url": "https://site.nyit.edu/registrar/change_your_major"
+      },
+      {
+        "id": "minors",
+        "title": "Minors",
+        "url": "https://www.nyit.edu/academics/academic-success/advising/degree-pathways/minors/"
+      },
+      {
+        "id": "registrar_forms",
+        "title": "Registrar Forms",
+        "url": "https://site.nyit.edu/registrar/forms"
+      }
+    ]
+  },
+  {
+    "id": "admissions",
+    "intent": "student_services",
+    "title": "Admissions for prospective and admitted students",
+    "url": "https://catalog.nyit.edu/general_information/admissions_undergraduate",
+    "updated": "2026-12-04",
+    "keywords": [
+      "admission",
+      "admissions",
+      "apply to nyit",
+      "application",
+      "prospective",
+      "accepted",
+      "admitted",
+      "transfer student",
+      "placement exam",
+      "orientation",
+      "new student"
+    ],
+    "questions": [
+      "How do I apply to NYIT?",
+      "I was admitted, what are my next steps?"
+    ],
+    "passage": "New York Tech's catalog describes undergraduate admission requirements, and Admissions publishes separate steps for first-year, transfer and international applicants. Admitted students follow a New Student Checklist that covers items such as placement exams, immunization records, advising and orientation.",
+    "shortAnswer": "**New York Tech's catalog describes undergraduate admission requirements, and Admissions publishes separate steps for first-year, transfer and international applicants.**",
+    "answer": "**New York Tech's catalog describes undergraduate admission requirements, and Admissions publishes separate steps for first-year, transfer and international applicants.**\n\n**How to get help**\n- Prospective students: review the catalog's undergraduate admissions requirements and apply through Admissions.\n- Transfer applicants: use the Transfer Credit Evaluator to see how credits may apply.\n- Admitted students: work through the New Student Checklist, including placement exams and immunization records.\n- International applicants: see the Admitted International Students page for I-20 steps.",
+    "followUps": [
+      "What immunizations do I need?",
+      "How do I register for classes?"
+    ],
+    "section": "Campus directory (where to go; confirm hours and contacts on the linked page)",
+    "references": [
+      {
+        "id": "ug_admissions",
+        "title": "Admissions: Undergraduate Students",
+        "url": "https://catalog.nyit.edu/general_information/admissions_undergraduate"
+      },
+      {
+        "id": "new_student_checklist",
+        "title": "New Student Checklist",
+        "url": "https://www.nyit.edu/academics/academic-success/advising/how-tos-and-resources/new-student-checklist/"
+      },
+      {
+        "id": "intl_admitted",
+        "title": "Admitted International Students",
+        "url": "https://www.nyit.edu/admissions/international/admitted/"
+      }
+    ]
+  }
+]

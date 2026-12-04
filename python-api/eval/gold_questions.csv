@@ -1,0 +1,86 @@
+question,expected
+How do I sign up for next semester's courses?,registration
+what are the steps to enroll in classes,registration
+There's a hold on my account and I can't register,registration_holds
+the system won't let me enroll because of an advising hold,registration_holds
+How can I drop a course?,schedule_changes
+I want to swap one class for another,schedule_changes
+The section I need is closed. What are my options?,waitlist
+How does the waitlist work?,waitlist
+It says I'm missing a prerequisite,prerequisite_permission
+How do I get instructor permission to enroll?,prerequisite_permission
+How can I check that my registration actually went through?,enrollment_confirmation
+When does the spring term start?,academic_calendar
+When are final exams this fall?,academic_calendar
+What's the last day to drop a class?,academic_calendar
+Where do I see my tuition bill?,billing
+How do I view my e-bill?,billing
+What payment methods are accepted for tuition?,payments
+Can I pay with Flywire?,payments
+Is there a monthly payment plan?,payment_plan
+Can I split tuition into installments?,payment_plan
+I made a payment but it isn't showing up,payment_confirmation
+I already paid but my balance still shows,payment_confirmation
+How do I get a refund of my credit balance?,refunds
+I overpaid. How do I get my money back?,refunds
+How can my dad pay my tuition online?,authorized_payer
+How do I add my parent as an authorized payer?,authorized_payer
+I have a financial hold for an unpaid balance,financial_hold
+Where can I check my financial aid?,financial_aid
+How do I apply for scholarships?,financial_aid
+My scholarship hasn't been applied to my bill,scholarship_vs_balance
+What is the Financial Aid Disclosure?,financial_aid_disclosure
+How do I find out who my academic advisor is?,advising
+How do I book an appointment with my advisor?,advising
+How do I apply to graduate?,graduation
+What is the graduation application deadline for May 2027?,graduation_deadline
+My graduation application says pending,graduation_status
+What's the difference between commencement and graduation?,graduation_vs_commencement
+When will I get my diploma?,diploma_delivery
+My degree audit shows a missing requirement,degree_audit
+How do I order an official transcript?,transcripts
+Where can I see my grades?,grades
+I think my final grade is wrong. How do I appeal?,grade_appeal
+I need proof of enrollment for my insurance,enrollment_verification
+What is OPT?,opt
+How do I apply for CPT?,cpt
+What's the difference between OPT and CPT?,opt_vs_cpt
+I need a travel signature on my I-20,travel_documents
+How do I contact the Office of International Education?,international_support
+Which office handles billing questions vs registration?,service_triage
+How do I log in to the Student Service HUB?,hub
+How do I make a study schedule?,study_plan
+How do I memorize material for exams?,study_methods
+What is the Cornell note-taking method?,notes
+How do I find credible sources for a research paper?,research
+How do I cite sources in APA?,citations
+How can I improve my academic writing?,writing
+Tips for giving a class presentation,presentation
+I got a suspicious email asking for my login,digital_safety
+How do I write a resume for an internship?,resume
+How do I answer behavioral interview questions?,interviews
+How should I network at a career fair?,networking
+Where can I get help finding an internship at NYIT?,career_services
+I forgot my NYIT password,it_support
+My Wi-Fi isn't working on campus,it_support
+I've been feeling anxious and can't focus,counseling_wellness
+Where can I talk to a therapist on campus?,counseling_wellness
+I have ADHD and need extra time on tests,accessibility_services
+I'm being harassed by another student,title_ix
+My laptop was stolen in the library,campus_security
+What vaccines do I need to submit?,health_immunization
+How do I apply for on-campus housing?,housing
+Can I request a roommate change?,housing
+Where can I get a parking permit?,parking_id
+I lost my student ID card,parking_id
+Where can I get tutoring for chemistry?,tutoring_library
+What are the library hours?,tutoring_library
+How do I join a club?,clubs_engagement
+How much is tuition per credit?,tuition_rates
+Can I take a summer class at a community college?,transfer_credit
+How do I switch my major?,major_minor
+Can I take a semester off?,academic_policies
+What happens if my GPA drops and I'm put on probation?,academic_policies
+I was admitted. What are my next steps?,admissions
+How do I apply to New York Tech as a transfer student?,admissions
+I paid my bill but still have a hold,payment_confirmation

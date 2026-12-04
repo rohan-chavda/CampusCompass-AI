@@ -89,7 +89,7 @@
     "id": "writing",
     "intent": "study_skills",
     "title": "Plan and improve an academic paper",
-    "url": "https://owl.purdue.edu/owl/research_and_citation/conducting_research/evaluating_sources_of_information/index.html",
+    "url": "https://owl.purdue.edu/owl/general_writing/academic_writing/index.html",
     "updated": "2026-12-02",
     "keywords": [
       "essay",
@@ -133,7 +133,7 @@
     "id": "presentation",
     "intent": "study_skills",
     "title": "Present an academic project clearly",
-    "url": "https://owl.purdue.edu/owl/research_and_citation/conducting_research/evaluating_sources_of_information/index.html",
+    "url": "https://www.nyit.edu/academics/academic-success/tutoring/learning-center/",
     "updated": "2026-12-02",
     "keywords": [
       "presentation",
@@ -168,9 +168,21 @@
     ],
     "passage": "Resumes should present relevant achievements with concrete evidence and clear formatting.",
     "shortAnswer": "**Write the resume for the role, not for every job at once.**",
-    "answer": "**Write the resume for the role, not for every job at once.**\n\n**Improvement process**\n- Read the job description and identify the requirements you can honestly demonstrate.\n- Place your most relevant education, projects, and experience near the top.\n- Use action verbs and describe the result or scope of your contributions.\n- Quantify only achievements you can verify; never invent metrics.\n- Use clear sections and readable formatting.\n- Check dates, spelling, consistency, and links before submitting.\n\n**Example:** Replace “worked on dashboards” with “built a dashboard that summarized weekly support activity for the operations team,” if that accurately describes your work.",
+    "answer": "**Write the resume for the role, not for every job at once.**\n\n**Improvement process**\n- Read the job description and identify the requirements you can honestly demonstrate.\n- Place your most relevant education, projects, and experience near the top.\n- Use action verbs and describe the result or scope of your contributions.\n- Quantify only achievements you can verify; never invent metrics.\n- Use clear sections and readable formatting.\n- Check dates, spelling, consistency, and links before submitting.\n\n**Example:** Replace “worked on dashboards” with “built a dashboard that summarized weekly support activity for the operations team,” if that accurately describes your work.\n\n**At NYIT:** book a session with Career Success and Experiential Education for a resume review, mock interview or internship search help.",
     "followUps": [],
-    "section": "Student success (educational guidance, not institutional policy)"
+    "section": "Student success (educational guidance, not institutional policy)",
+    "references": [
+      {
+        "id": "resume",
+        "title": "Write a focused internship resume",
+        "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/"
+      },
+      {
+        "id": "nyit_career",
+        "title": "NYIT Career Success and Experiential Education",
+        "url": "https://www.nyit.edu/academics/academic-success/career-success-and-experiential-education/get-experience/"
+      }
+    ]
   },
   {
     "id": "interviews",
@@ -190,15 +202,27 @@
     ],
     "passage": "Interview preparation combines knowledge of the position with practice explaining experience and asking questions.",
     "shortAnswer": "**Prepare a few genuine stories you can explain clearly.**",
-    "answer": "**Prepare a few genuine stories you can explain clearly.**\n\n**Interview checklist**\n- Research the organization's products, customers, and role responsibilities.\n- Prepare a concise introduction connecting your experience to the role.\n- Practice situations involving teamwork, problem-solving, learning, and conflict.\n- Use Situation–Task–Action–Result to organize behavioral examples.\n- Review technical concepts genuinely relevant to the position.\n- Prepare thoughtful questions about the team's expectations and success measures.\n\n**Common trap:** Memorizing long scripts so rigidly that you cannot adapt to a follow-up question.",
+    "answer": "**Prepare a few genuine stories you can explain clearly.**\n\n**Interview checklist**\n- Research the organization's products, customers, and role responsibilities.\n- Prepare a concise introduction connecting your experience to the role.\n- Practice situations involving teamwork, problem-solving, learning, and conflict.\n- Use Situation–Task–Action–Result to organize behavioral examples.\n- Review technical concepts genuinely relevant to the position.\n- Prepare thoughtful questions about the team's expectations and success measures.\n\n**Common trap:** Memorizing long scripts so rigidly that you cannot adapt to a follow-up question.\n\n**At NYIT:** book a session with Career Success and Experiential Education for a resume review, mock interview or internship search help.",
     "followUps": [],
-    "section": "Student success (educational guidance, not institutional policy)"
+    "section": "Student success (educational guidance, not institutional policy)",
+    "references": [
+      {
+        "id": "interviews",
+        "title": "Prepare for an internship interview",
+        "url": "https://careerservices.fas.harvard.edu/resources/interviewing/"
+      },
+      {
+        "id": "nyit_career",
+        "title": "NYIT Career Success and Experiential Education",
+        "url": "https://www.nyit.edu/academics/academic-success/career-success-and-experiential-education/get-experience/"
+      }
+    ]
   },
   {
     "id": "networking",
     "intent": "career_readiness",
     "title": "Approach networking and career fairs",
-    "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/",
+    "url": "https://careerservices.fas.harvard.edu/channels/expand-your-network/",
     "updated": "2026-12-02",
     "keywords": [
       "networking",
@@ -211,9 +235,21 @@
     ],
     "passage": "Effective networking begins with a concise introduction, genuine curiosity, and appropriate follow-up.",
     "shortAnswer": "**Treat networking as a conversation, not a request for a job.**",
-    "answer": "**Treat networking as a conversation, not a request for a job.**\n\n**Try these steps**\n- Research a few organizations or speakers before the event.\n- Prepare a short introduction: your studies, interests, and a relevant project.\n- Ask what kinds of problems the team works on and what early-career skills matter.\n- Listen, take brief notes, and avoid making claims you cannot support.\n- If invited, follow up with a short message mentioning something specific you discussed.\n\n**Example:** “I'm studying business analytics and building a student-services RAG assistant. I'd love to hear how your team measures the quality of AI responses.”",
+    "answer": "**Treat networking as a conversation, not a request for a job.**\n\n**Try these steps**\n- Research a few organizations or speakers before the event.\n- Prepare a short introduction: your studies, interests, and a relevant project.\n- Ask what kinds of problems the team works on and what early-career skills matter.\n- Listen, take brief notes, and avoid making claims you cannot support.\n- If invited, follow up with a short message mentioning something specific you discussed.\n\n**Example:** “I'm studying business analytics and building a student-services RAG assistant. I'd love to hear how your team measures the quality of AI responses.”\n\n**At NYIT:** book a session with Career Success and Experiential Education for a resume review, mock interview or internship search help.",
     "followUps": [],
-    "section": "Student success (educational guidance, not institutional policy)"
+    "section": "Student success (educational guidance, not institutional policy)",
+    "references": [
+      {
+        "id": "networking",
+        "title": "Harvard Career Services: Expand Your Network",
+        "url": "https://careerservices.fas.harvard.edu/channels/expand-your-network/"
+      },
+      {
+        "id": "nyit_career",
+        "title": "NYIT Career Success and Experiential Education",
+        "url": "https://www.nyit.edu/academics/academic-success/career-success-and-experiential-education/get-experience/"
+      }
+    ]
   },
   {
     "id": "digital_safety",
