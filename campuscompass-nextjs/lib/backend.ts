@@ -13,7 +13,7 @@ export type ReplyMode = 'knowledge-only' | 'ai-rag' | 'general' | 'ai-general';
 const MODES: ReplyMode[] = ['knowledge-only', 'ai-rag', 'general', 'ai-general'];
 export type BackendHealth = {
   ok: boolean; mode: 'ai-rag' | 'knowledge-only' | 'unavailable'; engine: string;
-  model?: string | null; semanticSearch?: boolean; articles?: number; officeCards?: number;
+  model?: string | null; provider?: string | null; semanticSearch?: boolean; articles?: number; officeCards?: number;
   manualSections?: number; documents?: number; intents?: number;
 };
 

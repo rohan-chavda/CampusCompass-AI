@@ -21,7 +21,12 @@ load_dotenv(Path(__file__).resolve().parent / ".env")
 
 from campuscompass import engine, general, llm  # noqa: E402  (load .env before reading settings)
 from campuscompass.corpus import CURATED, DIRECTORY, DOCS, MANUAL_CHUNKS  # noqa: E402
-from campuscompass.retrieval import embeddings_enabled  # noqa: E402
+import logging  # noqa: E402
+from contextlib import asynccontextmanager  # noqa: E402
+
+from campuscompass.retrieval import embeddings_enabled, warm_up_embeddings  # noqa: E402
+
+log = logging.getLogger("campuscompass")
 
 
 class HistoryEntry(BaseModel):
@@ -36,7 +41,13 @@ class ChatRequest(BaseModel):
     style: Literal["detailed", "concise", "checklist"] = "detailed"
 
 
-app = FastAPI(title="CampusCompass API", version="5.0.0")
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    warm_up_embeddings()
+    yield
+
+
+app = FastAPI(title="CampusCompass API", version="5.1.0", lifespan=lifespan)
 _origins = [o.strip() for o in os.getenv("CAMPUSCOMPASS_ALLOWED_ORIGINS", "").split(",") if o.strip()]
 if _origins:
     app.add_middleware(CORSMiddleware, allow_origins=_origins, allow_methods=["POST", "GET"], allow_headers=["Content-Type"])
@@ -96,4 +107,10 @@ th{{width:45%;color:#6b7280;font-weight:500}}a{{color:#4f46e5}}</style></head><b
 
 @app.post("/chat")
 def chat(payload: ChatRequest) -> dict:
-    return engine.answer(payload.message, payload.history, payload.style)
+    try:
+        return engine.answer(payload.message, payload.history, payload.style)
+    except Exception:  # never fail the student: log the bug, then answer without AI
+        log.exception("[campuscompass] /chat failed with AI on; retrying in source-backed mode")
+        result = engine.answer(payload.message, payload.history, payload.style, allow_ai=False)
+        result["notice"] = "The AI service had a problem, so this is the verified knowledge-base answer."
+        return result

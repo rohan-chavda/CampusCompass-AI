@@ -46,15 +46,19 @@ def provider() -> str | None:
 
 
 def client(timeout: float | None = None):
-    """An OpenAI-compatible client for the configured provider."""
+    """An OpenAI-compatible client for the configured provider.
+
+    No automatic retries: on a free tier a 429 retry can wait out a long Retry-After and stall the chat,
+    so a failed call falls straight back to the verified answer instead.
+    """
     from openai import OpenAI
     name = provider()
     base, key_var, *_ = PROVIDERS[name]
     if name == "ollama":
         base = _env("OLLAMA_BASE_URL") or "http://localhost:11434/v1"
     return OpenAI(api_key=_env(key_var) or "ollama", base_url=base,
-                  timeout=timeout or float(os.getenv("CAMPUSCOMPASS_LLM_TIMEOUT", os.getenv("OPENAI_TIMEOUT", "25"))),
-                  max_retries=1)
+                  timeout=timeout or float(os.getenv("CAMPUSCOMPASS_LLM_TIMEOUT", os.getenv("OPENAI_TIMEOUT", "30"))),
+                  max_retries=0)
 
 
 def embedding_model() -> str | None:
