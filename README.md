@@ -7,17 +7,18 @@ An AI student-services guide for New York Tech (NYIT) students, built for BUSA 7
 | **Next.js** (UX/UI) | `campuscompass-nextjs/` | Chat interface, topic cards, sources panel, answer depth. Proxies `/api/chat` to Python. |
 | **Python / FastAPI** (AI) | `python-api/` | The only answer engine: safety, routing, hybrid retrieval, grounded LLM, evaluation. |
 | **Google Colab** (team) | `notebooks/CampusCompass_Colab.ipynb` | Runs the same engine for testing, evaluation and experiments. |
-| **Knowledge base** | `campuscompass-nextjs/data/`, `rag-documents/` | 47 curated articles, 16 "where to go" office guides, 7 handbooks (36 sections). |
+| **Knowledge base** | `campuscompass-nextjs/data/`, `rag-documents/` | 47 curated articles, 18 "where to go" office guides, 7 handbooks (36 sections), 194 general-knowledge notes. |
 
 ## How a question is answered
 
 1. **Safety first.** Self-harm, assault, stalking or emergencies get an immediate hand-off (988, 911, Counseling & Wellness, Campus Security, Title IX). This never goes to the model.
-2. **Privacy.** Passwords, SSNs, card numbers and ID *values* are refused; asking *about* them ("how do I reset my password?") is answered. Personal emails and phone numbers are redacted before anything is sent to OpenAI; `@nyit.edu` office addresses are kept.
+2. **Privacy.** Passwords, SSNs, card numbers and ID *values* are refused; asking *about* them ("how do I reset my password?") is answered. Personal emails and phone numbers are redacted before anything is sent to the AI model; `@nyit.edu` office addresses are kept.
 3. **Scope.** No grade/aid/visa predictions, no personal medical, legal, financial or immigration rulings, per the course handout. The bot explains the process and the deciding office instead.
-4. **Understanding.** Follow-up context ("what if it's denied?"), word-boundary routing rules for common scenarios, and hybrid search (BM25, plus OpenAI embeddings when a key is set) over articles, office guides and every handbook section.
+4. **Understanding.** Follow-up context ("what if it's denied?"), word-boundary routing rules for common scenarios, and hybrid search (BM25, plus Gemini or OpenAI embeddings when a key is set) over articles, office guides and every handbook section.
 5. **Answering.**
-   - *With an OpenAI key:* the model answers from the retrieved sources and cites them as [1], [2]. NYIT facts must come from the sources; general study or career advice is allowed and labelled. If the answer contains a date, dollar amount, phone, email or URL that isn't in the sources, it is discarded and the verified answer is shown instead.
+   - *With an AI key (free Gemini, free Groq, local Ollama or paid OpenAI):* the model answers from the retrieved sources and cites them as [1], [2]. NYIT facts must come from the sources; general study or career advice is allowed and labelled. If the answer contains a date, dollar amount, phone, email or URL that isn't in the sources, it is discarded and the verified answer is shown instead.
    - *Without a key (free):* the curated article, else the most relevant handbook section, else an honest "I don't have verified information; here's who can help."
+   - *Not an NYIT question:* curated general-knowledge notes and quick utilities (math, units, date); with a key, a labelled AI general-knowledge answer.
 
 ## Run it locally (two terminals)
 
@@ -26,7 +27,7 @@ An AI student-services guide for New York Tech (NYIT) students, built for BUSA 7
 cd python-api
 python -m venv .venv && source .venv/bin/activate     # Windows: py -m venv .venv; .venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env                                   # optional: add OPENAI_API_KEY for AI mode
+cp .env.example .env                                   # optional: paste a free GEMINI_API_KEY for AI mode
 uvicorn main:app --reload --port 8000
 
 # 2. Website

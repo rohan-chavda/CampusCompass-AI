@@ -10,7 +10,7 @@ campuscompass/
   corpus.py                 loads articles, office guides and chunks the 7 handbooks (rag-documents/*.txt)
   safety.py                 crisis hand-off, private-data check, PII redaction, scope boundaries
   retrieval.py              routing rules, BM25, optional OpenAI embeddings (cached in .cache/)
-  llm.py                    grounded generation (OpenAI Responses API, store=false) + grounding check,
+  llm.py                    provider switch (Gemini / Groq / Ollama / OpenAI), grounded generation + grounding check,
                             plus the labelled general-knowledge fallback prompt
   general.py                general-knowledge tier: curated notes, math/units/date utilities
   engine.py                 the pipeline: safety -> conversation -> understanding -> confidence tiers -> answer
@@ -47,15 +47,28 @@ There are no live web lookups: the course handout rules out unverified online co
 
 ## Settings (`.env`)
 
+AI mode is optional and can be completely free. The engine talks to any of four providers through the
+OpenAI-compatible API, chosen by which key you set (or `CAMPUSCOMPASS_LLM_PROVIDER`):
+
+| Provider | Cost | Key | Default model |
+|---|---|---|---|
+| **Google Gemini** (recommended) | Free tier, no card | `GEMINI_API_KEY` from aistudio.google.com/apikey | `gemini-3.5-flash` (+ `gemini-embedding-001` for semantic search) |
+| Groq | Free tier, no card | `GROQ_API_KEY` from console.groq.com/keys | `llama-3.3-70b-versatile` |
+| Ollama | Free, runs on your computer | none; set `CAMPUSCOMPASS_LLM_PROVIDER=ollama` | `llama3.2` |
+| OpenAI | Paid | `OPENAI_API_KEY` | `gpt-6-luna` |
+
 | Variable | Default | Purpose |
 |---|---|---|
-| `OPENAI_API_KEY` | blank | Turns on AI answers and semantic search. Leave blank for free mode. |
-| `OPENAI_MODEL` | `gpt-6-luna` | Small, low-cost model. `gpt-4.1-mini` is deprecated (shutdown Jan 14, 2027). |
-| `OPENAI_EMBEDDING_MODEL` | `text-embedding-3-small` | Embeddings for hybrid search. |
+| `CAMPUSCOMPASS_LLM_PROVIDER` | blank | `gemini`, `groq`, `ollama` or `openai`. Blank = first key found (Gemini, Groq, OpenAI). |
+| `GEMINI_MODEL` / `GROQ_MODEL` / `OLLAMA_MODEL` / `OPENAI_MODEL` | see table | Model for that provider. `CAMPUSCOMPASS_LLM_MODEL` overrides any of them. |
 | `CAMPUSCOMPASS_ENABLE_AI` | `true` | Set `false` to force source-backed mode even with a key. |
-| `CAMPUSCOMPASS_ENABLE_EMBEDDINGS` | `true` | Set `false` to use keyword search only. |
+| `CAMPUSCOMPASS_ENABLE_EMBEDDINGS` | `true` | Semantic search (Gemini and OpenAI only). Set `false` for keyword search only. |
 
-Errors from OpenAI are logged with their type and the engine falls back to the verified answer, so the demo never breaks.
+Free tiers have per-minute and per-day limits (shown in Google AI Studio). When a limit is hit, the call fails and
+the bot shows its verified or curated answer instead. Free-tier Gemini prompts may be used by Google to improve
+its products, so never put private student data in a question.
+
+Errors from the model provider are logged with their type and the engine falls back to the verified answer, so the demo never breaks.
 
 ## Adding knowledge
 

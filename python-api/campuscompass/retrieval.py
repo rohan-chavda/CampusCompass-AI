@@ -205,14 +205,15 @@ _EMBED_FAILED = False
 
 
 def embeddings_enabled() -> bool:
-    return bool(os.getenv("OPENAI_API_KEY", "").strip()) and \
+    from . import llm
+    return llm.embedding_model() is not None and \
         os.getenv("CAMPUSCOMPASS_ENABLE_EMBEDDINGS", "true").lower() in ("1", "true", "yes") and not _EMBED_FAILED
 
 
 def _embed(texts: list[str]) -> list[list[float]]:
-    from openai import OpenAI
-    client = OpenAI(timeout=20.0, max_retries=1)
-    model = os.getenv("OPENAI_EMBEDDING_MODEL", "text-embedding-3-small")
+    from . import llm
+    client = llm.client(timeout=20.0)
+    model = llm.embedding_model()
     out: list[list[float]] = []
     for i in range(0, len(texts), 96):
         result = client.embeddings.create(model=model, input=[t[:6000] for t in texts[i:i + 96]])
@@ -224,8 +225,9 @@ def _passage_embeddings() -> list[list[float]] | None:
     global _EMBEDDINGS, _EMBED_FAILED
     if _EMBEDDINGS is not None:
         return _EMBEDDINGS
+    from . import llm
     texts = [f"{p.title}\n{p.text}" for p in PASSAGES]
-    model = os.getenv("OPENAI_EMBEDDING_MODEL", "text-embedding-3-small")
+    model = llm.embedding_model() or ""
     digest = hashlib.sha256((model + "\x00".join(texts)).encode()).hexdigest()[:16]
     cache = _CACHE_DIR / f"embeddings-{digest}.json"
     try:
