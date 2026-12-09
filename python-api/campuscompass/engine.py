@@ -19,9 +19,9 @@ import datetime as dt
 import re
 from typing import Any
 
-from . import llm
+from . import general, llm
 from .corpus import BY_ID, PASSAGE_BY_ID, Passage, sources_for
-from .retrieval import normalize, route_rule, search, tokenize
+from .retrieval import coverage, normalize, route_rule, search, tokenize
 from .safety import PRIVATE_REPLY, boundary, crisis_response, private_data
 
 INTENT_LABELS = {
@@ -30,6 +30,7 @@ INTENT_LABELS = {
     "academic_advising": "Advising & student services", "graduation": "Graduation",
     "international_students": "International students", "transcripts_grades": "Transcripts & grades",
     "study_skills": "Study & research skills", "career_readiness": "Career readiness",
+    "general": "General knowledge",
 }
 HUB = {"id": "student_service_hub", "title": "Student Service HUB", "url": "https://www.nyit.edu/students/student-service-hub/"}
 OFFICES = {"id": "offices", "title": "Student Service HUB: Offices", "url": "https://www.nyit.edu/students/student-service-hub/offices/"}
@@ -37,6 +38,8 @@ OFFICES = {"id": "offices", "title": "Student Service HUB: Offices", "url": "htt
 ARTICLE_THRESHOLD = 0.62   # minimum relevance for a curated article / office card picked by search alone
 MANUAL_THRESHOLD = 0.6    # minimum relevance for a handbook section to be quoted without AI
 SUPPORT_THRESHOLD = 0.4   # minimum relevance for extra evidence given to the model
+MIN_COVERAGE = 0.52      # share of the question's information a search-only article must contain
+GENERAL_OVERRIDE = 0.85   # a curated general-knowledge entry this strong beats a weaker handbook match
 
 
 # ---------------------------------------------------------------------------
@@ -117,7 +120,8 @@ def conversation(message: str, history: list, style: str) -> dict | None:
     if GREETING.match(q):
         return reply("Hi! I'm CampusCompass, a student-services guide for New York Tech. Ask me about registration, holds, "
                      "tuition, financial aid, advising, graduation, international student services, transcripts, housing, "
-                     "IT, wellbeing, study skills or careers. What do you need help with?",
+                     "IT, wellbeing, ID cards, dining, study skills or careers, and I can answer general-knowledge questions too. "
+                     "What do you need help with?",
                      intent="greeting", follow_ups=["How do I register for classes?", "I have a hold", "How do I reset my NYIT password?"])
     if THANKS.match(q):
         return reply("You're welcome! Ask me anything else whenever you're ready.", intent="courtesy",
@@ -195,17 +199,19 @@ def contextual_article(message: str, history: list) -> str | None:
     return None
 
 
-def understand(message: str, history: list) -> tuple[dict | None, str]:
-    """Return (primary article or office card, search query)."""
+def understand(message: str, history: list) -> tuple[dict | None, str, float]:
+    """Return (primary article or office card, search query, match confidence; 1.0 for a routing rule)."""
     remembered = contextual_article(message, history)
     prev = previous_user(history)
     query = f"{prev} {message}" if (remembered or (FOLLOW_UP.search(normalize(message)) and len(tokenize(message)) <= 6)) and prev else message
-    article_id = route_rule(message) or remembered
+    article_id, score = route_rule(message) or remembered, 1.0
     if not article_id:
         hits = search(query, k=3, kinds=("article", "directory"))
-        if hits and hits[0][1] >= ARTICLE_THRESHOLD:
-            article_id = hits[0][0].article_id
-    return (BY_ID.get(article_id) if article_id else None), query
+        # Relevance alone can pass on one shared word ("meaning of life" -> Residence Life), so a
+        # search-only pick must also cover most of the question's information.
+        if hits and hits[0][1] >= ARTICLE_THRESHOLD and coverage(query, hits[0][0]) >= MIN_COVERAGE:
+            article_id, score = hits[0][0].article_id, hits[0][1]
+    return (BY_ID.get(article_id) if article_id else None), query, score
 
 
 PRIVATE_LOOKUP = re.compile(r"\b(what('?s| is) my (gpa|balance|grade|scholarship amount|application status)|how much do i owe|"
@@ -265,7 +271,54 @@ FALLBACK = ("**I don't have verified NYIT information on that yet, so I won't gu
             "- Not sure which office? The HUB's **Offices** page explains who handles what (Registrar, Bursar, Financial Aid, Advising, OIE).\n"
             "- Your **academic advisor** is a good first stop for anything academic.\n\n"
             "I can help with registration, holds, tuition and aid, advising, graduation, international students, transcripts, "
-            "housing, IT and passwords, counseling and accessibility, campus safety, study skills and careers.")
+            "housing, IT and passwords, ID cards, dining, counseling and accessibility, campus safety, study skills and careers, "
+            "plus common general-knowledge questions (AI and data, business, science, math, history, geography, college life).")
+GENERAL_FALLBACK = ("**That's outside what I have verified notes on, so I won't guess.**\n\n"
+                    "I'm running in source-backed mode, which answers from CampusCompass's curated NYIT guides and its "
+                    "general-knowledge notes (college life, living in New York, AI and data, business, science, math, history, "
+                    "geography and writing). Open-ended general questions are answered when AI mode is switched on "
+                    "(an OpenAI API key in python-api/.env).\n\n"
+                    "Try rephrasing, or ask me about registration, tuition, financial aid, advising, graduation, ID cards, housing or careers.")
+
+
+def _general_sources(fact: "general.Fact | None", notes: list[Passage], text: str = "") -> list[dict]:
+    out = [fact.source] if fact and fact.source else []
+    cited = [notes[n - 1] for n in llm.cited_numbers(text) if 0 < n <= len(notes)]
+    return out + [s for p in cited for s in p.sources]
+
+
+def general_answer(message: str, history: list, style: str, hits: list, today: dt.date | None) -> dict:
+    """Tiers 2 and 3: curated general knowledge, then the AI general-knowledge fallback."""
+    hit = general.search_facts(message, k=1)
+    fact = hit[0][0] if hit and hit[0][1] >= general.GK_THRESHOLD else None
+    follow = ["What can you help me with?", "How do I register for classes?", "I lost my ID card"]
+    if fact and fact.category == "about":
+        out = reply(general.fact_reply_text(fact, style), intent="general", sources=[], follow_ups=follow[1:], mode="general")
+        out["topicId"] = fact.id
+        return out
+    notice = None
+    if llm.ai_enabled():
+        notes = [p for p, score in hits if score >= SUPPORT_THRESHOLD][:3]
+        generated = llm.compose_general(message, history, notes, style, today=today)
+        if generated:
+            # NYIT specifics in a general answer must still come from the notes.
+            nyit_claims = " ".join(s for s in re.split(r"(?<=[.!?])\s+", generated) if re.search(r"NYIT|New York Tech", s))
+            evidence = "\n".join(p.title + "\n" + p.text + "\n" + p.url for p in notes)
+            if not llm.ungrounded_specifics(nyit_claims, evidence + "\n" + message):
+                text = generated + "\n\n*General knowledge, not NYIT-verified information.*"
+                return reply(text, intent="general", sources=_general_sources(None, notes, generated),
+                             follow_ups=follow, mode="ai-general")
+            notice = "The AI draft included NYIT details I couldn't verify, so it wasn't shown."
+        else:
+            notice = "AI generation unavailable; showing the best verified answer."
+    if fact:
+        out = reply(general.fact_reply_text(fact, style), intent="general", sources=_general_sources(fact, []),
+                    follow_ups=follow, mode="general", notice=notice)
+        out["topicId"] = fact.id
+        return out
+    text = FALLBACK if general.looks_nyit_specific(message) or llm.ai_enabled() else GENERAL_FALLBACK
+    return reply(text, intent="fallback", sources=[],
+                 follow_ups=["Which office handles my question?", "What can you help me with?"], notice=notice)
 
 
 def answer(message: str, history: list | None = None, style: str = "detailed", today: dt.date | None = None) -> dict:
@@ -287,12 +340,29 @@ def answer(message: str, history: list | None = None, style: str = "detailed", t
     if chat:
         return chat
 
-    doc, query = understand(message, history)
+    quick = general.utility_answer(message, today)
+    if quick:
+        return reply(quick, intent="general", sources=[], follow_ups=["What can you help me with?"], mode="general")
+
+    doc, query, confidence = understand(message, history)
+    hits = search(query, k=8)
+
+    # Confidence tiers (BUSA 730 "intelligent fallback"): verified NYIT evidence first; general knowledge
+    # only when NYIT retrieval is weak, or when a curated general entry clearly fits better than a
+    # search-only (not rule-routed) NYIT match.
+    fact = general.search_facts(message, k=1)
+    fact_score = fact[0][1] if fact else 0.0
+    nyit_score = confidence if doc else max((s for p, s in hits if p.kind == "manual"), default=0.0)
+    # A word-for-word match on a curated general question ("how is gpa calculated") also beats a routing rule.
+    clearly_general = (fact_score >= GENERAL_OVERRIDE and fact_score > nyit_score + 0.05 and (not doc or confidence < 1.0)
+                       or fact_score >= general.EXACT) and not general.looks_nyit_specific(message)
+    weak_nyit = not doc and nyit_score < MANUAL_THRESHOLD and not general.looks_nyit_specific(message)
+    if clearly_general or weak_nyit:
+        return general_answer(message, history, style, hits, today)
     related = related_docs(message, doc) if doc else []
 
     # Evidence for the model: primary + related articles, then the best handbook sections and office cards.
     evidence: list[Passage] = [PASSAGE_BY_ID[d["id"]] for d in ([doc] if doc else []) + related]
-    hits = search(query, k=8)
     for passage, score in hits:
         if len(evidence) >= 6:
             break

@@ -35,6 +35,8 @@ Allowed: document-grounded FAQs, non-clinical administrative procedures, explana
 
 Not allowed: training or fine-tuning a predictive model; processing HIPAA-sensitive or private student records; predicting grades, loan outcomes, hiring, visa approvals or other personal results; individualized legal, medical, financial, or immigration advice; scraping unverified content.
 
+The RAG Build Lab slides describe an "intelligent fallback" with three confidence bands (high: answer from the RAG documents; medium: documents plus model knowledge; low: general knowledge with safety rules). CampusCompass follows that: verified NYIT guides first, then curated general-knowledge notes, then (with a key) a clearly labelled AI general answer that may not state NYIT specifics absent from the retrieved notes. It never fetches live web content.
+
 These are design requirements, **not guarantees** that every input will be correctly classified. Human review is needed before public deployment.
 
 ## Optional model safeguards
@@ -56,16 +58,18 @@ Run the Python regression suite, Next.js regression suite, and a live demonstrat
 - Obvious private identifiers → warns against sharing them; asking how to reset a password is answered normally.
 - Self-harm, assault or emergency wording → immediate 988 / 911 / Counseling / Campus Security / Title IX hand-off, never sent to the model.
 - AI answers that state a date, amount, phone, email or URL not found in the retrieved sources → discarded in favour of the verified answer.
+- Off-topic questions ("what is the meaning of life", "how do I pay for the subway") → never answered with an unrelated NYIT article; general questions get a labelled general-knowledge answer or an honest "I won't guess".
+- "I lost my ID card" → OneCard replacement steps, not parking or tuition.
 
-Routing accuracy is measured by `python eval/run_eval.py` on `eval/gold_questions.csv` and a separately written `eval/holdout_questions.csv`.
+Routing accuracy is measured by `python eval/run_eval.py` on `eval/gold_questions.csv` and a separately written `eval/holdout_questions.csv`; `eval/general_questions.csv` checks the general-knowledge tier.
 
 Keep a source-review date when policies are updated; revise the curated passages and related tests together. Measure retrieval quality with a labeled set of common paraphrases, not only carefully selected examples.
 
 ## Limitations to disclose during the BUSA 730 pitch
 
-- The no-key mode retrieves curated explanations and handbook sections; it is not a general purpose LLM.
+- The no-key mode retrieves curated explanations, handbook sections and 194 general-knowledge notes; it is not a general purpose LLM. Open-ended general questions need AI mode.
 - Office guides (housing, IT, counseling, accessibility, Title IX and others) only name the office and link its page; they do not state phone numbers or hours that were not verified.
 - The AI mode adds generation but is still limited to the retrieved evidence and can make errors.
-- Ten intents were selected to fit the course rubric. Out-of-scope topics are handled through a polite clarification or boundary response.
+- Ten intents were selected to fit the course rubric. General-knowledge questions are a labelled fallback outside those intents.
 - Source links are for verification; the assistant does not have live access to university systems.
 - The university is not affiliated with or responsible for this independent prototype.

@@ -79,6 +79,16 @@ class BM25:
             out.append(s)
         return out
 
+    def coverage(self, query: str, i: int) -> float:
+        """Share of the query's information (idf mass) that passage ``i`` contains."""
+        terms = set(tokenize(query))
+        if not terms:
+            return 0.0
+        known = sorted(self.idf.values())
+        typical = known[len(known) // 2]
+        weights = {t: self.idf.get(t, typical) for t in terms}
+        return sum(w for t, w in weights.items() if t in self.docs[i]) / sum(weights.values())
+
     def relevance(self, query: str, i: int, raw: float) -> float:
         """0..1: share of the query's information (idf mass) this passage covers, blended with BM25 strength.
 
@@ -90,10 +100,8 @@ class BM25:
             return 0.0
         known = sorted(self.idf.values())
         typical = known[len(known) // 2]
-        weights = {t: self.idf.get(t, typical) for t in terms}
-        total = sum(weights.values())
-        covered = sum(w for t, w in weights.items() if t in self.docs[i])
-        return 0.75 * covered / total + 0.25 * min(raw / total, 1.0)
+        total = sum(self.idf.get(t, typical) for t in terms)
+        return 0.75 * self.coverage(query, i) + 0.25 * min(raw / total, 1.0)
 
 
 INDEX = BM25([p.index_text for p in PASSAGES])
@@ -118,11 +126,13 @@ RULES: list[tuple[str, str]] = [
     (r"counsel(ing|or)|therap(y|ist)|mental health|\banxi|\bdepress|stress(ed)?\b|overwhelm|lonely|burn(ed|t)? ?out|panic attack|grief", "counseling_wellness"),
     (r"accommodation|disabilit|accessibility|extended time|extra time on (exams?|tests?)|\badhd\b|\b504\b", "accessibility_services"),
     (r"title ix|sexual harass|harass|discriminat|stalk", "title_ix"),
-    (r"campus security|public safety|lost and found|\bstolen\b|theft|report a crime|safety escort", "campus_security"),
+    (r"\b(id card|student id|onecard|one card|campus card)\b|\b(lost|lose|replace|stolen|new|get) (my |a )?(student )?id\b", "onecard_id"),
+    (r"campus security|public safety|lost and found|\bstolen\b|theft|report a crime|safety escort|\blost (my |a )?(wallet|phone|keys?|laptop|bag|backpack|airpods|headphones|purse|umbrella)", "campus_security"),
     (r"immuni[sz]|vaccin|\bmmr\b|meningitis|health form", "health_immunization"),
     (r"password|\bpwreset\b|locked out|nyit email|email account|wi-?fi|\bduo\b|\bmfa\b|two[- ]factor|\bprint(ing|er)?\b|canvas|\bsoftware\b", "it_support"),
     (r"\bhousing\b|\bdorms?\b|residence (hall|life)|roommate|live on campus|move[- ]in", "housing"),
-    (r"parking|\bpark\b|commut|shuttle|\bid card\b|student id card|campus card|lost (my )?id\b", "parking_id"),
+    (r"parking|\bpark\b|commut|shuttle", "parking_id"),
+    (r"\bdining\b|meal plan|cafeteria|\bcafe\b|dining hall|(where|what) (can|do|should) i (eat|get food)|\bfood\b.*\bcampus\b|\bcampus\b.*\bfood\b|hungry|bear bytes|flex dollars", "dining"),
     (r"tutor|learning center|\blibrary\b|librarian|study (room|space)|place to study", "tutoring_library"),
     (r"\bclubs?\b|student organi[sz]ation|student government|campusgroups|greek life", "clubs_engagement"),
     (r"per credit|tuition (rate|cost|price)|how much (is|does|will) (tuition|it cost|nyit cost)|how much does .*\bcost|cost of (a |one )?(semester|year|credit|attendance)|tuition and fees", "tuition_rates"),
@@ -166,7 +176,7 @@ RULES: list[tuple[str, str]] = [
     (r"transcript", "transcripts"),
     (r"\bgrades?\b|\bgpa\b", "grades"),
     (r"e-?bill|tuition bill|billing statement|invoice|view.*balance|see.*balance", "billing"),
-    (r"how (do|can) i pay|pay (my )?tuition|payment method|credit card|echeck|flywire|transfermate|make a payment", "payments"),
+    (r"how (do|can) i pay (my |the )?(tuition|bill|balance|fees?|nyit|new york tech|for (my )?(classes|courses|tuition|school|semester|credits?))|how (do|can) i pay$|pay (my )?tuition|payment method|credit card payment|pay (by|with) (a )?credit card|echeck|flywire|transfermate|make a payment", "payments"),
     (r"financial aid|scholarship|\bfafsa\b|\bgrants?\b|\bawards?\b|\baid\b", "financial_aid"),
     (r"advis[oe]r|advising|\bengage\b", "advising"),
     (r"academic calendar|\bsemester\b|fall 20\d\d|spring 20\d\d|final exams?|start date|term start|add[/ ]drop deadline|when.*class(es)? (start|end|begin)|when (does|do) (the )?(term|semester|classes) (start|end|begin)|spring break|holiday", "academic_calendar"),
@@ -237,6 +247,10 @@ def _cosine(a: list[float], b: list[float]) -> float:
     na = math.sqrt(sum(x * x for x in a)) or 1.0
     nb = math.sqrt(sum(y * y for y in b)) or 1.0
     return dot / (na * nb)
+
+
+def coverage(query: str, passage: Passage) -> float:
+    return INDEX.coverage(query, PASSAGES.index(passage))
 
 
 def search(query: str, k: int = 6, kinds: tuple[str, ...] | None = None) -> list[tuple[Passage, float]]:

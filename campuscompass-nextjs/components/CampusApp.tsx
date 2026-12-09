@@ -9,13 +9,13 @@ type UiMessage = {
   role: 'user' | 'assistant';
   content: string;
   time: string;
-  mode?: 'knowledge-only' | 'ai-rag';
+  mode?: 'knowledge-only' | 'ai-rag' | 'general' | 'ai-general';
   topicId?: string;
   sources?: { id: string; title: string; url: string; updated?: string }[];
   followUps?: string[];
   notice?: string;
 };
-type ChatReply = { answer: string; topicId?: string | null; mode: 'knowledge-only' | 'ai-rag'; sources: NonNullable<UiMessage['sources']>; followUps: string[]; notice?: string };
+type ChatReply = { answer: string; topicId?: string | null; mode: NonNullable<UiMessage['mode']>; sources: NonNullable<UiMessage['sources']>; followUps: string[]; notice?: string };
 type KnowledgeStats = { articles?: number; officeCards?: number; manualSections?: number; intents?: number; model?: string | null };
 type Filter = 'all' | TopicGroup;
 type DialogName = 'search' | 'knowledge' | 'about' | null;
@@ -74,7 +74,7 @@ function MessageBubble({ message, onFollowUp, onToast }: { message: UiMessage; o
   return <div className={`message-group ${isUser ? 'user-group' : 'bot-group'}`}>
     {!isUser && <span className="message-avatar"><Icon name="compass" /></span>}
     <div className="message-body">
-      {!isUser && <div className="message-author">CampusCompass <span className="bot-label">{message.mode === 'ai-rag' ? 'AI + Sources' : 'Source-backed'}</span></div>}
+      {!isUser && <div className="message-author">CampusCompass <span className="bot-label">{message.mode === 'ai-rag' ? 'AI + Sources' : message.mode === 'ai-general' ? 'AI · General knowledge' : message.mode === 'general' ? 'General knowledge' : 'Source-backed'}</span></div>}
       <div className={isUser ? 'user-bubble' : 'bot-bubble'}><CopyableText content={message.content}/></div>
       <div className="message-meta"><span className="message-time">{message.time}</span>
         {!isUser && <>

@@ -309,7 +309,7 @@
   {
     "id": "parking_id",
     "intent": "student_services",
-    "title": "Parking permits, commuting and student ID cards",
+    "title": "Parking permits and commuting",
     "url": "https://www.nyit.edu/student-life/long-island/commuting/parking-permits/",
     "updated": "2026-12-04",
     "keywords": [
@@ -318,19 +318,15 @@
       "commute",
       "commuting",
       "shuttle",
-      "car",
-      "student id card",
-      "id card",
-      "campus card",
-      "lost id"
+      "car"
     ],
     "questions": [
       "How do I get a parking permit?",
-      "Where do I get my student ID card?"
+      "How do I get to campus by train or shuttle?"
     ],
-    "passage": "New York Tech publishes commuting information and parking-permit instructions for the Long Island campus, and campus parking and vehicle rules apply on U.S. campuses. Student identification cards are covered by the college identification card policy, and the New Student Checklist explains early steps such as getting an ID. Rules, fees and pickup locations vary by campus.",
+    "passage": "New York Tech publishes commuting information and parking-permit instructions for the Long Island campus, and campus parking and vehicle rules apply on U.S. campuses. Rules, fees and pickup locations vary by campus.",
     "shortAnswer": "**New York Tech publishes commuting information and parking-permit instructions for the Long Island campus, and campus parking and vehicle rules apply on U.S.**",
-    "answer": "**New York Tech publishes commuting information and parking-permit instructions for the Long Island campus, and campus parking and vehicle rules apply on U.S.**\n\n**How to get help**\n- For parking, open the Parking Permits page and follow the request steps for your campus.\n- Review the Commuting page for shuttles and transit options.\n- For a new or replacement student ID card, check the New Student Checklist and your campus's student life contact page.\n- Report a lost ID promptly so it can be deactivated.",
+    "answer": "**New York Tech publishes commuting information and parking-permit instructions for the Long Island campus, and campus parking and vehicle rules apply on U.S.**\n\n**How to get help**\n- For parking, open the Parking Permits page and follow the request steps for your campus.\n- Review the Commuting page for shuttles and transit options.\n- For a new or replacement student ID (OneCard), ask CampusCompass \"I lost my ID card\".",
     "followUps": [
       "How do I contact Campus Security?",
       "How do I apply for housing?"
@@ -717,6 +713,114 @@
         "id": "intl_admitted",
         "title": "Admitted International Students",
         "url": "https://www.nyit.edu/admissions/international/admitted/"
+      }
+    ]
+  },
+  {
+    "id": "onecard_id",
+    "intent": "student_services",
+    "title": "OneCard student ID: get, replace or report a lost card",
+    "url": "https://www.nyit.edu/?p=30188",
+    "updated": "2026-12-09",
+    "keywords": [
+      "id card",
+      "student id",
+      "onecard",
+      "one card",
+      "lost id",
+      "lost card",
+      "replace id",
+      "replacement id",
+      "stolen id",
+      "campus card",
+      "id photo",
+      "building access",
+      "swipe card",
+      "flex dollars"
+    ],
+    "questions": [
+      "I lost my ID card",
+      "How do I replace my student ID?",
+      "Where do I get my OneCard?",
+      "My ID card was stolen",
+      "How do I add money to my OneCard?"
+    ],
+    "passage": "The New York Tech OneCard is the campus ID and access card for students, faculty and staff. It opens campus buildings, pays for dining and meal plans, and pays for printing and copying. Students manage it in the OneCard Portal: add funds, view transactions, check dining and flex-dollar balances, track meal plan use and update the card photo. If a card is lost, report it to Campus Security immediately so it is deactivated and cannot be misused. Replacement cards are issued on the Long Island campus at Simonson House and on the New York City campus at the 1855 Broadway Security Desk. The page does not list a replacement fee, so ask when you pick it up.",
+    "shortAnswer": "**If you lost your NYIT OneCard (student ID), report it to Campus Security right away so it gets deactivated, then pick up a replacement.**",
+    "answer": "**If you lost your NYIT OneCard (student ID), report it to Campus Security right away so it gets deactivated, then pick up a replacement.**\n\nDeactivating the card stops anyone else from using your building access, meal plan or dining funds.\n\n**What to do**\n- Report the lost card to Campus Security as soon as you notice it is missing.\n- Get a replacement on the Long Island campus at **Simonson House**, or on the New York City campus at the **1855 Broadway Security Desk**.\n- Ask about any replacement fee when you pick it up (the OneCard page doesn't list one).\n- After you get the new card, open the OneCard Portal to check that your dining, flex-dollar and printing balances carried over.\n- If you think the card was stolen, say so when you report it; Campus Security can also take a theft report.\n\n**Tip:** check Lost and Found with Campus Security first, because found IDs are often turned in there.",
+    "followUps": [
+      "How do I contact Campus Security?",
+      "How do I add money to my OneCard?",
+      "Where can I eat on campus?"
+    ],
+    "section": "Campus directory (where to go; confirm hours and contacts on the linked page)",
+    "references": [
+      {
+        "id": "onecard",
+        "title": "OneCard: Your All-in-One Campus Access Key",
+        "url": "https://www.nyit.edu/?p=30188"
+      },
+      {
+        "id": "new_onecard",
+        "title": "How to Get Your New OneCard ID",
+        "url": "https://www.nyit.edu/?p=34134"
+      }
+    ]
+  },
+  {
+    "id": "dining",
+    "intent": "student_services",
+    "title": "Dining, meal plans and food on campus",
+    "url": "https://www.nyit.edu/student-life/dining",
+    "updated": "2026-12-09",
+    "keywords": [
+      "dining",
+      "food",
+      "eat",
+      "meal plan",
+      "cafeteria",
+      "cafe",
+      "metro cafe",
+      "lunch",
+      "dinner",
+      "breakfast",
+      "hungry",
+      "flex dollars",
+      "dining hall",
+      "catering",
+      "food insecurity",
+      "bear bytes"
+    ],
+    "questions": [
+      "Where can I eat on campus?",
+      "How do meal plans work?",
+      "Is there a cafeteria?",
+      "I can't afford food"
+    ],
+    "passage": "New York Tech has four dining locations on the Long Island campus and the Metro Cafe on the New York City campus. Students pay with the NYIT OneCard, which holds meal plans (Commuter and Residence Hall plans) and dining funds. The Meal Plans page describes plan options and the Dining Locations page lists each location and its hours. Bear Bytes is New York Tech's healthy eating and student support program for students who need help with food.",
+    "shortAnswer": "**New York Tech has four dining locations on the Long Island campus and the Metro Café on the New York City campus, and you pay with your OneCard.**",
+    "answer": "**New York Tech has four dining locations on the Long Island campus and the Metro Café on the New York City campus, and you pay with your OneCard.**\n\n**How it works**\n- Check the Dining Locations page for what's open and current hours on your campus.\n- Meal plans (Commuter and Residence Hall plans) and dining funds load onto your OneCard; check your balance in the OneCard Portal.\n- The Meal Plans page explains the plan options and how to change one.\n- If paying for food is a struggle, look at **Bear Bytes**, New York Tech's healthy eating and student support program, or talk to the Dean of Students office.",
+    "followUps": [
+      "I lost my ID card",
+      "How do I apply for housing?",
+      "Where can I study on campus?"
+    ],
+    "section": "Campus directory (where to go; confirm hours and contacts on the linked page)",
+    "references": [
+      {
+        "id": "dining",
+        "title": "New York Tech Dining",
+        "url": "https://www.nyit.edu/student-life/dining"
+      },
+      {
+        "id": "meal_plans",
+        "title": "Meal Plans",
+        "url": "https://www.nyit.edu/student-life/dining/meal-plans"
+      },
+      {
+        "id": "bear_bytes",
+        "title": "Bear Bytes: Healthy Eating and Student Support Program",
+        "url": "https://www.nyit.edu/student-life/support/bear-bytes"
       }
     ]
   }

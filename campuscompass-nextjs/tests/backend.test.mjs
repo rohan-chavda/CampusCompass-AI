@@ -26,6 +26,9 @@ test('valid backend replies pass and unsafe links are dropped', () => {
   assert.deepEqual(reply.followUps, ['One', 'Three', 'Four']);
   assert.equal(reply.notice, 'n');
 });
+test('general-knowledge reply modes are accepted', () => {
+  for (const mode of ['general', 'ai-general', 'knowledge-only']) assert.equal(parseReply({ ...good, mode }).mode, mode);
+});
 test('malformed backend replies are rejected', () => {
   assert.throws(() => parseReply(null));
   assert.throws(() => parseReply({ ...good, answer: '  ' }));

@@ -19,10 +19,10 @@ def ask(message, history=None, style="detailed"):
 class CorpusTests(unittest.TestCase):
     def test_corpus_and_intents(self):
         self.assertEqual(len(CURATED), 47)
-        self.assertEqual(len(DIRECTORY), 16)
+        self.assertEqual(len(DIRECTORY), 18)
         self.assertEqual(len({d["intent"] for d in DOCS}), 10)
         info = health()
-        self.assertEqual(info["documents"], 63)
+        self.assertEqual(info["documents"], 65)
         self.assertEqual(info["manualSections"], 36)
         self.assertEqual(info["mode"], "knowledge-only")
 
@@ -180,7 +180,7 @@ class ReviewBugTests(unittest.TestCase):
     def test_previously_uncovered_topics(self):
         cases = {
             "How do I apply for housing?": "housing", "How do I get a parking permit?": "parking_id",
-            "Where do I get my student ID card?": "parking_id", "Where can I print on campus?": "it_support",
+            "Where do I get my student ID card?": "onecard_id", "Where can I print on campus?": "it_support",
             "How do I get disability accommodations?": "accessibility_services", "Who handles Title IX?": "title_ix",
             "Can I take a leave of absence?": "academic_policies", "How do I get an incomplete grade?": "academic_policies",
             "What happens if I'm on academic probation?": "academic_policies", "How do I add a minor?": "major_minor",
