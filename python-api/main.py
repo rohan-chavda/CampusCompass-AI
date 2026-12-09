@@ -16,7 +16,7 @@ from pydantic import BaseModel, Field
 
 load_dotenv(Path(__file__).resolve().parent / ".env")
 
-from campuscompass import engine, llm  # noqa: E402  (load .env before reading settings)
+from campuscompass import engine, general, llm  # noqa: E402  (load .env before reading settings)
 from campuscompass.corpus import CURATED, DIRECTORY, DOCS, MANUAL_CHUNKS  # noqa: E402
 from campuscompass.retrieval import embeddings_enabled  # noqa: E402
 
@@ -52,6 +52,7 @@ def health() -> dict:
         "manualSections": len(MANUAL_CHUNKS),
         "documents": len(DOCS),
         "intents": len({d["intent"] for d in DOCS}),
+        "generalFacts": len(general.FACTS),
     }
 
 

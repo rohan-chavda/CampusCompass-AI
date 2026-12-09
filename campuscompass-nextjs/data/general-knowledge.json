@@ -1,0 +1,3069 @@
+[
+  {
+    "id": "gk_what_campuscompass_can_do",
+    "category": "about",
+    "title": "What CampusCompass can do",
+    "questions": [
+      "what can you do",
+      "who are you",
+      "what are you",
+      "are you a bot",
+      "what is campuscompass",
+      "who made you",
+      "what do you know",
+      "what can you help me with",
+      "how can you help me",
+      "what can i ask you"
+    ],
+    "keywords": [
+      "bot",
+      "assistant",
+      "campuscompass",
+      "capabilities"
+    ],
+    "answer": "I'm CampusCompass, a BUSA 730 student co-pilot for New York Tech students. I answer NYIT student-services questions (registration, holds, tuition, aid, advising, graduation, international students, transcripts, housing, IT, wellness, ID cards, dining) from curated, source-linked guides, and I can also answer everyday general-knowledge and college-life questions. When a question is general rather than NYIT-specific, I label the answer as general knowledge. I'm not an official university service and I can't see your student records."
+  },
+  {
+    "id": "gk_emailing_a_professor",
+    "category": "college_life",
+    "title": "Emailing a professor",
+    "questions": [
+      "how do i email my professor",
+      "how to write an email to a professor",
+      "email etiquette for professors",
+      "how should i address my professor"
+    ],
+    "keywords": [
+      "email",
+      "professor",
+      "instructor",
+      "etiquette",
+      "message",
+      "faculty"
+    ],
+    "answer": "Use your university email, a clear subject line (course code + topic, e.g. \"BUSA 730: question about Assignment 3\"), and a polite greeting such as \"Dear Professor Lastname\". In two to four short sentences say who you are (name, course, section), what you need, and what you've already tried (syllabus, Canvas). Close with thanks and your full name. Give the professor one to two business days to reply before following up."
+  },
+  {
+    "id": "gk_office_hours",
+    "category": "college_life",
+    "title": "Office hours",
+    "questions": [
+      "what are office hours",
+      "should i go to office hours",
+      "how do office hours work"
+    ],
+    "keywords": [
+      "office hours",
+      "professor",
+      "meet",
+      "instructor"
+    ],
+    "answer": "Office hours are times your instructor sets aside to meet students, usually listed in the syllabus or on Canvas. You don't need to be struggling to go: use them to ask about concepts, get feedback on a draft, discuss grades or ask about careers in the field. Bring specific questions and your notes or work so the time is productive."
+  },
+  {
+    "id": "gk_asking_for_an_extension",
+    "category": "college_life",
+    "title": "Asking for an extension",
+    "questions": [
+      "how do i ask for an extension",
+      "can i get an extension on my assignment",
+      "i need more time for an assignment",
+      "missed a deadline"
+    ],
+    "keywords": [
+      "extension",
+      "late",
+      "deadline",
+      "assignment",
+      "more time"
+    ],
+    "answer": "Check the syllabus for the late-work policy first. Then email your instructor before the deadline if you can: explain briefly why you need more time, propose a specific new date, and show what you've completed so far. If the reason is illness, a family emergency or a disability-related need, mention any documentation you can provide; Accessibility Services can arrange formal accommodations. Asking early is far more likely to work than asking after the deadline."
+  },
+  {
+    "id": "gk_missing_a_class",
+    "category": "college_life",
+    "title": "Missing a class",
+    "questions": [
+      "i missed class what should i do",
+      "what if i miss a lecture",
+      "i was absent from class"
+    ],
+    "keywords": [
+      "absent",
+      "missed class",
+      "attendance",
+      "skip"
+    ],
+    "answer": "Check the syllabus attendance policy, then get the notes from a classmate and review the slides or recordings on Canvas. Email your instructor briefly if you missed a quiz, presentation or in-class assignment, and ask how to make it up. If you will miss several classes for a serious reason, contact your advisor or the Dean of Students office early."
+  },
+  {
+    "id": "gk_understanding_a_syllabus",
+    "category": "college_life",
+    "title": "Understanding a syllabus",
+    "questions": [
+      "what is a syllabus",
+      "what should i look for in the syllabus"
+    ],
+    "keywords": [
+      "syllabus",
+      "course outline"
+    ],
+    "answer": "A syllabus is the course's rulebook and plan. It lists learning goals, required materials, the grading breakdown, due dates, late-work and attendance policies, academic-integrity rules and how to contact the instructor. Put every due date into your calendar in the first week and re-check the syllabus before asking a policy question."
+  },
+  {
+    "id": "gk_credit_hours",
+    "category": "college_life",
+    "title": "Credit hours",
+    "questions": [
+      "what is a credit hour",
+      "how many credits is full time",
+      "what does 3 credits mean"
+    ],
+    "keywords": [
+      "credit",
+      "credits",
+      "credit hour",
+      "full time",
+      "part time",
+      "workload"
+    ],
+    "answer": "A credit hour measures course workload. In the U.S., one credit usually means about one hour of class time plus roughly two hours of work outside class each week over a semester, so a 3-credit course is about 9 hours a week in total. Undergraduates are typically full-time at 12 or more credits per semester and graduate students at 9 or more, but check your program and aid rules because definitions vary."
+  },
+  {
+    "id": "gk_how_gpa_is_calculated",
+    "category": "college_life",
+    "title": "How GPA is calculated",
+    "questions": [
+      "how is gpa calculated",
+      "how do i calculate my gpa",
+      "what is a gpa",
+      "what is a good gpa"
+    ],
+    "keywords": [
+      "gpa",
+      "grade point average",
+      "calculate",
+      "4.0 scale"
+    ],
+    "answer": "GPA (grade point average) is a credit-weighted average of your grade points. On the common 4.0 scale, A = 4.0, B = 3.0, C = 2.0, D = 1.0 and F = 0, with plus/minus grades in between. Multiply each course's grade points by its credits, add them up, and divide by the total credits attempted. Example: an A in a 3-credit course (12 points) and a B in a 4-credit course (12 points) give 24 / 7 = 3.43. Check the university's official grading scale for the exact values."
+  },
+  {
+    "id": "gk_group_project_conflicts",
+    "category": "college_life",
+    "title": "Group project conflicts",
+    "questions": [
+      "my group members are not doing their work",
+      "how to handle a group project",
+      "group project problems",
+      "teammate not contributing"
+    ],
+    "keywords": [
+      "group",
+      "team",
+      "teammate",
+      "group project",
+      "conflict"
+    ],
+    "answer": "Set expectations early: agree on roles, deadlines and how you'll communicate (a shared doc and a group chat). Track tasks in writing so contributions are visible. If someone falls behind, talk to them directly and kindly first; if that doesn't work, tell the instructor early with facts (missed deadlines, task list), not complaints. Many instructors use peer evaluations, so keep notes."
+  },
+  {
+    "id": "gk_making_friends_at_college",
+    "category": "college_life",
+    "title": "Making friends at college",
+    "questions": [
+      "how do i make friends in college",
+      "how to make friends on campus",
+      "i don't know anyone",
+      "how to meet people"
+    ],
+    "keywords": [
+      "friends",
+      "lonely",
+      "social",
+      "meet people",
+      "belong"
+    ],
+    "answer": "Show up to the same places repeatedly, because friendships grow from repeated contact: join one or two clubs, go to campus events, form a study group in a class, and say yes to invitations. Start small (ask a classmate about the assignment, suggest coffee after class). Commuter students can use breaks between classes for club meetings. If loneliness is weighing on you, Counseling & Wellness can help, and it's very common in the first year."
+  },
+  {
+    "id": "gk_homesickness",
+    "category": "college_life",
+    "title": "Homesickness",
+    "questions": [
+      "i feel homesick",
+      "how to deal with homesickness",
+      "i miss home"
+    ],
+    "keywords": [
+      "homesick",
+      "miss home",
+      "family",
+      "adjust"
+    ],
+    "answer": "Homesickness is normal, especially in the first semester and for international students. Keep a routine, schedule regular calls home rather than constant contact, explore your new area, and build connections through clubs or cultural student organizations. If sadness doesn't ease after a few weeks or affects your sleep, eating or classes, talk to Counseling & Wellness; it's free and confidential for enrolled students."
+  },
+  {
+    "id": "gk_roommate_conflicts",
+    "category": "college_life",
+    "title": "Roommate conflicts",
+    "questions": [
+      "my roommate is annoying",
+      "how to deal with a roommate",
+      "roommate conflict",
+      "roommate problems"
+    ],
+    "keywords": [
+      "roommate",
+      "dorm",
+      "conflict",
+      "residence"
+    ],
+    "answer": "Talk early and calmly, in person, about specific behaviors (noise, guests, cleanliness, sleep times) rather than personality. A written roommate agreement helps. If you can't resolve it, your Resident Assistant (RA) or Residence Life staff can mediate, and they handle room-change requests."
+  },
+  {
+    "id": "gk_budgeting_as_a_student",
+    "category": "college_life",
+    "title": "Budgeting as a student",
+    "questions": [
+      "how do i make a budget",
+      "budgeting tips for students",
+      "how to save money in college",
+      "i'm always broke"
+    ],
+    "keywords": [
+      "budget",
+      "money",
+      "save",
+      "broke",
+      "spending",
+      "expenses"
+    ],
+    "answer": "List your monthly income (aid refunds, job, family support) and fixed costs (rent, phone, transit), then set limits for flexible costs like food and entertainment. Track spending for a month with an app or spreadsheet, cook more and eat out less, use student discounts, buy used or rent textbooks, and keep a small emergency fund. This is general budgeting guidance, not personal financial advice."
+  },
+  {
+    "id": "gk_saving_money_on_textbooks",
+    "category": "college_life",
+    "title": "Saving money on textbooks",
+    "questions": [
+      "how to save money on textbooks",
+      "where to get cheap textbooks",
+      "do i need to buy the textbook"
+    ],
+    "keywords": [
+      "textbook",
+      "books",
+      "cheap",
+      "rent"
+    ],
+    "answer": "Check the syllabus to see whether the book is required, then compare renting, buying used, e-book versions and older editions (ask the instructor if an older edition is fine). The library may have a reserve copy, and some courses use free open educational resources."
+  },
+  {
+    "id": "gk_sleep_and_studying",
+    "category": "college_life",
+    "title": "Sleep and studying",
+    "questions": [
+      "how much sleep do students need",
+      "is it bad to pull an all nighter",
+      "i can't sleep"
+    ],
+    "keywords": [
+      "sleep",
+      "all nighter",
+      "tired",
+      "insomnia",
+      "rest"
+    ],
+    "answer": "Most young adults need about 7 to 9 hours of sleep a night. All-nighters hurt memory and exam performance because sleep is when the brain consolidates what you studied. Keep a consistent schedule, limit caffeine late in the day and screens before bed. Persistent sleep problems are worth raising with a health professional."
+  },
+  {
+    "id": "gk_staying_motivated",
+    "category": "college_life",
+    "title": "Staying motivated",
+    "questions": [
+      "how do i stay motivated",
+      "i have no motivation to study",
+      "how to stop procrastinating"
+    ],
+    "keywords": [
+      "motivation",
+      "procrastinate",
+      "procrastination",
+      "lazy",
+      "focus"
+    ],
+    "answer": "Break work into small, specific tasks and start with a 25-minute focused session (the Pomodoro technique). Tie assignments to your goals, remove distractions (phone in another room), and reward yourself after finishing. Study with others for accountability. If low motivation lasts weeks and comes with sadness or hopelessness, talk to Counseling & Wellness."
+  },
+  {
+    "id": "gk_imposter_syndrome",
+    "category": "college_life",
+    "title": "Imposter syndrome",
+    "questions": [
+      "what is imposter syndrome",
+      "i feel like i don't belong in my program",
+      "everyone is smarter than me"
+    ],
+    "keywords": [
+      "imposter",
+      "impostor",
+      "belong",
+      "not smart enough"
+    ],
+    "answer": "Imposter syndrome is the persistent feeling that you're not as capable as others think and will be \"found out\", despite evidence of your ability. It's very common among graduate students and high achievers. Talking about it, keeping a record of your accomplishments, and comparing yourself to your past self rather than to others all help."
+  },
+  {
+    "id": "gk_balancing_work_and_school",
+    "category": "college_life",
+    "title": "Balancing work and school",
+    "questions": [
+      "how do i balance a job and school",
+      "can i work while studying",
+      "part time job and classes"
+    ],
+    "keywords": [
+      "work",
+      "job",
+      "part time",
+      "balance"
+    ],
+    "answer": "Plan your week around fixed commitments (classes and work shifts), then block specific study time. Many students manage 10 to 20 hours of work a week alongside full-time study. Tell your employer your class schedule early, and look for on-campus jobs, which tend to be flexible. International students on F-1 status have strict work limits, so check with the Office of International Education before taking any job."
+  },
+  {
+    "id": "gk_student_discounts",
+    "category": "college_life",
+    "title": "Student discounts",
+    "questions": [
+      "what student discounts are there",
+      "do students get discounts"
+    ],
+    "keywords": [
+      "discount",
+      "student deal",
+      "cheap"
+    ],
+    "answer": "Many companies offer student pricing with a valid student email or ID, including software (Microsoft 365 is often free through the university), music and video streaming, laptops, and museum tickets. Always ask \"Do you have a student discount?\" and keep your student ID handy."
+  },
+  {
+    "id": "gk_using_the_subway_and_omny",
+    "category": "living_in_new_york",
+    "title": "Using the subway and OMNY",
+    "questions": [
+      "how do i pay for the subway",
+      "what is omny",
+      "how does the nyc subway work",
+      "metrocard or omny"
+    ],
+    "keywords": [
+      "subway",
+      "omny",
+      "metrocard",
+      "mta",
+      "bus",
+      "train",
+      "transit",
+      "nyc"
+    ],
+    "answer": "New York City subways and buses use OMNY: tap a contactless bank card, phone wallet or an OMNY card at the reader. OMNY has a weekly fare cap, so after a set number of paid rides in seven days the rest of that week is free. MTA's website and app show routes, service changes and the current fare.",
+    "source": {
+      "title": "MTA OMNY",
+      "url": "https://omny.info/"
+    }
+  },
+  {
+    "id": "gk_long_island_rail_road_basics",
+    "category": "living_in_new_york",
+    "title": "Long Island Rail Road basics",
+    "questions": [
+      "how do i take the lirr",
+      "what is the lirr",
+      "train to long island"
+    ],
+    "keywords": [
+      "lirr",
+      "long island rail road",
+      "train",
+      "commute",
+      "long island"
+    ],
+    "answer": "The Long Island Rail Road (LIRR) runs from Penn Station and Grand Central Madison in Manhattan to Long Island. Buy tickets in the MTA TrainTime app or at station machines before boarding, since onboard purchases cost more. Peak fares apply during rush hours. Check New York Tech's Commuting page for the stations and shuttles that serve the Long Island campus.",
+    "source": {
+      "title": "MTA Long Island Rail Road",
+      "url": "https://new.mta.info/agency/long-island-rail-road"
+    }
+  },
+  {
+    "id": "gk_getting_a_social_security_number",
+    "category": "living_in_new_york",
+    "title": "Getting a Social Security number",
+    "questions": [
+      "how do i get a social security number",
+      "what is an ssn",
+      "do international students need an ssn"
+    ],
+    "keywords": [
+      "ssn",
+      "social security",
+      "social security number",
+      "work authorization"
+    ],
+    "answer": "A Social Security number (SSN) is a U.S. identification number used for work and taxes. You apply through the Social Security Administration, and most international students qualify only once they have authorized employment (for example an on-campus job, CPT or OPT). Never share your SSN in a chat or with anyone who contacts you unexpectedly. Ask the Office of International Education for the letters you may need.",
+    "source": {
+      "title": "Social Security Administration",
+      "url": "https://www.ssa.gov/number-card"
+    }
+  },
+  {
+    "id": "gk_opening_a_u_s_bank_account",
+    "category": "living_in_new_york",
+    "title": "Opening a U.S. bank account",
+    "questions": [
+      "how do i open a bank account",
+      "which documents do i need to open a bank account",
+      "student bank account"
+    ],
+    "keywords": [
+      "bank",
+      "bank account",
+      "checking",
+      "debit card"
+    ],
+    "answer": "Most U.S. banks let students open a checking account in person with a passport or government photo ID, proof of address, and sometimes a university ID or enrollment letter; an SSN is not always required for non-citizens. Compare monthly fees, minimum balances and ATM networks, and ask about student accounts with no monthly fee. This is general information, not financial advice."
+  },
+  {
+    "id": "gk_health_insurance_terms",
+    "category": "living_in_new_york",
+    "title": "Health insurance terms",
+    "questions": [
+      "what is a deductible",
+      "what is a copay",
+      "how does health insurance work in the us"
+    ],
+    "keywords": [
+      "insurance",
+      "health insurance",
+      "deductible",
+      "copay",
+      "premium",
+      "coinsurance"
+    ],
+    "answer": "A premium is what you pay for the plan. A deductible is the amount you pay for covered care each year before insurance starts sharing costs. A copay is a fixed fee per visit, and coinsurance is a percentage of the bill you pay after the deductible. In-network providers cost much less than out-of-network ones. Check the university's student health insurance information for your actual plan."
+  },
+  {
+    "id": "gk_tipping_in_the_u_s",
+    "category": "living_in_new_york",
+    "title": "Tipping in the U.S.",
+    "questions": [
+      "how much should i tip",
+      "tipping in america",
+      "do i need to tip"
+    ],
+    "keywords": [
+      "tip",
+      "tipping",
+      "gratuity",
+      "restaurant"
+    ],
+    "answer": "In the U.S., tipping is expected in sit-down restaurants (commonly 18 to 20 percent of the pre-tax bill), for taxis and rideshares (about 15 to 20 percent), and for services like haircuts and food delivery. Counter service and coffee shops are optional. Check the bill first, since some restaurants add a service charge for large groups."
+  },
+  {
+    "id": "gk_emergency_numbers",
+    "category": "living_in_new_york",
+    "title": "Emergency numbers",
+    "questions": [
+      "what is the emergency number in the us",
+      "who do i call in an emergency",
+      "what is 911"
+    ],
+    "keywords": [
+      "911",
+      "emergency",
+      "988",
+      "311",
+      "police",
+      "ambulance"
+    ],
+    "answer": "In the U.S., call or text 911 for police, fire or medical emergencies. For a mental-health crisis, call or text 988 (Suicide & Crisis Lifeline). On campus, also contact New York Tech Campus Security. For non-emergency city services in New York City, call 311."
+  },
+  {
+    "id": "gk_getting_a_new_york_state_id",
+    "category": "living_in_new_york",
+    "title": "Getting a New York State ID",
+    "questions": [
+      "how do i get a state id",
+      "how to get a new york id card",
+      "non driver id",
+      "how do i get a driver's license in new york"
+    ],
+    "keywords": [
+      "dmv",
+      "state id",
+      "driver license",
+      "drivers license",
+      "non driver id",
+      "id"
+    ],
+    "answer": "The New York State DMV issues driver licenses and non-driver photo ID cards. You apply in person with proofs of identity, date of birth and New York residence (and an SSN or a letter of ineligibility). Check the DMV's document guide before your visit, and make an appointment if your office requires one.",
+    "source": {
+      "title": "New York State DMV",
+      "url": "https://dmv.ny.gov/"
+    }
+  },
+  {
+    "id": "gk_renting_an_apartment",
+    "category": "living_in_new_york",
+    "title": "Renting an apartment",
+    "questions": [
+      "how do i rent an apartment",
+      "finding an apartment in new york",
+      "what do i need to rent an apartment"
+    ],
+    "keywords": [
+      "apartment",
+      "rent",
+      "lease",
+      "landlord",
+      "off campus housing"
+    ],
+    "answer": "Landlords usually ask for photo ID, proof of income or a guarantor (often 40 times the monthly rent in income, or 80 times for a guarantor in New York City), a credit check, and the first month's rent plus a security deposit. Never wire money before seeing the apartment and signing a lease, since rental scams are common. Read the lease carefully, including who pays utilities."
+  },
+  {
+    "id": "gk_time_zone_in_new_york",
+    "category": "living_in_new_york",
+    "title": "Time zone in New York",
+    "questions": [
+      "what time zone is new york in",
+      "what is eastern time"
+    ],
+    "keywords": [
+      "time zone",
+      "eastern time",
+      "est",
+      "edt",
+      "utc"
+    ],
+    "answer": "New York is in the Eastern Time zone: Eastern Standard Time (UTC-5) in winter and Eastern Daylight Time (UTC-4) from the second Sunday in March to the first Sunday in November."
+  },
+  {
+    "id": "gk_artificial_intelligence",
+    "category": "ai_and_data",
+    "title": "Artificial intelligence",
+    "questions": [
+      "what is artificial intelligence",
+      "what is ai"
+    ],
+    "keywords": [
+      "ai",
+      "artificial intelligence"
+    ],
+    "answer": "Artificial intelligence (AI) is the field of building computer systems that perform tasks normally requiring human intelligence, such as understanding language, recognizing images, making predictions and generating content. Most modern AI is machine learning, where systems learn patterns from data instead of following hand-written rules."
+  },
+  {
+    "id": "gk_machine_learning",
+    "category": "ai_and_data",
+    "title": "Machine learning",
+    "questions": [
+      "what is machine learning",
+      "what is ml"
+    ],
+    "keywords": [
+      "machine learning",
+      "ml",
+      "supervised",
+      "unsupervised"
+    ],
+    "answer": "Machine learning (ML) is a branch of AI where models learn patterns from data to make predictions or decisions. Supervised learning uses labeled examples (e.g. predicting churn = yes/no), unsupervised learning finds structure in unlabeled data (e.g. customer clusters), and reinforcement learning learns by trial and reward."
+  },
+  {
+    "id": "gk_deep_learning",
+    "category": "ai_and_data",
+    "title": "Deep learning",
+    "questions": [
+      "what is deep learning"
+    ],
+    "keywords": [
+      "deep learning",
+      "neural network",
+      "layers"
+    ],
+    "answer": "Deep learning is machine learning with neural networks that have many layers. The layers learn increasingly abstract features, which makes deep learning very good with unstructured data such as images, audio and text. It powers modern speech recognition, image recognition and large language models."
+  },
+  {
+    "id": "gk_artificial_neural_network",
+    "category": "ai_and_data",
+    "title": "Artificial neural network",
+    "questions": [
+      "what is a neural network",
+      "what is an ann",
+      "how does a neural network work"
+    ],
+    "keywords": [
+      "ann",
+      "neural network",
+      "neuron",
+      "weights",
+      "bias"
+    ],
+    "answer": "An artificial neural network (ANN) is a model made of layers of connected nodes (neurons). Each neuron multiplies its inputs by weights, adds a bias and applies an activation function. Training adjusts the weights so the network's outputs match the targets, using backpropagation and gradient descent."
+  },
+  {
+    "id": "gk_backpropagation",
+    "category": "ai_and_data",
+    "title": "Backpropagation",
+    "questions": [
+      "what is backpropagation",
+      "how does backpropagation work"
+    ],
+    "keywords": [
+      "backpropagation",
+      "backprop",
+      "chain rule",
+      "gradient"
+    ],
+    "answer": "Backpropagation is the algorithm that trains neural networks. After a forward pass computes the prediction and the loss, it uses the chain rule to compute how much each weight contributed to the error, moving backward from the output layer. Those gradients are then used by gradient descent to update the weights."
+  },
+  {
+    "id": "gk_gradient_descent",
+    "category": "ai_and_data",
+    "title": "Gradient descent",
+    "questions": [
+      "what is gradient descent",
+      "what is a learning rate"
+    ],
+    "keywords": [
+      "gradient descent",
+      "learning rate",
+      "optimizer",
+      "adam",
+      "loss"
+    ],
+    "answer": "Gradient descent is an optimization method that repeatedly nudges a model's parameters in the direction that most reduces the loss, like walking downhill. The learning rate sets the step size: too large and training overshoots, too small and it's slow. Variants include stochastic and mini-batch gradient descent and optimizers like Adam."
+  },
+  {
+    "id": "gk_activation_function",
+    "category": "ai_and_data",
+    "title": "Activation function",
+    "questions": [
+      "what is an activation function",
+      "what is relu",
+      "what is sigmoid"
+    ],
+    "keywords": [
+      "activation",
+      "relu",
+      "sigmoid",
+      "softmax",
+      "tanh"
+    ],
+    "answer": "An activation function adds non-linearity to a neural network so it can learn complex patterns. ReLU outputs max(0, x) and is the common default in hidden layers; sigmoid squashes values to 0-1 (used for binary outputs); softmax turns a vector into probabilities that sum to 1 (used for multi-class outputs)."
+  },
+  {
+    "id": "gk_overfitting",
+    "category": "ai_and_data",
+    "title": "Overfitting",
+    "questions": [
+      "what is overfitting",
+      "what is underfitting",
+      "how to prevent overfitting"
+    ],
+    "keywords": [
+      "overfitting",
+      "underfitting",
+      "regularization",
+      "dropout",
+      "early stopping"
+    ],
+    "answer": "Overfitting is when a model learns the training data too closely, including noise, so it performs well on training data but poorly on new data. Underfitting is the opposite: the model is too simple to capture the pattern. Common fixes for overfitting are more data, simpler models, regularization, dropout, early stopping and cross-validation."
+  },
+  {
+    "id": "gk_train_validation_and_test_sets",
+    "category": "ai_and_data",
+    "title": "Train, validation and test sets",
+    "questions": [
+      "what is a train test split",
+      "why do we split data into training and testing"
+    ],
+    "keywords": [
+      "train test split",
+      "training set",
+      "test set",
+      "validation"
+    ],
+    "answer": "Data is split so a model is judged on examples it hasn't seen. The training set fits the model, a validation set tunes settings (hyperparameters), and the test set gives a final, unbiased estimate of performance. A common split is about 70-80 percent training and the rest for validation and testing."
+  },
+  {
+    "id": "gk_classification_metrics",
+    "category": "ai_and_data",
+    "title": "Classification metrics",
+    "questions": [
+      "what is precision and recall",
+      "what is a confusion matrix",
+      "what is accuracy f1 score"
+    ],
+    "keywords": [
+      "precision",
+      "recall",
+      "f1",
+      "accuracy",
+      "confusion matrix"
+    ],
+    "answer": "A confusion matrix counts true positives, false positives, true negatives and false negatives. Accuracy is the share of correct predictions; precision is how many predicted positives are truly positive; recall is how many actual positives were found; F1 is the harmonic mean of precision and recall. With imbalanced classes, precision, recall and F1 are more informative than accuracy."
+  },
+  {
+    "id": "gk_regression_vs_classification",
+    "category": "ai_and_data",
+    "title": "Regression vs classification",
+    "questions": [
+      "what is the difference between regression and classification"
+    ],
+    "keywords": [
+      "regression",
+      "classification",
+      "rmse",
+      "mae"
+    ],
+    "answer": "Regression predicts a number (such as a house price or an admission probability score), while classification predicts a category (such as spam / not spam or churn / no churn). Regression is evaluated with errors like MAE or RMSE; classification with accuracy, precision, recall and F1."
+  },
+  {
+    "id": "gk_natural_language_processing",
+    "category": "ai_and_data",
+    "title": "Natural language processing",
+    "questions": [
+      "what is nlp",
+      "what is natural language processing"
+    ],
+    "keywords": [
+      "nlp",
+      "natural language processing",
+      "text"
+    ],
+    "answer": "Natural language processing (NLP) is the area of AI that lets computers work with human language: classifying text, extracting information, translating, summarizing, answering questions and generating text. It evolved from rules and bag-of-words models to word embeddings and today's transformer-based language models."
+  },
+  {
+    "id": "gk_text_preprocessing",
+    "category": "ai_and_data",
+    "title": "Text preprocessing",
+    "questions": [
+      "what is text preprocessing",
+      "what is tokenization",
+      "what is stemming vs lemmatization",
+      "what are stop words"
+    ],
+    "keywords": [
+      "tokenization",
+      "stemming",
+      "lemmatization",
+      "stop words",
+      "preprocessing"
+    ],
+    "answer": "Text preprocessing cleans text before modeling. Tokenization splits text into words or subwords; lowercasing and removing punctuation standardize it; stop-word removal drops very common words like \"the\"; stemming chops words to a crude root (\"studies\" to \"studi\"), while lemmatization uses a dictionary to return the true base form (\"studies\" to \"study\")."
+  },
+  {
+    "id": "gk_bag_of_words_and_tf_idf",
+    "category": "ai_and_data",
+    "title": "Bag of words and TF-IDF",
+    "questions": [
+      "what is tf-idf",
+      "what is bag of words",
+      "how does tf idf work"
+    ],
+    "keywords": [
+      "tf-idf",
+      "tfidf",
+      "bag of words",
+      "bow",
+      "vectorization"
+    ],
+    "answer": "Bag of words represents a document by its word counts, ignoring order. TF-IDF (term frequency-inverse document frequency) weights each word by how often it appears in a document and down-weights words that appear in many documents, so distinctive words count more. Both are simple, fast baselines for search and text classification, but they don't capture meaning or word order."
+  },
+  {
+    "id": "gk_word_embeddings",
+    "category": "ai_and_data",
+    "title": "Word embeddings",
+    "questions": [
+      "what are embeddings",
+      "what is a word embedding",
+      "what is word2vec"
+    ],
+    "keywords": [
+      "embedding",
+      "embeddings",
+      "word2vec",
+      "glove",
+      "vector"
+    ],
+    "answer": "Embeddings are dense numeric vectors that represent words, sentences or documents so that similar meanings sit close together. Word2Vec and GloVe learned one vector per word; modern models produce contextual embeddings, where a word's vector depends on its sentence. RAG systems embed both documents and questions to find relevant passages."
+  },
+  {
+    "id": "gk_cosine_similarity",
+    "category": "ai_and_data",
+    "title": "Cosine similarity",
+    "questions": [
+      "what is cosine similarity"
+    ],
+    "keywords": [
+      "cosine",
+      "similarity",
+      "vector search"
+    ],
+    "answer": "Cosine similarity measures how similar two vectors are by the angle between them: 1 means same direction, 0 unrelated, -1 opposite. It's the standard way to compare text embeddings in semantic search and RAG retrieval, but a high score isn't proof of a correct match, so thresholds should be tested on many queries."
+  },
+  {
+    "id": "gk_sentiment_analysis",
+    "category": "ai_and_data",
+    "title": "Sentiment analysis",
+    "questions": [
+      "what is sentiment analysis",
+      "what is vader"
+    ],
+    "keywords": [
+      "sentiment",
+      "vader",
+      "opinion",
+      "polarity"
+    ],
+    "answer": "Sentiment analysis classifies the opinion in text as positive, negative or neutral. Lexicon-based tools like VADER score words from a dictionary and handle intensifiers and emojis; machine-learning models such as logistic regression learn from labeled reviews; transformer models capture context and sarcasm best. Businesses use it for brand monitoring and review analysis."
+  },
+  {
+    "id": "gk_transformers_and_attention",
+    "category": "ai_and_data",
+    "title": "Transformers and attention",
+    "questions": [
+      "what is a transformer",
+      "what is attention in nlp",
+      "what is self attention",
+      "attention is all you need"
+    ],
+    "keywords": [
+      "transformer",
+      "attention",
+      "self attention",
+      "vaswani"
+    ],
+    "answer": "A transformer is a neural network architecture, introduced in the 2017 paper \"Attention Is All You Need\" by Vaswani et al., that processes all words of a sequence in parallel. Self-attention lets each word weigh how relevant every other word is, which captures context and long-range relationships. Transformers are the basis of BERT, GPT and other modern language models."
+  },
+  {
+    "id": "gk_bert_vs_gpt",
+    "category": "ai_and_data",
+    "title": "BERT vs GPT",
+    "questions": [
+      "what is bert",
+      "what is gpt",
+      "difference between bert and gpt"
+    ],
+    "keywords": [
+      "bert",
+      "gpt",
+      "encoder",
+      "decoder"
+    ],
+    "answer": "BERT is an encoder-only transformer that reads text in both directions and is strong at understanding tasks like classification and search. GPT models are decoder-only transformers trained to predict the next token, which makes them strong at generating text. Both are pre-trained on large text corpora and then adapted to specific tasks."
+  },
+  {
+    "id": "gk_large_language_models",
+    "category": "ai_and_data",
+    "title": "Large language models",
+    "questions": [
+      "what is a large language model",
+      "what is an llm",
+      "how does chatgpt work",
+      "how are llms trained"
+    ],
+    "keywords": [
+      "llm",
+      "large language model",
+      "chatgpt",
+      "pretraining",
+      "rlhf"
+    ],
+    "answer": "A large language model (LLM) is a transformer trained on huge amounts of text to predict the next token. Pre-training gives it broad language and world knowledge; instruction tuning and reinforcement learning from human feedback make it follow instructions helpfully. LLMs can be fluent yet wrong, so business chatbots ground them in approved documents."
+  },
+  {
+    "id": "gk_retrieval_augmented_generation",
+    "category": "ai_and_data",
+    "title": "Retrieval-augmented generation",
+    "questions": [
+      "what is rag",
+      "what is retrieval augmented generation",
+      "how does rag work"
+    ],
+    "keywords": [
+      "rag",
+      "retrieval augmented generation",
+      "retrieval",
+      "grounding"
+    ],
+    "answer": "Retrieval-augmented generation (RAG) gives a language model a \"binder of notes\" at answer time: documents are chunked and embedded, the user's question is embedded, the most similar chunks are retrieved, and the model writes an answer grounded in them. Unlike fine-tuning, RAG doesn't change the model, so knowledge is easy to update and answers can cite sources. CampusCompass itself is a RAG chatbot."
+  },
+  {
+    "id": "gk_chunking_documents",
+    "category": "ai_and_data",
+    "title": "Chunking documents",
+    "questions": [
+      "what is chunking",
+      "how should i chunk documents for rag"
+    ],
+    "keywords": [
+      "chunking",
+      "chunk",
+      "overlap",
+      "split"
+    ],
+    "answer": "Chunking splits long documents into small, meaningful pieces so retrieval finds exactly the relevant part. A good chunk covers one idea, is roughly 200 to 350 tokens, and follows natural boundaries such as headings or FAQ entries; light overlap (10 to 20 percent) helps only when ideas cross chunk boundaries."
+  },
+  {
+    "id": "gk_fine_tuning_vs_rag",
+    "category": "ai_and_data",
+    "title": "Fine-tuning vs RAG",
+    "questions": [
+      "what is fine tuning",
+      "difference between fine tuning and rag",
+      "should i fine tune or use rag"
+    ],
+    "keywords": [
+      "fine tuning",
+      "fine-tuning",
+      "training"
+    ],
+    "answer": "Fine-tuning changes a model's weights by training it on many example input-output pairs; it's slow, costly and must be redone when facts change. RAG leaves the model unchanged and retrieves current documents at answer time, so it's easier to update and audit. For policy and FAQ chatbots, RAG is usually the better choice."
+  },
+  {
+    "id": "gk_prompt_engineering",
+    "category": "ai_and_data",
+    "title": "Prompt engineering",
+    "questions": [
+      "what is prompt engineering",
+      "what is a system prompt",
+      "what is few shot prompting",
+      "what is zero shot prompting"
+    ],
+    "keywords": [
+      "prompt",
+      "system prompt",
+      "few shot",
+      "zero shot",
+      "context engineering"
+    ],
+    "answer": "Prompt engineering is designing the instructions and context given to a language model. The system prompt sets the model's role, rules and tone; the user prompt is the actual request. Zero-shot prompting gives no examples, few-shot prompting includes a few worked examples, and asking for step-by-step reasoning or a specific format improves results."
+  },
+  {
+    "id": "gk_temperature_and_top_p",
+    "category": "ai_and_data",
+    "title": "Temperature and top-p",
+    "questions": [
+      "what is temperature in ai",
+      "what is top p",
+      "what does temperature do in chatgpt"
+    ],
+    "keywords": [
+      "temperature",
+      "top p",
+      "top-p",
+      "top k",
+      "max tokens",
+      "inference parameters"
+    ],
+    "answer": "Temperature controls randomness in a language model's word choice: low values (around 0.2) give focused, repeatable answers; high values (around 0.9) give more varied, creative text. Top-p (nucleus sampling) limits choices to the smallest set of likely words whose probabilities add up to p. Max tokens caps the response length."
+  },
+  {
+    "id": "gk_ai_hallucinations",
+    "category": "ai_and_data",
+    "title": "AI hallucinations",
+    "questions": [
+      "what is an ai hallucination",
+      "why does ai make things up"
+    ],
+    "keywords": [
+      "hallucination",
+      "hallucinate",
+      "made up"
+    ],
+    "answer": "A hallucination is when an AI model states something fluent but false, such as a made-up policy, citation or number. It happens because language models generate likely-sounding text rather than looking facts up. Grounding answers in retrieved documents, asking for citations, and checking specifics against sources (as CampusCompass does) reduce hallucinations."
+  },
+  {
+    "id": "gk_chatbot_intents",
+    "category": "ai_and_data",
+    "title": "Chatbot intents",
+    "questions": [
+      "what is an intent in a chatbot",
+      "what is intent classification"
+    ],
+    "keywords": [
+      "intent",
+      "intents",
+      "intent classification",
+      "chatbot"
+    ],
+    "answer": "An intent is the goal behind a user's message, such as \"check order status\" or \"pay a bill\". Chatbots map many phrasings to one intent and use it to choose the right response or documents. A well-designed bot defines a manageable set of intents (often 6 to 10), with sample queries for each, plus a fallback for everything else."
+  },
+  {
+    "id": "gk_api",
+    "category": "ai_and_data",
+    "title": "API",
+    "questions": [
+      "what is an api",
+      "what is an api key"
+    ],
+    "keywords": [
+      "api",
+      "api key",
+      "endpoint"
+    ],
+    "answer": "An API (application programming interface) is a defined way for one program to request data or services from another, for example a chatbot sending text to the OpenAI API and receiving a response. An API key is a secret that identifies and bills your account, so keep it in environment variables or Colab Secrets, never in code or chats."
+  },
+  {
+    "id": "gk_python_for_data_analysis",
+    "category": "ai_and_data",
+    "title": "Python for data analysis",
+    "questions": [
+      "what is python",
+      "what is pandas",
+      "what is google colab",
+      "what is a jupyter notebook"
+    ],
+    "keywords": [
+      "python",
+      "pandas",
+      "colab",
+      "jupyter",
+      "notebook",
+      "matplotlib",
+      "scikit-learn"
+    ],
+    "answer": "Python is a popular, readable programming language for data science and AI. pandas provides DataFrames for loading, cleaning and summarizing tables; Matplotlib draws charts; scikit-learn covers classic machine learning; TensorFlow/Keras and PyTorch handle deep learning. Jupyter notebooks mix code, output and notes, and Google Colab runs them in the browser with free compute."
+  },
+  {
+    "id": "gk_cloud_computing",
+    "category": "ai_and_data",
+    "title": "Cloud computing",
+    "questions": [
+      "what is cloud computing",
+      "what is the cloud"
+    ],
+    "keywords": [
+      "cloud",
+      "aws",
+      "azure",
+      "saas",
+      "iaas",
+      "paas"
+    ],
+    "answer": "Cloud computing means renting computing resources (servers, storage, databases, AI services) over the internet instead of owning hardware. Main models are IaaS (infrastructure), PaaS (platforms) and SaaS (ready-made software like Gmail). Major providers are Amazon Web Services, Microsoft Azure and Google Cloud."
+  },
+  {
+    "id": "gk_cybersecurity_basics",
+    "category": "ai_and_data",
+    "title": "Cybersecurity basics",
+    "questions": [
+      "how do i keep my accounts secure",
+      "what is two factor authentication",
+      "how to make a strong password"
+    ],
+    "keywords": [
+      "security",
+      "password",
+      "mfa",
+      "two factor",
+      "2fa",
+      "hacked"
+    ],
+    "answer": "Use a long, unique passphrase for every account (a password manager helps), turn on multi-factor authentication, keep devices updated, and be suspicious of unexpected messages asking you to log in or pay. Never share passwords or one-time codes with anyone, including people claiming to be IT support."
+  },
+  {
+    "id": "gk_return_on_investment",
+    "category": "business",
+    "title": "Return on investment",
+    "questions": [
+      "what is roi",
+      "how do you calculate roi"
+    ],
+    "keywords": [
+      "roi",
+      "return on investment"
+    ],
+    "answer": "Return on investment (ROI) measures profitability: ROI = (gain from investment - cost of investment) / cost of investment, shown as a percentage. For example, spending $1,000 on a campaign that brings $1,500 in profit gives an ROI of 50 percent."
+  },
+  {
+    "id": "gk_key_performance_indicators",
+    "category": "business",
+    "title": "Key performance indicators",
+    "questions": [
+      "what is a kpi",
+      "what are kpis"
+    ],
+    "keywords": [
+      "kpi",
+      "kpis",
+      "metric"
+    ],
+    "answer": "A key performance indicator (KPI) is a measurable value that shows how well an organization or team is achieving a key objective, such as monthly revenue growth, customer churn rate, or average support response time. Good KPIs are specific, measurable and tied to a goal."
+  },
+  {
+    "id": "gk_swot_analysis",
+    "category": "business",
+    "title": "SWOT analysis",
+    "questions": [
+      "what is a swot analysis",
+      "what does swot stand for"
+    ],
+    "keywords": [
+      "swot",
+      "strengths",
+      "weaknesses",
+      "opportunities",
+      "threats"
+    ],
+    "answer": "SWOT analysis is a planning tool that lists an organization's internal Strengths and Weaknesses and external Opportunities and Threats. It helps teams decide where to invest, what to fix and which risks to plan for."
+  },
+  {
+    "id": "gk_supply_and_demand",
+    "category": "business",
+    "title": "Supply and demand",
+    "questions": [
+      "what is supply and demand",
+      "how does supply and demand work"
+    ],
+    "keywords": [
+      "supply",
+      "demand",
+      "equilibrium",
+      "price"
+    ],
+    "answer": "Supply and demand describe how prices are set in a market. When demand rises or supply falls, prices tend to rise; when supply rises or demand falls, prices tend to fall. The equilibrium price is where the quantity buyers want equals the quantity sellers offer."
+  },
+  {
+    "id": "gk_inflation",
+    "category": "business",
+    "title": "Inflation",
+    "questions": [
+      "what is inflation",
+      "what causes inflation"
+    ],
+    "keywords": [
+      "inflation",
+      "cpi",
+      "prices",
+      "federal reserve"
+    ],
+    "answer": "Inflation is the general rise in prices over time, which reduces the purchasing power of money. In the U.S. it's commonly measured by the Consumer Price Index (CPI). Causes include strong demand, higher production costs and growth in the money supply; central banks such as the Federal Reserve raise interest rates to slow it."
+  },
+  {
+    "id": "gk_gross_domestic_product",
+    "category": "business",
+    "title": "Gross domestic product",
+    "questions": [
+      "what is gdp",
+      "what does gdp mean"
+    ],
+    "keywords": [
+      "gdp",
+      "gross domestic product",
+      "economy"
+    ],
+    "answer": "Gross domestic product (GDP) is the total market value of all final goods and services produced in a country in a given period. It's the most common measure of an economy's size and growth; GDP per capita divides it by population."
+  },
+  {
+    "id": "gk_opportunity_cost",
+    "category": "business",
+    "title": "Opportunity cost",
+    "questions": [
+      "what is opportunity cost"
+    ],
+    "keywords": [
+      "opportunity cost",
+      "trade off"
+    ],
+    "answer": "Opportunity cost is the value of the next-best alternative you give up when you make a choice. For example, the opportunity cost of studying full-time includes the income you could have earned working during that time."
+  },
+  {
+    "id": "gk_marketing_mix_4_ps",
+    "category": "business",
+    "title": "Marketing mix (4 Ps)",
+    "questions": [
+      "what are the 4 ps of marketing",
+      "what is the marketing mix"
+    ],
+    "keywords": [
+      "4 ps",
+      "marketing mix",
+      "marketing",
+      "product",
+      "promotion"
+    ],
+    "answer": "The marketing mix, or 4 Ps, is Product (what you sell), Price (what customers pay), Place (how it reaches them) and Promotion (how you communicate it). Service businesses often add People, Process and Physical evidence to make 7 Ps."
+  },
+  {
+    "id": "gk_break_even_point",
+    "category": "business",
+    "title": "Break-even point",
+    "questions": [
+      "what is break even",
+      "how do you calculate break even point"
+    ],
+    "keywords": [
+      "break even",
+      "breakeven",
+      "fixed costs",
+      "variable costs"
+    ],
+    "answer": "The break-even point is where total revenue equals total costs, so profit is zero. Break-even units = fixed costs / (price per unit - variable cost per unit). Above that volume the business makes a profit."
+  },
+  {
+    "id": "gk_gross_profit_vs_net_profit",
+    "category": "business",
+    "title": "Gross profit vs net profit",
+    "questions": [
+      "what is the difference between gross profit and net profit",
+      "what is profit margin"
+    ],
+    "keywords": [
+      "gross profit",
+      "net profit",
+      "margin",
+      "revenue"
+    ],
+    "answer": "Gross profit is revenue minus the cost of goods sold. Net profit is what's left after all expenses, including operating costs, interest and taxes. Profit margin expresses either one as a percentage of revenue."
+  },
+  {
+    "id": "gk_compound_interest",
+    "category": "business",
+    "title": "Compound interest",
+    "questions": [
+      "what is compound interest",
+      "how does compound interest work",
+      "simple vs compound interest"
+    ],
+    "keywords": [
+      "compound interest",
+      "interest",
+      "simple interest",
+      "principal"
+    ],
+    "answer": "Compound interest is interest earned on both the original amount and on interest already added. The formula is A = P(1 + r/n)^(nt), where P is the principal, r the annual rate, n the compounding periods per year and t the years. Simple interest is calculated only on the principal. This is a general explanation, not financial advice."
+  },
+  {
+    "id": "gk_stocks_vs_bonds",
+    "category": "business",
+    "title": "Stocks vs bonds",
+    "questions": [
+      "what is the difference between stocks and bonds",
+      "what is a stock",
+      "what is a bond"
+    ],
+    "keywords": [
+      "stock",
+      "stocks",
+      "bond",
+      "bonds",
+      "shares"
+    ],
+    "answer": "A stock is a share of ownership in a company; its value rises and falls with the company and the market. A bond is a loan to a company or government that pays interest and returns the principal at maturity, so it's usually less volatile than stocks. This is a general definition, not investment advice."
+  },
+  {
+    "id": "gk_b2b_vs_b2c",
+    "category": "business",
+    "title": "B2B vs B2C",
+    "questions": [
+      "what is b2b",
+      "what is b2c",
+      "difference between b2b and b2c"
+    ],
+    "keywords": [
+      "b2b",
+      "b2c",
+      "business to business"
+    ],
+    "answer": "B2B (business-to-business) companies sell to other businesses, such as cloud software sold to enterprises. B2C (business-to-consumer) companies sell to individuals, such as retail or streaming services. B2B sales cycles are usually longer and involve more decision makers."
+  },
+  {
+    "id": "gk_agile_and_scrum",
+    "category": "business",
+    "title": "Agile and Scrum",
+    "questions": [
+      "what is agile",
+      "what is scrum",
+      "what is a sprint"
+    ],
+    "keywords": [
+      "agile",
+      "scrum",
+      "sprint",
+      "kanban"
+    ],
+    "answer": "Agile is an approach to projects that delivers work in small increments and adapts to feedback. Scrum is a popular Agile framework with short sprints (often two weeks), a product backlog, daily stand-ups, and sprint reviews and retrospectives."
+  },
+  {
+    "id": "gk_stakeholders",
+    "category": "business",
+    "title": "Stakeholders",
+    "questions": [
+      "what is a stakeholder"
+    ],
+    "keywords": [
+      "stakeholder",
+      "stakeholders"
+    ],
+    "answer": "A stakeholder is anyone affected by or able to influence a project or organization, such as customers, employees, investors, suppliers, regulators and the community. Stakeholder analysis maps their interests and influence so a project can manage expectations."
+  },
+  {
+    "id": "gk_mba_degree",
+    "category": "business",
+    "title": "MBA degree",
+    "questions": [
+      "what is an mba",
+      "what does mba stand for"
+    ],
+    "keywords": [
+      "mba",
+      "business administration"
+    ],
+    "answer": "MBA stands for Master of Business Administration, a graduate degree covering core business areas such as finance, marketing, operations, strategy, leadership and analytics, often with a concentration."
+  },
+  {
+    "id": "gk_photosynthesis",
+    "category": "science",
+    "title": "Photosynthesis",
+    "questions": [
+      "what is photosynthesis",
+      "how do plants make food"
+    ],
+    "keywords": [
+      "photosynthesis",
+      "plants",
+      "chlorophyll"
+    ],
+    "answer": "Photosynthesis is how plants, algae and some bacteria use sunlight to turn carbon dioxide and water into glucose (sugar) and oxygen. It happens mainly in chloroplasts, using the pigment chlorophyll: 6CO2 + 6H2O + light energy -> C6H12O6 + 6O2."
+  },
+  {
+    "id": "gk_gravity",
+    "category": "science",
+    "title": "Gravity",
+    "questions": [
+      "what is gravity",
+      "who discovered gravity"
+    ],
+    "keywords": [
+      "gravity",
+      "newton",
+      "einstein"
+    ],
+    "answer": "Gravity is the force of attraction between masses. Isaac Newton described it with his law of universal gravitation (1687), and Albert Einstein's general relativity (1915) explains it as the curving of spacetime by mass. On Earth's surface it accelerates objects at about 9.8 m/s squared."
+  },
+  {
+    "id": "gk_speed_of_light",
+    "category": "science",
+    "title": "Speed of light",
+    "questions": [
+      "what is the speed of light",
+      "how fast is light"
+    ],
+    "keywords": [
+      "speed of light",
+      "light"
+    ],
+    "answer": "Light travels at exactly 299,792,458 meters per second in a vacuum, about 300,000 km per second or 186,000 miles per second. Sunlight takes about 8 minutes 20 seconds to reach Earth."
+  },
+  {
+    "id": "gk_boiling_and_freezing_points_of_water",
+    "category": "science",
+    "title": "Boiling and freezing points of water",
+    "questions": [
+      "at what temperature does water boil",
+      "what is the freezing point of water"
+    ],
+    "keywords": [
+      "boil",
+      "boiling point",
+      "freezing point",
+      "water"
+    ],
+    "answer": "At sea level, pure water boils at 100 degrees C (212 degrees F) and freezes at 0 degrees C (32 degrees F). At higher altitudes the boiling point is lower because air pressure is lower."
+  },
+  {
+    "id": "gk_dna",
+    "category": "science",
+    "title": "DNA",
+    "questions": [
+      "what is dna",
+      "what does dna stand for"
+    ],
+    "keywords": [
+      "dna",
+      "genes",
+      "genetics",
+      "double helix"
+    ],
+    "answer": "DNA (deoxyribonucleic acid) is the molecule that carries genetic instructions in living things. It's a double helix made of four bases (adenine, thymine, guanine and cytosine); A pairs with T and G pairs with C. Its structure was described by Watson and Crick in 1953, building on Rosalind Franklin's X-ray images."
+  },
+  {
+    "id": "gk_cells",
+    "category": "science",
+    "title": "Cells",
+    "questions": [
+      "what is a cell",
+      "what is the powerhouse of the cell"
+    ],
+    "keywords": [
+      "cell",
+      "mitochondria",
+      "nucleus"
+    ],
+    "answer": "The cell is the basic unit of life. Prokaryotic cells (bacteria) have no nucleus; eukaryotic cells (plants, animals, fungi) have a nucleus and organelles. Mitochondria produce most of the cell's energy (ATP), which is why they're called the powerhouse of the cell."
+  },
+  {
+    "id": "gk_atoms",
+    "category": "science",
+    "title": "Atoms",
+    "questions": [
+      "what is an atom",
+      "what are protons neutrons and electrons"
+    ],
+    "keywords": [
+      "atom",
+      "proton",
+      "neutron",
+      "electron"
+    ],
+    "answer": "An atom is the smallest unit of a chemical element. It has a nucleus of protons (positive) and neutrons (neutral) surrounded by electrons (negative). The number of protons is the atomic number, which defines the element."
+  },
+  {
+    "id": "gk_periodic_table",
+    "category": "science",
+    "title": "Periodic table",
+    "questions": [
+      "how many elements are in the periodic table",
+      "what is the periodic table"
+    ],
+    "keywords": [
+      "periodic table",
+      "elements",
+      "mendeleev"
+    ],
+    "answer": "The periodic table arranges the chemical elements by atomic number. It currently has 118 confirmed elements, from hydrogen (1) to oganesson (118). Dmitri Mendeleev published the first widely recognized version in 1869."
+  },
+  {
+    "id": "gk_solar_system",
+    "category": "science",
+    "title": "Solar system",
+    "questions": [
+      "how many planets are in the solar system",
+      "what is the largest planet",
+      "what are the planets in order"
+    ],
+    "keywords": [
+      "planets",
+      "solar system",
+      "jupiter",
+      "pluto",
+      "sun"
+    ],
+    "answer": "The solar system has eight planets: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune. Jupiter is the largest and Mercury the smallest. Pluto was reclassified as a dwarf planet in 2006. The Sun is a star at the center."
+  },
+  {
+    "id": "gk_evolution",
+    "category": "science",
+    "title": "Evolution",
+    "questions": [
+      "what is evolution",
+      "what is natural selection",
+      "who is charles darwin"
+    ],
+    "keywords": [
+      "evolution",
+      "natural selection",
+      "darwin"
+    ],
+    "answer": "Evolution is the change in inherited traits of populations over generations. Natural selection, described by Charles Darwin in On the Origin of Species (1859), means individuals with traits better suited to their environment tend to survive and reproduce more, so those traits become more common."
+  },
+  {
+    "id": "gk_climate_change",
+    "category": "science",
+    "title": "Climate change",
+    "questions": [
+      "what is climate change",
+      "what causes global warming"
+    ],
+    "keywords": [
+      "climate change",
+      "global warming",
+      "greenhouse",
+      "carbon dioxide"
+    ],
+    "answer": "Climate change is the long-term shift in global temperatures and weather patterns. Since the 1800s the main driver has been human activity, especially burning fossil fuels, which releases greenhouse gases like carbon dioxide and methane that trap heat. Effects include rising seas, more extreme heat and changing rainfall."
+  },
+  {
+    "id": "gk_how_vaccines_work",
+    "category": "science",
+    "title": "How vaccines work",
+    "questions": [
+      "how do vaccines work",
+      "what is a vaccine"
+    ],
+    "keywords": [
+      "vaccine",
+      "vaccines",
+      "immune",
+      "mrna",
+      "immunity"
+    ],
+    "answer": "A vaccine trains the immune system to recognize a germ without causing the disease, using a weakened or inactivated germ, a piece of it, or instructions (such as mRNA) to make a harmless piece. The immune system then responds faster if it meets the real germ. For personal medical questions, talk to a health professional."
+  },
+  {
+    "id": "gk_human_body_facts",
+    "category": "science",
+    "title": "Human body facts",
+    "questions": [
+      "how many bones are in the human body",
+      "how many chambers does the heart have",
+      "what is the largest organ"
+    ],
+    "keywords": [
+      "bones",
+      "heart",
+      "human body",
+      "organ",
+      "skeleton"
+    ],
+    "answer": "An adult human has 206 bones. The heart has four chambers (two atria and two ventricles). The skin is the largest organ, and the brain uses roughly 20 percent of the body's energy."
+  },
+  {
+    "id": "gk_ph_scale",
+    "category": "science",
+    "title": "pH scale",
+    "questions": [
+      "what is ph",
+      "what is the ph scale"
+    ],
+    "keywords": [
+      "ph",
+      "acid",
+      "base",
+      "alkaline"
+    ],
+    "answer": "The pH scale measures how acidic or basic a solution is, from 0 to 14. 7 is neutral (pure water), below 7 is acidic (lemon juice is about 2) and above 7 is basic or alkaline (baking soda is about 9). Each step is a tenfold change."
+  },
+  {
+    "id": "gk_pi",
+    "category": "math",
+    "title": "Pi",
+    "questions": [
+      "what is pi",
+      "what is the value of pi"
+    ],
+    "keywords": [
+      "pi",
+      "circle"
+    ],
+    "answer": "Pi is the ratio of a circle's circumference to its diameter, about 3.14159. It's irrational, so its decimals never end or repeat. Circle area is pi r squared and circumference is 2 pi r."
+  },
+  {
+    "id": "gk_pythagorean_theorem",
+    "category": "math",
+    "title": "Pythagorean theorem",
+    "questions": [
+      "what is the pythagorean theorem"
+    ],
+    "keywords": [
+      "pythagorean",
+      "hypotenuse",
+      "right triangle"
+    ],
+    "answer": "In a right triangle, the square of the hypotenuse equals the sum of the squares of the other two sides: a squared + b squared = c squared. For example, sides 3 and 4 give a hypotenuse of 5."
+  },
+  {
+    "id": "gk_mean_median_and_mode",
+    "category": "math",
+    "title": "Mean, median and mode",
+    "questions": [
+      "what is the difference between mean median and mode",
+      "how do you find the median"
+    ],
+    "keywords": [
+      "mean",
+      "median",
+      "mode",
+      "average"
+    ],
+    "answer": "The mean is the average (sum divided by count). The median is the middle value when data are sorted (the average of the two middle values if the count is even). The mode is the most frequent value. The median is less affected by outliers than the mean."
+  },
+  {
+    "id": "gk_standard_deviation",
+    "category": "math",
+    "title": "Standard deviation",
+    "questions": [
+      "what is standard deviation",
+      "what is variance"
+    ],
+    "keywords": [
+      "standard deviation",
+      "variance",
+      "spread",
+      "normal distribution"
+    ],
+    "answer": "Standard deviation measures how spread out values are around the mean; variance is its square. In a normal distribution about 68 percent of values fall within one standard deviation of the mean and about 95 percent within two."
+  },
+  {
+    "id": "gk_percentages",
+    "category": "math",
+    "title": "Percentages",
+    "questions": [
+      "how do i calculate a percentage",
+      "how to calculate percent change"
+    ],
+    "keywords": [
+      "percent",
+      "percentage",
+      "percent change"
+    ],
+    "answer": "A percentage is a part per hundred: percent = (part / whole) x 100. Percent change = (new - old) / old x 100. For example, going from 80 to 100 is a 25 percent increase. You can also ask me something like \"what is 15% of 240\" and I'll calculate it."
+  },
+  {
+    "id": "gk_prime_numbers",
+    "category": "math",
+    "title": "Prime numbers",
+    "questions": [
+      "what is a prime number"
+    ],
+    "keywords": [
+      "prime",
+      "prime number"
+    ],
+    "answer": "A prime number is a whole number greater than 1 whose only divisors are 1 and itself, such as 2, 3, 5, 7, 11 and 13. 2 is the only even prime, and there are infinitely many primes."
+  },
+  {
+    "id": "gk_derivatives",
+    "category": "math",
+    "title": "Derivatives",
+    "questions": [
+      "what is a derivative in calculus",
+      "what is calculus"
+    ],
+    "keywords": [
+      "derivative",
+      "calculus",
+      "integral"
+    ],
+    "answer": "Calculus studies change. A derivative measures the instantaneous rate of change of a function (the slope of its tangent line); for example, the derivative of x squared is 2x. An integral measures accumulated area under a curve. Newton and Leibniz developed calculus in the late 1600s."
+  },
+  {
+    "id": "gk_probability",
+    "category": "math",
+    "title": "Probability",
+    "questions": [
+      "what is probability",
+      "how do you calculate probability"
+    ],
+    "keywords": [
+      "probability",
+      "odds",
+      "chance"
+    ],
+    "answer": "Probability measures how likely an event is, from 0 (impossible) to 1 (certain). For equally likely outcomes, P(event) = favorable outcomes / total outcomes; for example, rolling a 6 on a fair die has probability 1/6. For independent events, multiply probabilities to get the chance both happen."
+  },
+  {
+    "id": "gk_u_s_independence",
+    "category": "history_and_civics",
+    "title": "U.S. independence",
+    "questions": [
+      "when did the us declare independence",
+      "what happened in 1776",
+      "when is independence day"
+    ],
+    "keywords": [
+      "independence",
+      "1776",
+      "declaration of independence",
+      "july 4"
+    ],
+    "answer": "The Declaration of Independence was adopted by the Continental Congress on July 4, 1776, which is why Independence Day is celebrated on July 4. Thomas Jefferson was its principal author."
+  },
+  {
+    "id": "gk_first_u_s_president",
+    "category": "history_and_civics",
+    "title": "First U.S. president",
+    "questions": [
+      "who was the first president of the united states",
+      "who was george washington"
+    ],
+    "keywords": [
+      "first president",
+      "george washington",
+      "president"
+    ],
+    "answer": "George Washington was the first President of the United States, serving from 1789 to 1797. He had earlier commanded the Continental Army in the Revolutionary War."
+  },
+  {
+    "id": "gk_current_u_s_president",
+    "category": "history_and_civics",
+    "title": "Current U.S. president",
+    "questions": [
+      "who is the president of the united states",
+      "who is the current president",
+      "who is the us president now",
+      "who is the president"
+    ],
+    "keywords": [
+      "current president",
+      "president now",
+      "trump",
+      "white house"
+    ],
+    "answer": "As of December 2026, Donald Trump is the President of the United States (the 47th president), inaugurated on January 20, 2025, and JD Vance is Vice President. Officeholders change, so check a current news source for the latest."
+  },
+  {
+    "id": "gk_u_s_constitution",
+    "category": "history_and_civics",
+    "title": "U.S. Constitution",
+    "questions": [
+      "what is the constitution",
+      "what is the bill of rights"
+    ],
+    "keywords": [
+      "constitution",
+      "bill of rights",
+      "amendment"
+    ],
+    "answer": "The U.S. Constitution, written in 1787 and in effect since 1789, sets up the federal government and its powers. The first ten amendments, the Bill of Rights (1791), protect freedoms such as speech, religion, press and due process. There are 27 amendments in total."
+  },
+  {
+    "id": "gk_branches_of_the_u_s_government",
+    "category": "history_and_civics",
+    "title": "Branches of the U.S. government",
+    "questions": [
+      "what are the three branches of government",
+      "what does congress do"
+    ],
+    "keywords": [
+      "branches",
+      "congress",
+      "senate",
+      "supreme court",
+      "government"
+    ],
+    "answer": "The U.S. government has three branches: the legislative (Congress: the Senate and House of Representatives) makes laws, the executive (the President) carries them out, and the judicial (the Supreme Court and federal courts) interprets them. Checks and balances let each branch limit the others."
+  },
+  {
+    "id": "gk_u_s_states",
+    "category": "history_and_civics",
+    "title": "U.S. states",
+    "questions": [
+      "how many states are in the us",
+      "what was the last state"
+    ],
+    "keywords": [
+      "states",
+      "50 states",
+      "united states"
+    ],
+    "answer": "The United States has 50 states plus the District of Columbia. Hawaii, admitted in 1959, was the most recent state, shortly after Alaska."
+  },
+  {
+    "id": "gk_world_war_ii",
+    "category": "history_and_civics",
+    "title": "World War II",
+    "questions": [
+      "when was world war 2",
+      "when did world war ii end"
+    ],
+    "keywords": [
+      "world war 2",
+      "world war ii",
+      "ww2",
+      "wwii"
+    ],
+    "answer": "World War II lasted from 1939, when Germany invaded Poland, to 1945. The war in Europe ended in May 1945 and in the Pacific in September 1945 after Japan's surrender. The Allies included the U.S., U.K., Soviet Union and China; the main Axis powers were Germany, Italy and Japan."
+  },
+  {
+    "id": "gk_world_war_i",
+    "category": "history_and_civics",
+    "title": "World War I",
+    "questions": [
+      "when was world war 1",
+      "what started world war i"
+    ],
+    "keywords": [
+      "world war 1",
+      "world war i",
+      "ww1",
+      "wwi"
+    ],
+    "answer": "World War I lasted from 1914 to 1918. It was triggered by the assassination of Archduke Franz Ferdinand of Austria-Hungary in 1914 and ended with the armistice of November 11, 1918."
+  },
+  {
+    "id": "gk_moon_landing",
+    "category": "history_and_civics",
+    "title": "Moon landing",
+    "questions": [
+      "when did humans land on the moon",
+      "who was the first person on the moon"
+    ],
+    "keywords": [
+      "moon landing",
+      "apollo 11",
+      "neil armstrong",
+      "moon"
+    ],
+    "answer": "Apollo 11 landed on the Moon on July 20, 1969. Neil Armstrong was the first person to walk on it, followed by Buzz Aldrin, while Michael Collins orbited in the command module."
+  },
+  {
+    "id": "gk_united_nations",
+    "category": "history_and_civics",
+    "title": "United Nations",
+    "questions": [
+      "what is the united nations",
+      "when was the un founded"
+    ],
+    "keywords": [
+      "united nations",
+      "un"
+    ],
+    "answer": "The United Nations (UN) is an international organization founded in 1945 after World War II to maintain peace and promote cooperation. It has 193 member states and its headquarters is in New York City."
+  },
+  {
+    "id": "gk_fall_of_the_berlin_wall",
+    "category": "history_and_civics",
+    "title": "Fall of the Berlin Wall",
+    "questions": [
+      "when did the berlin wall fall"
+    ],
+    "keywords": [
+      "berlin wall",
+      "germany",
+      "cold war"
+    ],
+    "answer": "The Berlin Wall, which divided East and West Berlin from 1961, fell on November 9, 1989. Germany reunified on October 3, 1990."
+  },
+  {
+    "id": "gk_industrial_revolution",
+    "category": "history_and_civics",
+    "title": "Industrial Revolution",
+    "questions": [
+      "what was the industrial revolution"
+    ],
+    "keywords": [
+      "industrial revolution",
+      "steam engine",
+      "factories"
+    ],
+    "answer": "The Industrial Revolution was the shift from hand production to machines and factories, beginning in Britain in the late 1700s and spreading through the 1800s. Steam power, mechanized textiles, iron and railways transformed work, cities and the economy."
+  },
+  {
+    "id": "gk_continents_and_oceans",
+    "category": "geography",
+    "title": "Continents and oceans",
+    "questions": [
+      "how many continents are there",
+      "how many oceans are there",
+      "what is the largest ocean"
+    ],
+    "keywords": [
+      "continents",
+      "oceans",
+      "pacific"
+    ],
+    "answer": "There are seven continents: Asia, Africa, North America, South America, Antarctica, Europe and Australia (Oceania). There are five oceans: Pacific, Atlantic, Indian, Southern and Arctic. The Pacific is the largest and deepest."
+  },
+  {
+    "id": "gk_largest_and_most_populous_countries",
+    "category": "geography",
+    "title": "Largest and most populous countries",
+    "questions": [
+      "what is the largest country",
+      "what is the most populous country",
+      "which country has the most people"
+    ],
+    "keywords": [
+      "largest country",
+      "most populous",
+      "population",
+      "russia",
+      "india",
+      "china"
+    ],
+    "answer": "Russia is the largest country by area. India became the most populous country in 2023, overtaking China; each has over 1.4 billion people."
+  },
+  {
+    "id": "gk_highest_mountain",
+    "category": "geography",
+    "title": "Highest mountain",
+    "questions": [
+      "what is the tallest mountain in the world",
+      "how tall is mount everest"
+    ],
+    "keywords": [
+      "everest",
+      "mountain",
+      "tallest"
+    ],
+    "answer": "Mount Everest, on the Nepal-China border, is the highest mountain above sea level at 8,849 meters (29,032 feet)."
+  },
+  {
+    "id": "gk_longest_river",
+    "category": "geography",
+    "title": "Longest river",
+    "questions": [
+      "what is the longest river in the world"
+    ],
+    "keywords": [
+      "nile",
+      "amazon",
+      "river",
+      "longest"
+    ],
+    "answer": "The Nile in Africa is traditionally listed as the longest river at about 6,650 km, though some measurements put the Amazon in South America slightly longer. The Amazon carries by far the most water."
+  },
+  {
+    "id": "gk_largest_desert",
+    "category": "geography",
+    "title": "Largest desert",
+    "questions": [
+      "what is the largest desert"
+    ],
+    "keywords": [
+      "desert",
+      "sahara",
+      "antarctica"
+    ],
+    "answer": "Antarctica is the largest desert overall, because deserts are defined by low precipitation. The Sahara in North Africa is the largest hot desert."
+  },
+  {
+    "id": "gk_new_york_facts",
+    "category": "geography",
+    "title": "New York facts",
+    "questions": [
+      "what is the capital of new york",
+      "how many boroughs does new york city have",
+      "what are the five boroughs"
+    ],
+    "keywords": [
+      "new york",
+      "albany",
+      "boroughs",
+      "manhattan",
+      "brooklyn",
+      "queens"
+    ],
+    "answer": "Albany is the capital of New York State. New York City has five boroughs: Manhattan, Brooklyn, Queens, the Bronx and Staten Island, and it's the most populous city in the U.S. New York Tech's Long Island campus is in Old Westbury and its New York City campus is near Columbus Circle in Manhattan."
+  },
+  {
+    "id": "gk_capital_of_united_states",
+    "category": "geography",
+    "title": "Capital of United States",
+    "questions": [
+      "what is the capital of united states",
+      "what is the capital of usa",
+      "united states capital"
+    ],
+    "keywords": [
+      "capital",
+      "united states",
+      "usa",
+      "us",
+      "america"
+    ],
+    "answer": "The capital of United States is Washington, D.C.."
+  },
+  {
+    "id": "gk_capital_of_canada",
+    "category": "geography",
+    "title": "Capital of Canada",
+    "questions": [
+      "what is the capital of canada",
+      "canada capital"
+    ],
+    "keywords": [
+      "capital",
+      "canada"
+    ],
+    "answer": "The capital of Canada is Ottawa."
+  },
+  {
+    "id": "gk_capital_of_mexico",
+    "category": "geography",
+    "title": "Capital of Mexico",
+    "questions": [
+      "what is the capital of mexico",
+      "mexico capital"
+    ],
+    "keywords": [
+      "capital",
+      "mexico"
+    ],
+    "answer": "The capital of Mexico is Mexico City."
+  },
+  {
+    "id": "gk_capital_of_brazil",
+    "category": "geography",
+    "title": "Capital of Brazil",
+    "questions": [
+      "what is the capital of brazil",
+      "brazil capital"
+    ],
+    "keywords": [
+      "capital",
+      "brazil"
+    ],
+    "answer": "The capital of Brazil is Brasília."
+  },
+  {
+    "id": "gk_capital_of_argentina",
+    "category": "geography",
+    "title": "Capital of Argentina",
+    "questions": [
+      "what is the capital of argentina",
+      "argentina capital"
+    ],
+    "keywords": [
+      "capital",
+      "argentina"
+    ],
+    "answer": "The capital of Argentina is Buenos Aires."
+  },
+  {
+    "id": "gk_capital_of_chile",
+    "category": "geography",
+    "title": "Capital of Chile",
+    "questions": [
+      "what is the capital of chile",
+      "chile capital"
+    ],
+    "keywords": [
+      "capital",
+      "chile"
+    ],
+    "answer": "The capital of Chile is Santiago."
+  },
+  {
+    "id": "gk_capital_of_peru",
+    "category": "geography",
+    "title": "Capital of Peru",
+    "questions": [
+      "what is the capital of peru",
+      "peru capital"
+    ],
+    "keywords": [
+      "capital",
+      "peru"
+    ],
+    "answer": "The capital of Peru is Lima."
+  },
+  {
+    "id": "gk_capital_of_colombia",
+    "category": "geography",
+    "title": "Capital of Colombia",
+    "questions": [
+      "what is the capital of colombia",
+      "colombia capital"
+    ],
+    "keywords": [
+      "capital",
+      "colombia"
+    ],
+    "answer": "The capital of Colombia is Bogotá."
+  },
+  {
+    "id": "gk_capital_of_venezuela",
+    "category": "geography",
+    "title": "Capital of Venezuela",
+    "questions": [
+      "what is the capital of venezuela",
+      "venezuela capital"
+    ],
+    "keywords": [
+      "capital",
+      "venezuela"
+    ],
+    "answer": "The capital of Venezuela is Caracas."
+  },
+  {
+    "id": "gk_capital_of_cuba",
+    "category": "geography",
+    "title": "Capital of Cuba",
+    "questions": [
+      "what is the capital of cuba",
+      "cuba capital"
+    ],
+    "keywords": [
+      "capital",
+      "cuba"
+    ],
+    "answer": "The capital of Cuba is Havana."
+  },
+  {
+    "id": "gk_capital_of_jamaica",
+    "category": "geography",
+    "title": "Capital of Jamaica",
+    "questions": [
+      "what is the capital of jamaica",
+      "jamaica capital"
+    ],
+    "keywords": [
+      "capital",
+      "jamaica"
+    ],
+    "answer": "The capital of Jamaica is Kingston."
+  },
+  {
+    "id": "gk_capital_of_dominican_republic",
+    "category": "geography",
+    "title": "Capital of Dominican Republic",
+    "questions": [
+      "what is the capital of dominican republic",
+      "dominican republic capital"
+    ],
+    "keywords": [
+      "capital",
+      "dominican republic"
+    ],
+    "answer": "The capital of Dominican Republic is Santo Domingo."
+  },
+  {
+    "id": "gk_capital_of_united_kingdom",
+    "category": "geography",
+    "title": "Capital of United Kingdom",
+    "questions": [
+      "what is the capital of united kingdom",
+      "what is the capital of uk",
+      "united kingdom capital"
+    ],
+    "keywords": [
+      "capital",
+      "united kingdom",
+      "uk",
+      "england",
+      "britain"
+    ],
+    "answer": "The capital of United Kingdom is London."
+  },
+  {
+    "id": "gk_capital_of_ireland",
+    "category": "geography",
+    "title": "Capital of Ireland",
+    "questions": [
+      "what is the capital of ireland",
+      "ireland capital"
+    ],
+    "keywords": [
+      "capital",
+      "ireland"
+    ],
+    "answer": "The capital of Ireland is Dublin."
+  },
+  {
+    "id": "gk_capital_of_france",
+    "category": "geography",
+    "title": "Capital of France",
+    "questions": [
+      "what is the capital of france",
+      "france capital"
+    ],
+    "keywords": [
+      "capital",
+      "france"
+    ],
+    "answer": "The capital of France is Paris."
+  },
+  {
+    "id": "gk_capital_of_germany",
+    "category": "geography",
+    "title": "Capital of Germany",
+    "questions": [
+      "what is the capital of germany",
+      "germany capital"
+    ],
+    "keywords": [
+      "capital",
+      "germany"
+    ],
+    "answer": "The capital of Germany is Berlin."
+  },
+  {
+    "id": "gk_capital_of_italy",
+    "category": "geography",
+    "title": "Capital of Italy",
+    "questions": [
+      "what is the capital of italy",
+      "italy capital"
+    ],
+    "keywords": [
+      "capital",
+      "italy"
+    ],
+    "answer": "The capital of Italy is Rome."
+  },
+  {
+    "id": "gk_capital_of_spain",
+    "category": "geography",
+    "title": "Capital of Spain",
+    "questions": [
+      "what is the capital of spain",
+      "spain capital"
+    ],
+    "keywords": [
+      "capital",
+      "spain"
+    ],
+    "answer": "The capital of Spain is Madrid."
+  },
+  {
+    "id": "gk_capital_of_portugal",
+    "category": "geography",
+    "title": "Capital of Portugal",
+    "questions": [
+      "what is the capital of portugal",
+      "portugal capital"
+    ],
+    "keywords": [
+      "capital",
+      "portugal"
+    ],
+    "answer": "The capital of Portugal is Lisbon."
+  },
+  {
+    "id": "gk_capital_of_netherlands",
+    "category": "geography",
+    "title": "Capital of Netherlands",
+    "questions": [
+      "what is the capital of netherlands",
+      "netherlands capital"
+    ],
+    "keywords": [
+      "capital",
+      "netherlands"
+    ],
+    "answer": "The capital of Netherlands is Amsterdam."
+  },
+  {
+    "id": "gk_capital_of_belgium",
+    "category": "geography",
+    "title": "Capital of Belgium",
+    "questions": [
+      "what is the capital of belgium",
+      "belgium capital"
+    ],
+    "keywords": [
+      "capital",
+      "belgium"
+    ],
+    "answer": "The capital of Belgium is Brussels."
+  },
+  {
+    "id": "gk_capital_of_switzerland",
+    "category": "geography",
+    "title": "Capital of Switzerland",
+    "questions": [
+      "what is the capital of switzerland",
+      "switzerland capital"
+    ],
+    "keywords": [
+      "capital",
+      "switzerland"
+    ],
+    "answer": "The capital of Switzerland is Bern."
+  },
+  {
+    "id": "gk_capital_of_austria",
+    "category": "geography",
+    "title": "Capital of Austria",
+    "questions": [
+      "what is the capital of austria",
+      "austria capital"
+    ],
+    "keywords": [
+      "capital",
+      "austria"
+    ],
+    "answer": "The capital of Austria is Vienna."
+  },
+  {
+    "id": "gk_capital_of_sweden",
+    "category": "geography",
+    "title": "Capital of Sweden",
+    "questions": [
+      "what is the capital of sweden",
+      "sweden capital"
+    ],
+    "keywords": [
+      "capital",
+      "sweden"
+    ],
+    "answer": "The capital of Sweden is Stockholm."
+  },
+  {
+    "id": "gk_capital_of_norway",
+    "category": "geography",
+    "title": "Capital of Norway",
+    "questions": [
+      "what is the capital of norway",
+      "norway capital"
+    ],
+    "keywords": [
+      "capital",
+      "norway"
+    ],
+    "answer": "The capital of Norway is Oslo."
+  },
+  {
+    "id": "gk_capital_of_denmark",
+    "category": "geography",
+    "title": "Capital of Denmark",
+    "questions": [
+      "what is the capital of denmark",
+      "denmark capital"
+    ],
+    "keywords": [
+      "capital",
+      "denmark"
+    ],
+    "answer": "The capital of Denmark is Copenhagen."
+  },
+  {
+    "id": "gk_capital_of_finland",
+    "category": "geography",
+    "title": "Capital of Finland",
+    "questions": [
+      "what is the capital of finland",
+      "finland capital"
+    ],
+    "keywords": [
+      "capital",
+      "finland"
+    ],
+    "answer": "The capital of Finland is Helsinki."
+  },
+  {
+    "id": "gk_capital_of_poland",
+    "category": "geography",
+    "title": "Capital of Poland",
+    "questions": [
+      "what is the capital of poland",
+      "poland capital"
+    ],
+    "keywords": [
+      "capital",
+      "poland"
+    ],
+    "answer": "The capital of Poland is Warsaw."
+  },
+  {
+    "id": "gk_capital_of_greece",
+    "category": "geography",
+    "title": "Capital of Greece",
+    "questions": [
+      "what is the capital of greece",
+      "greece capital"
+    ],
+    "keywords": [
+      "capital",
+      "greece"
+    ],
+    "answer": "The capital of Greece is Athens."
+  },
+  {
+    "id": "gk_capital_of_russia",
+    "category": "geography",
+    "title": "Capital of Russia",
+    "questions": [
+      "what is the capital of russia",
+      "russia capital"
+    ],
+    "keywords": [
+      "capital",
+      "russia"
+    ],
+    "answer": "The capital of Russia is Moscow."
+  },
+  {
+    "id": "gk_capital_of_ukraine",
+    "category": "geography",
+    "title": "Capital of Ukraine",
+    "questions": [
+      "what is the capital of ukraine",
+      "ukraine capital"
+    ],
+    "keywords": [
+      "capital",
+      "ukraine"
+    ],
+    "answer": "The capital of Ukraine is Kyiv."
+  },
+  {
+    "id": "gk_capital_of_turkey",
+    "category": "geography",
+    "title": "Capital of Turkey",
+    "questions": [
+      "what is the capital of turkey",
+      "turkey capital"
+    ],
+    "keywords": [
+      "capital",
+      "turkey"
+    ],
+    "answer": "The capital of Turkey is Ankara."
+  },
+  {
+    "id": "gk_capital_of_egypt",
+    "category": "geography",
+    "title": "Capital of Egypt",
+    "questions": [
+      "what is the capital of egypt",
+      "egypt capital"
+    ],
+    "keywords": [
+      "capital",
+      "egypt"
+    ],
+    "answer": "The capital of Egypt is Cairo."
+  },
+  {
+    "id": "gk_capital_of_nigeria",
+    "category": "geography",
+    "title": "Capital of Nigeria",
+    "questions": [
+      "what is the capital of nigeria",
+      "nigeria capital"
+    ],
+    "keywords": [
+      "capital",
+      "nigeria"
+    ],
+    "answer": "The capital of Nigeria is Abuja."
+  },
+  {
+    "id": "gk_capital_of_kenya",
+    "category": "geography",
+    "title": "Capital of Kenya",
+    "questions": [
+      "what is the capital of kenya",
+      "kenya capital"
+    ],
+    "keywords": [
+      "capital",
+      "kenya"
+    ],
+    "answer": "The capital of Kenya is Nairobi."
+  },
+  {
+    "id": "gk_capital_of_south_africa",
+    "category": "geography",
+    "title": "Capital of South Africa",
+    "questions": [
+      "what is the capital of south africa",
+      "south africa capital"
+    ],
+    "keywords": [
+      "capital",
+      "south africa"
+    ],
+    "answer": "The capital of South Africa is Pretoria (executive), Cape Town (legislative) and Bloemfontein (judicial)."
+  },
+  {
+    "id": "gk_capital_of_ethiopia",
+    "category": "geography",
+    "title": "Capital of Ethiopia",
+    "questions": [
+      "what is the capital of ethiopia",
+      "ethiopia capital"
+    ],
+    "keywords": [
+      "capital",
+      "ethiopia"
+    ],
+    "answer": "The capital of Ethiopia is Addis Ababa."
+  },
+  {
+    "id": "gk_capital_of_ghana",
+    "category": "geography",
+    "title": "Capital of Ghana",
+    "questions": [
+      "what is the capital of ghana",
+      "ghana capital"
+    ],
+    "keywords": [
+      "capital",
+      "ghana"
+    ],
+    "answer": "The capital of Ghana is Accra."
+  },
+  {
+    "id": "gk_capital_of_morocco",
+    "category": "geography",
+    "title": "Capital of Morocco",
+    "questions": [
+      "what is the capital of morocco",
+      "morocco capital"
+    ],
+    "keywords": [
+      "capital",
+      "morocco"
+    ],
+    "answer": "The capital of Morocco is Rabat."
+  },
+  {
+    "id": "gk_capital_of_saudi_arabia",
+    "category": "geography",
+    "title": "Capital of Saudi Arabia",
+    "questions": [
+      "what is the capital of saudi arabia",
+      "saudi arabia capital"
+    ],
+    "keywords": [
+      "capital",
+      "saudi arabia"
+    ],
+    "answer": "The capital of Saudi Arabia is Riyadh."
+  },
+  {
+    "id": "gk_capital_of_united_arab_emirates",
+    "category": "geography",
+    "title": "Capital of United Arab Emirates",
+    "questions": [
+      "what is the capital of united arab emirates",
+      "what is the capital of uae",
+      "united arab emirates capital"
+    ],
+    "keywords": [
+      "capital",
+      "united arab emirates",
+      "uae"
+    ],
+    "answer": "The capital of United Arab Emirates is Abu Dhabi."
+  },
+  {
+    "id": "gk_capital_of_israel",
+    "category": "geography",
+    "title": "Capital of Israel",
+    "questions": [
+      "what is the capital of israel",
+      "israel capital"
+    ],
+    "keywords": [
+      "capital",
+      "israel"
+    ],
+    "answer": "The capital of Israel is Jerusalem (disputed internationally; many embassies are in Tel Aviv)."
+  },
+  {
+    "id": "gk_capital_of_iran",
+    "category": "geography",
+    "title": "Capital of Iran",
+    "questions": [
+      "what is the capital of iran",
+      "iran capital"
+    ],
+    "keywords": [
+      "capital",
+      "iran"
+    ],
+    "answer": "The capital of Iran is Tehran."
+  },
+  {
+    "id": "gk_capital_of_iraq",
+    "category": "geography",
+    "title": "Capital of Iraq",
+    "questions": [
+      "what is the capital of iraq",
+      "iraq capital"
+    ],
+    "keywords": [
+      "capital",
+      "iraq"
+    ],
+    "answer": "The capital of Iraq is Baghdad."
+  },
+  {
+    "id": "gk_capital_of_jordan",
+    "category": "geography",
+    "title": "Capital of Jordan",
+    "questions": [
+      "what is the capital of jordan",
+      "jordan capital"
+    ],
+    "keywords": [
+      "capital",
+      "jordan"
+    ],
+    "answer": "The capital of Jordan is Amman."
+  },
+  {
+    "id": "gk_capital_of_india",
+    "category": "geography",
+    "title": "Capital of India",
+    "questions": [
+      "what is the capital of india",
+      "india capital"
+    ],
+    "keywords": [
+      "capital",
+      "india"
+    ],
+    "answer": "The capital of India is New Delhi."
+  },
+  {
+    "id": "gk_capital_of_pakistan",
+    "category": "geography",
+    "title": "Capital of Pakistan",
+    "questions": [
+      "what is the capital of pakistan",
+      "pakistan capital"
+    ],
+    "keywords": [
+      "capital",
+      "pakistan"
+    ],
+    "answer": "The capital of Pakistan is Islamabad."
+  },
+  {
+    "id": "gk_capital_of_bangladesh",
+    "category": "geography",
+    "title": "Capital of Bangladesh",
+    "questions": [
+      "what is the capital of bangladesh",
+      "bangladesh capital"
+    ],
+    "keywords": [
+      "capital",
+      "bangladesh"
+    ],
+    "answer": "The capital of Bangladesh is Dhaka."
+  },
+  {
+    "id": "gk_capital_of_sri_lanka",
+    "category": "geography",
+    "title": "Capital of Sri Lanka",
+    "questions": [
+      "what is the capital of sri lanka",
+      "sri lanka capital"
+    ],
+    "keywords": [
+      "capital",
+      "sri lanka"
+    ],
+    "answer": "The capital of Sri Lanka is Sri Jayawardenepura Kotte (official) and Colombo (commercial)."
+  },
+  {
+    "id": "gk_capital_of_nepal",
+    "category": "geography",
+    "title": "Capital of Nepal",
+    "questions": [
+      "what is the capital of nepal",
+      "nepal capital"
+    ],
+    "keywords": [
+      "capital",
+      "nepal"
+    ],
+    "answer": "The capital of Nepal is Kathmandu."
+  },
+  {
+    "id": "gk_capital_of_china",
+    "category": "geography",
+    "title": "Capital of China",
+    "questions": [
+      "what is the capital of china",
+      "china capital"
+    ],
+    "keywords": [
+      "capital",
+      "china"
+    ],
+    "answer": "The capital of China is Beijing."
+  },
+  {
+    "id": "gk_capital_of_japan",
+    "category": "geography",
+    "title": "Capital of Japan",
+    "questions": [
+      "what is the capital of japan",
+      "japan capital"
+    ],
+    "keywords": [
+      "capital",
+      "japan"
+    ],
+    "answer": "The capital of Japan is Tokyo."
+  },
+  {
+    "id": "gk_capital_of_south_korea",
+    "category": "geography",
+    "title": "Capital of South Korea",
+    "questions": [
+      "what is the capital of south korea",
+      "what is the capital of korea",
+      "south korea capital"
+    ],
+    "keywords": [
+      "capital",
+      "south korea",
+      "korea"
+    ],
+    "answer": "The capital of South Korea is Seoul."
+  },
+  {
+    "id": "gk_capital_of_north_korea",
+    "category": "geography",
+    "title": "Capital of North Korea",
+    "questions": [
+      "what is the capital of north korea",
+      "north korea capital"
+    ],
+    "keywords": [
+      "capital",
+      "north korea"
+    ],
+    "answer": "The capital of North Korea is Pyongyang."
+  },
+  {
+    "id": "gk_capital_of_vietnam",
+    "category": "geography",
+    "title": "Capital of Vietnam",
+    "questions": [
+      "what is the capital of vietnam",
+      "vietnam capital"
+    ],
+    "keywords": [
+      "capital",
+      "vietnam"
+    ],
+    "answer": "The capital of Vietnam is Hanoi."
+  },
+  {
+    "id": "gk_capital_of_thailand",
+    "category": "geography",
+    "title": "Capital of Thailand",
+    "questions": [
+      "what is the capital of thailand",
+      "thailand capital"
+    ],
+    "keywords": [
+      "capital",
+      "thailand"
+    ],
+    "answer": "The capital of Thailand is Bangkok."
+  },
+  {
+    "id": "gk_capital_of_philippines",
+    "category": "geography",
+    "title": "Capital of Philippines",
+    "questions": [
+      "what is the capital of philippines",
+      "philippines capital"
+    ],
+    "keywords": [
+      "capital",
+      "philippines"
+    ],
+    "answer": "The capital of Philippines is Manila."
+  },
+  {
+    "id": "gk_capital_of_indonesia",
+    "category": "geography",
+    "title": "Capital of Indonesia",
+    "questions": [
+      "what is the capital of indonesia",
+      "indonesia capital"
+    ],
+    "keywords": [
+      "capital",
+      "indonesia"
+    ],
+    "answer": "The capital of Indonesia is Jakarta."
+  },
+  {
+    "id": "gk_capital_of_malaysia",
+    "category": "geography",
+    "title": "Capital of Malaysia",
+    "questions": [
+      "what is the capital of malaysia",
+      "malaysia capital"
+    ],
+    "keywords": [
+      "capital",
+      "malaysia"
+    ],
+    "answer": "The capital of Malaysia is Kuala Lumpur."
+  },
+  {
+    "id": "gk_capital_of_singapore",
+    "category": "geography",
+    "title": "Capital of Singapore",
+    "questions": [
+      "what is the capital of singapore",
+      "singapore capital"
+    ],
+    "keywords": [
+      "capital",
+      "singapore"
+    ],
+    "answer": "The capital of Singapore is Singapore."
+  },
+  {
+    "id": "gk_capital_of_taiwan",
+    "category": "geography",
+    "title": "Capital of Taiwan",
+    "questions": [
+      "what is the capital of taiwan",
+      "taiwan capital"
+    ],
+    "keywords": [
+      "capital",
+      "taiwan"
+    ],
+    "answer": "The capital of Taiwan is Taipei."
+  },
+  {
+    "id": "gk_capital_of_australia",
+    "category": "geography",
+    "title": "Capital of Australia",
+    "questions": [
+      "what is the capital of australia",
+      "australia capital"
+    ],
+    "keywords": [
+      "capital",
+      "australia"
+    ],
+    "answer": "The capital of Australia is Canberra."
+  },
+  {
+    "id": "gk_capital_of_new_zealand",
+    "category": "geography",
+    "title": "Capital of New Zealand",
+    "questions": [
+      "what is the capital of new zealand",
+      "new zealand capital"
+    ],
+    "keywords": [
+      "capital",
+      "new zealand"
+    ],
+    "answer": "The capital of New Zealand is Wellington."
+  },
+  {
+    "id": "gk_capital_of_bahrain",
+    "category": "geography",
+    "title": "Capital of Bahrain",
+    "questions": [
+      "what is the capital of bahrain",
+      "bahrain capital"
+    ],
+    "keywords": [
+      "capital",
+      "bahrain"
+    ],
+    "answer": "The capital of Bahrain is Manama."
+  },
+  {
+    "id": "gk_capital_of_qatar",
+    "category": "geography",
+    "title": "Capital of Qatar",
+    "questions": [
+      "what is the capital of qatar",
+      "qatar capital"
+    ],
+    "keywords": [
+      "capital",
+      "qatar"
+    ],
+    "answer": "The capital of Qatar is Doha."
+  },
+  {
+    "id": "gk_capital_of_kuwait",
+    "category": "geography",
+    "title": "Capital of Kuwait",
+    "questions": [
+      "what is the capital of kuwait",
+      "kuwait capital"
+    ],
+    "keywords": [
+      "capital",
+      "kuwait"
+    ],
+    "answer": "The capital of Kuwait is Kuwait City."
+  },
+  {
+    "id": "gk_capital_of_oman",
+    "category": "geography",
+    "title": "Capital of Oman",
+    "questions": [
+      "what is the capital of oman",
+      "oman capital"
+    ],
+    "keywords": [
+      "capital",
+      "oman"
+    ],
+    "answer": "The capital of Oman is Muscat."
+  },
+  {
+    "id": "gk_capital_of_lebanon",
+    "category": "geography",
+    "title": "Capital of Lebanon",
+    "questions": [
+      "what is the capital of lebanon",
+      "lebanon capital"
+    ],
+    "keywords": [
+      "capital",
+      "lebanon"
+    ],
+    "answer": "The capital of Lebanon is Beirut."
+  },
+  {
+    "id": "gk_capital_of_afghanistan",
+    "category": "geography",
+    "title": "Capital of Afghanistan",
+    "questions": [
+      "what is the capital of afghanistan",
+      "afghanistan capital"
+    ],
+    "keywords": [
+      "capital",
+      "afghanistan"
+    ],
+    "answer": "The capital of Afghanistan is Kabul."
+  },
+  {
+    "id": "gk_their_there_and_they_re",
+    "category": "language_and_writing",
+    "title": "Their, there and they're",
+    "questions": [
+      "their there they're difference",
+      "when to use their or there"
+    ],
+    "keywords": [
+      "their",
+      "there",
+      "theyre",
+      "grammar"
+    ],
+    "answer": "\"Their\" shows possession (their books), \"there\" refers to a place or existence (over there; there is a test), and \"they're\" is short for \"they are\" (they're late)."
+  },
+  {
+    "id": "gk_affect_vs_effect",
+    "category": "language_and_writing",
+    "title": "Affect vs effect",
+    "questions": [
+      "affect or effect",
+      "difference between affect and effect"
+    ],
+    "keywords": [
+      "affect",
+      "effect",
+      "grammar"
+    ],
+    "answer": "\"Affect\" is usually a verb meaning to influence (stress affects sleep). \"Effect\" is usually a noun meaning a result (the effect of stress). Memory trick: Affect = Action, Effect = End result."
+  },
+  {
+    "id": "gk_its_vs_it_s",
+    "category": "language_and_writing",
+    "title": "Its vs it's",
+    "questions": [
+      "its or it's",
+      "difference between its and it's"
+    ],
+    "keywords": [
+      "its",
+      "grammar",
+      "apostrophe"
+    ],
+    "answer": "\"It's\" is short for \"it is\" or \"it has\" (it's raining). \"Its\" is possessive with no apostrophe (the company changed its logo)."
+  },
+  {
+    "id": "gk_active_vs_passive_voice",
+    "category": "language_and_writing",
+    "title": "Active vs passive voice",
+    "questions": [
+      "what is passive voice",
+      "active vs passive voice"
+    ],
+    "keywords": [
+      "passive voice",
+      "active voice",
+      "writing"
+    ],
+    "answer": "In active voice the subject does the action (\"The team completed the report\"); in passive voice the subject receives it (\"The report was completed by the team\"). Active voice is usually clearer and more direct in business and academic writing."
+  },
+  {
+    "id": "gk_thesis_statement",
+    "category": "language_and_writing",
+    "title": "Thesis statement",
+    "questions": [
+      "what is a thesis statement",
+      "how do i write a thesis statement"
+    ],
+    "keywords": [
+      "thesis",
+      "essay",
+      "argument"
+    ],
+    "answer": "A thesis statement is one or two sentences, usually at the end of the introduction, that state your paper's main argument and how you'll support it. A strong thesis is specific, arguable and previews the structure, e.g. \"Remote work raises productivity for software teams because it reduces interruptions, widens hiring pools and lowers turnover.\""
+  },
+  {
+    "id": "gk_leap_years",
+    "category": "everyday",
+    "title": "Leap years",
+    "questions": [
+      "what is a leap year",
+      "how many days are in a leap year"
+    ],
+    "keywords": [
+      "leap year",
+      "february 29",
+      "calendar"
+    ],
+    "answer": "A leap year has 366 days, with February 29 added to keep the calendar aligned with Earth's orbit. Leap years occur every 4 years, except century years not divisible by 400 (so 2000 was a leap year but 1900 was not). 2028 is the next one."
+  },
+  {
+    "id": "gk_metric_and_imperial_units",
+    "category": "everyday",
+    "title": "Metric and imperial units",
+    "questions": [
+      "how many centimeters in an inch",
+      "how many pounds in a kilogram",
+      "how many kilometers in a mile"
+    ],
+    "keywords": [
+      "convert",
+      "units",
+      "metric",
+      "imperial",
+      "inches",
+      "pounds",
+      "miles"
+    ],
+    "answer": "1 inch = 2.54 cm, 1 foot = 30.48 cm, 1 mile = 1.609 km, 1 kilogram = 2.205 pounds, 1 gallon (U.S.) = 3.785 liters. To convert Celsius to Fahrenheit, multiply by 9/5 and add 32. You can also ask me \"convert 10 km to miles\"."
+  },
+  {
+    "id": "gk_healthy_eating_on_a_budget",
+    "category": "everyday",
+    "title": "Healthy eating on a budget",
+    "questions": [
+      "how to eat healthy on a budget",
+      "cheap healthy meals for students"
+    ],
+    "keywords": [
+      "healthy",
+      "eat",
+      "cheap meals",
+      "food",
+      "nutrition",
+      "cooking"
+    ],
+    "answer": "Plan meals for the week, shop with a list, and build meals from low-cost staples: rice, oats, beans, lentils, eggs, frozen vegetables, bananas and peanut butter. Cook in batches and pack lunches. Many campuses also have food-support programs; at New York Tech, ask about Bear Bytes."
+  },
+  {
+    "id": "gk_exercise_basics",
+    "category": "everyday",
+    "title": "Exercise basics",
+    "questions": [
+      "how much exercise do i need",
+      "how often should i work out"
+    ],
+    "keywords": [
+      "exercise",
+      "workout",
+      "gym",
+      "fitness"
+    ],
+    "answer": "General public-health guidelines suggest at least 150 minutes of moderate activity (such as brisk walking) a week plus muscle-strengthening activities twice a week for adults. Even short walks between classes help with focus and stress. Talk to a health professional before starting if you have medical concerns."
+  }
+]

@@ -5,8 +5,12 @@
 export type Source = { id: string; title: string; url: string; updated?: string };
 export type ChatReply = {
   answer: string; intent: string; intentLabel?: string; topicId?: string | null;
-  sources: Source[]; followUps: string[]; mode: 'knowledge-only' | 'ai-rag'; notice?: string;
+  sources: Source[]; followUps: string[]; mode: ReplyMode; notice?: string;
 };
+// knowledge-only: verified NYIT guide; ai-rag: AI answer grounded in NYIT sources;
+// general: curated general-knowledge note; ai-general: AI general-knowledge fallback.
+export type ReplyMode = 'knowledge-only' | 'ai-rag' | 'general' | 'ai-general';
+const MODES: ReplyMode[] = ['knowledge-only', 'ai-rag', 'general', 'ai-general'];
 export type BackendHealth = {
   ok: boolean; mode: 'ai-rag' | 'knowledge-only' | 'unavailable'; engine: string;
   model?: string | null; semanticSearch?: boolean; articles?: number; officeCards?: number;
@@ -26,7 +30,7 @@ export function parseReply(value: unknown): ChatReply {
   if (!value || typeof value !== 'object') throw new Error('Invalid backend response');
   const r = value as Record<string, unknown>;
   if (!isString(r.answer) || !r.answer.trim() || !isString(r.intent) || !Array.isArray(r.sources) ||
-      !Array.isArray(r.followUps) || (r.mode !== 'knowledge-only' && r.mode !== 'ai-rag')) {
+      !Array.isArray(r.followUps) || !MODES.includes(r.mode as ReplyMode)) {
     throw new Error('Unexpected backend response');
   }
   const sources = r.sources.filter((s): s is Source => !!s && typeof s === 'object' &&
@@ -39,7 +43,7 @@ export function parseReply(value: unknown): ChatReply {
     topicId: isString(r.topicId) ? r.topicId : null,
     sources,
     followUps: r.followUps.filter(isString).slice(0, 3),
-    mode: r.mode,
+    mode: r.mode as ReplyMode,
     ...(isString(r.notice) ? { notice: r.notice } : {}),
   };
 }

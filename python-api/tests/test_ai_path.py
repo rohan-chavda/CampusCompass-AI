@@ -16,7 +16,7 @@ class AiPathTests(unittest.TestCase):
     def run_with(self, model_text, question="How do I set up a payment plan?"):
         seen = {}
 
-        def fake_compose(message, history, passages, style, today=None):
+        def fake_compose(message, history, passages, style, today=None, general=False):
             seen["passages"] = passages
             return model_text
         with mock.patch.object(llm, "ai_enabled", return_value=True), mock.patch.object(llm, "compose", side_effect=fake_compose):
@@ -43,7 +43,7 @@ class AiPathTests(unittest.TestCase):
 
     def test_uncovered_question_still_gets_ai_answer_with_office_sources(self):
         result, seen = self.run_with("I don't have verified NYIT information on that; the Student Service HUB Offices page can direct you [1].",
-                                     question="Does NYIT have a food pantry?")
+                                     question="Does NYIT have a mascot costume rental?")
         self.assertEqual(result["mode"], "ai-rag")
         self.assertEqual(result["intent"], "general")
         self.assertTrue(seen["passages"])

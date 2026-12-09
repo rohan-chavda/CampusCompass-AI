@@ -42,7 +42,7 @@ Next.js (this folder): chat UI, topic cards, sources panel, rate limit
 Python FastAPI (../python-api): the only answer engine
   1. safety: crisis hand-off (988 / 911 / Counseling / Title IX), private-data warning, scope boundaries
   2. conversation: greetings, "that's confusing", "what now?", hold clarification
-  3. routing rules + hybrid retrieval over 47 articles, 16 office guides and the 7 handbooks (36 sections)
+  3. routing rules + hybrid retrieval over 47 articles, 18 office guides and the 7 handbooks (36 sections), then a general-knowledge tier (194 curated notes + AI fallback)
   4. with an OpenAI key: grounded answer with [n] citations, checked for unsupported dates/amounts/contacts
      without a key: curated answer, else the best handbook section, else "here's who can help"
 ```

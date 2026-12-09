@@ -72,7 +72,7 @@ What vaccines do I need to submit?,health_immunization
 How do I apply for on-campus housing?,housing
 Can I request a roommate change?,housing
 Where can I get a parking permit?,parking_id
-I lost my student ID card,parking_id
+I lost my student ID card,onecard_id
 Where can I get tutoring for chemistry?,tutoring_library
 What are the library hours?,tutoring_library
 How do I join a club?,clubs_engagement
@@ -84,3 +84,9 @@ What happens if my GPA drops and I'm put on probation?,academic_policies
 I was admitted. What are my next steps?,admissions
 How do I apply to New York Tech as a transfer student?,admissions
 I paid my bill but still have a hold,payment_confirmation
+i lost my id card,onecard_id
+my onecard was stolen,onecard_id
+how do I replace my student ID,onecard_id
+where can I eat on campus,dining
+how do meal plans work,dining
+I lost my wallet on campus,campus_security
