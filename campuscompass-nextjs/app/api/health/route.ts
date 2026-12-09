@@ -16,6 +16,7 @@ export async function GET() {
       mode: data.mode === 'ai-rag' ? 'ai-rag' : 'knowledge-only',
       engine: typeof data.engine === 'string' ? data.engine : 'python',
       model: typeof data.model === 'string' ? data.model : null,
+      provider: typeof data.provider === 'string' && /^[a-z]{2,20}$/.test(data.provider) ? data.provider : null,
       semanticSearch: data.semanticSearch === true,
       articles: num(data.articles), officeCards: num(data.officeCards), manualSections: num(data.manualSections),
       documents: num(data.documents), intents: num(data.intents),

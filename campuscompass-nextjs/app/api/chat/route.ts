@@ -3,7 +3,8 @@ import { backendUrl, parseReply } from '@/lib/backend';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 const MAX_REQUEST_BYTES = 25000;
-const BACKEND_TIMEOUT_MS = 40000;
+// Free AI tiers can be slow (and the first question may also build the semantic index), so allow 90 s.
+const BACKEND_TIMEOUT_MS = Number(process.env.PYTHON_API_TIMEOUT_MS) || 90000;
 
 // Classroom/demo per-process guard only; serverless instances do not share state.
 // Use a shared store (for example Upstash) and an OpenAI spend cap before public use.
@@ -57,10 +58,22 @@ export async function POST(request: NextRequest) {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
       cache: 'no-store', signal: controller.signal,
     });
-    if (!upstream.ok) throw new Error(`backend HTTP ${upstream.status}`);
-    return NextResponse.json(parseReply(await upstream.json()), { headers: { 'Cache-Control': 'no-store' } });
+    if (!upstream.ok) {
+      console.error('CampusCompass backend error: HTTP', upstream.status);
+      return error(`The Python API returned an error (HTTP ${upstream.status}). Check the Python terminal for the details.`, 502);
+    }
+    let data: unknown;
+    try {
+      data = await upstream.json();
+      return NextResponse.json(parseReply(data), { headers: { 'Cache-Control': 'no-store' } });
+    } catch (err) {
+      console.error('CampusCompass backend reply rejected:', err instanceof Error ? err.message : 'unknown');
+      return error('The Python API sent a reply this site could not read. Make sure python-api and campuscompass-nextjs are from the same version (git pull).', 502);
+    }
   } catch (err) {
-    console.error('CampusCompass backend error:', err instanceof Error ? err.message : 'unknown');
+    const timedOut = err instanceof Error && err.name === 'AbortError';
+    console.error('CampusCompass backend error:', err instanceof Error ? `${err.name}: ${err.message}` : 'unknown');
+    if (timedOut) return error(`The Python API took longer than ${Math.round(BACKEND_TIMEOUT_MS / 1000)} seconds to answer. Try again; if it keeps happening, check the Python terminal.`, 504);
     return error('The CampusCompass answer service (Python API) is not reachable. Start it with "uvicorn main:app" in python-api/, or check PYTHON_API_URL.', 503);
   } finally {
     clearTimeout(timeout);

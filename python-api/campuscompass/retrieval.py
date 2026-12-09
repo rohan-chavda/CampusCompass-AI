@@ -14,7 +14,9 @@ import json
 import math
 import os
 import re
+import threading
 from collections import Counter
+from functools import lru_cache
 from pathlib import Path
 
 from .corpus import BY_ID, PASSAGES, Passage
@@ -202,6 +204,7 @@ def route_rule(message: str) -> str | None:
 _CACHE_DIR = Path(__file__).resolve().parents[1] / ".cache"
 _EMBEDDINGS: list[list[float]] | None = None
 _EMBED_FAILED = False
+_WARMING = threading.Lock()
 
 
 def embeddings_enabled() -> bool:
@@ -210,9 +213,9 @@ def embeddings_enabled() -> bool:
         os.getenv("CAMPUSCOMPASS_ENABLE_EMBEDDINGS", "true").lower() in ("1", "true", "yes") and not _EMBED_FAILED
 
 
-def _embed(texts: list[str]) -> list[list[float]]:
+def _embed(texts: list[str], timeout: float = 60.0) -> list[list[float]]:
     from . import llm
-    client = llm.client(timeout=20.0)
+    client = llm.client(timeout=timeout)
     model = llm.embedding_model()
     out: list[list[float]] = []
     for i in range(0, len(texts), 96):
@@ -221,10 +224,31 @@ def _embed(texts: list[str]) -> list[list[float]]:
     return out
 
 
+def warm_up_embeddings() -> None:
+    """Build the passage embeddings in a background thread so no chat request waits for it."""
+    if embeddings_enabled() and _EMBEDDINGS is None:
+        threading.Thread(target=_passage_embeddings, name="campuscompass-embeddings", daemon=True).start()
+
+
+@lru_cache(maxsize=512)
+def _query_embedding(query: str) -> tuple[float, ...]:
+    return tuple(_embed([query], timeout=8.0)[0])
+
+
 def _passage_embeddings() -> list[list[float]] | None:
     global _EMBEDDINGS, _EMBED_FAILED
     if _EMBEDDINGS is not None:
         return _EMBEDDINGS
+    if not _WARMING.acquire(blocking=False):
+        return None  # another thread is building the index; use keyword search meanwhile
+    try:
+        return _build_passage_embeddings()
+    finally:
+        _WARMING.release()
+
+
+def _build_passage_embeddings() -> list[list[float]] | None:
+    global _EMBEDDINGS, _EMBED_FAILED
     from . import llm
     texts = [f"{p.title}\n{p.text}" for p in PASSAGES]
     model = llm.embedding_model() or ""
@@ -232,11 +256,12 @@ def _passage_embeddings() -> list[list[float]] | None:
     cache = _CACHE_DIR / f"embeddings-{digest}.json"
     try:
         if cache.exists():
-            _EMBEDDINGS = json.loads(cache.read_text())
+            _EMBEDDINGS = json.loads(cache.read_text(encoding="utf-8"))
         else:
             _EMBEDDINGS = _embed(texts)
             _CACHE_DIR.mkdir(exist_ok=True)
-            cache.write_text(json.dumps(_EMBEDDINGS))
+            cache.write_text(json.dumps(_EMBEDDINGS), encoding="utf-8")
+            print(f"[campuscompass] semantic index ready ({len(_EMBEDDINGS)} passages)")
     except Exception as err:  # network, quota, bad key: keyword search still works
         print(f"[campuscompass] embeddings disabled: {type(err).__name__}: {err}")
         _EMBED_FAILED = True
@@ -261,10 +286,11 @@ def search(query: str, k: int = 6, kinds: tuple[str, ...] | None = None) -> list
     candidates = [i for i, p in enumerate(PASSAGES) if kinds is None or p.kind in kinds]
     rel = {i: INDEX.relevance(query, i, bm[i]) for i in candidates}
 
-    vectors = _passage_embeddings() if embeddings_enabled() else None
+    # Only use the semantic index once it is built; never make a chat request wait for indexing.
+    vectors = _EMBEDDINGS if embeddings_enabled() else None
     if vectors:
         try:
-            qv = _embed([query])[0]
+            qv = _query_embedding(query)
             sem = {i: _cosine(qv, vectors[i]) for i in candidates}
             bm_rank = {i: r for r, i in enumerate(sorted(candidates, key=lambda i: -bm[i]))}
             sem_rank = {i: r for r, i in enumerate(sorted(candidates, key=lambda i: -sem[i]))}

@@ -287,7 +287,7 @@ def _general_sources(fact: "general.Fact | None", notes: list[Passage], text: st
     return out + [s for p in cited for s in p.sources]
 
 
-def general_answer(message: str, history: list, style: str, hits: list, today: dt.date | None) -> dict:
+def general_answer(message: str, history: list, style: str, hits: list, today: dt.date | None, ai: bool = True) -> dict:
     """Tiers 2 and 3: curated general knowledge, then the AI general-knowledge fallback."""
     hit = general.search_facts(message, k=1)
     fact = hit[0][0] if hit and hit[0][1] >= general.GK_THRESHOLD else None
@@ -297,7 +297,7 @@ def general_answer(message: str, history: list, style: str, hits: list, today: d
         out["topicId"] = fact.id
         return out
     notice = None
-    if llm.ai_enabled():
+    if ai:
         notes = [p for p, score in hits if score >= SUPPORT_THRESHOLD][:3]
         generated = llm.compose_general(message, history, notes, style, today=today)
         if generated:
@@ -316,12 +316,13 @@ def general_answer(message: str, history: list, style: str, hits: list, today: d
                     follow_ups=follow, mode="general", notice=notice)
         out["topicId"] = fact.id
         return out
-    text = FALLBACK if general.looks_nyit_specific(message) or llm.ai_enabled() else GENERAL_FALLBACK
+    text = FALLBACK if general.looks_nyit_specific(message) or ai else GENERAL_FALLBACK
     return reply(text, intent="fallback", sources=[],
                  follow_ups=["Which office handles my question?", "What can you help me with?"], notice=notice)
 
 
-def answer(message: str, history: list | None = None, style: str = "detailed", today: dt.date | None = None) -> dict:
+def answer(message: str, history: list | None = None, style: str = "detailed", today: dt.date | None = None,
+           allow_ai: bool = True) -> dict:
     history = list(history or [])
     message = str(message or "").strip()[:1000]
     style = style if style in ("detailed", "concise", "checklist") else "detailed"
@@ -344,6 +345,7 @@ def answer(message: str, history: list | None = None, style: str = "detailed", t
     if quick:
         return reply(quick, intent="general", sources=[], follow_ups=["What can you help me with?"], mode="general")
 
+    ai = allow_ai and llm.ai_enabled()
     doc, query, confidence = understand(message, history)
     hits = search(query, k=8)
 
@@ -358,7 +360,7 @@ def answer(message: str, history: list | None = None, style: str = "detailed", t
                        or fact_score >= general.EXACT) and not general.looks_nyit_specific(message)
     weak_nyit = not doc and nyit_score < MANUAL_THRESHOLD and not general.looks_nyit_specific(message)
     if clearly_general or weak_nyit:
-        return general_answer(message, history, style, hits, today)
+        return general_answer(message, history, style, hits, today, ai=ai)
     related = related_docs(message, doc) if doc else []
 
     # Evidence for the model: primary + related articles, then the best handbook sections and office cards.
@@ -374,7 +376,7 @@ def answer(message: str, history: list | None = None, style: str = "detailed", t
     private_prefix = ("**I can't see your student account or personal records,** but here's how to check it yourself.\n\n"
                       if PRIVATE_LOOKUP.search(normalize(message)) else "")
 
-    generated = llm.compose(message, history, evidence, style, today=today)
+    generated = llm.compose(message, history, evidence, style, today=today) if ai else None
     if generated:
         evidence_text = "\n".join(p.title + "\n" + p.text + "\n" + p.url for p in evidence)
         missing = llm.ungrounded_specifics(generated, evidence_text + "\n" + message)
@@ -386,7 +388,7 @@ def answer(message: str, history: list | None = None, style: str = "detailed", t
         print(f"[campuscompass] discarded AI answer with unsupported details: {missing[:3]}")
         notice = "The AI draft included details I couldn't verify, so this is the verified knowledge-base answer."
     else:
-        notice = "AI generation unavailable; showing the verified knowledge-base answer." if llm.ai_enabled() else None
+        notice = "AI generation unavailable; showing the verified knowledge-base answer." if ai else None
 
     if doc:
         text = private_prefix + local_answer(message, doc, related, style)
