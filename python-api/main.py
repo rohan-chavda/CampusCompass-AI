@@ -10,7 +10,10 @@ from pathlib import Path
 from typing import Literal
 
 from dotenv import load_dotenv
+from html import escape
+
 from fastapi import FastAPI
+from fastapi.responses import HTMLResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -55,6 +58,40 @@ def health() -> dict:
         "intents": len({d["intent"] for d in DOCS}),
         "generalFacts": len(general.FACTS),
     }
+
+
+@app.get("/", response_class=HTMLResponse)
+def status_page() -> str:
+    """Human-readable RAG status at http://127.0.0.1:8000/ (no secrets: only whether a key is set)."""
+    info = health()
+    keys = {name: bool(os.getenv(var, "").strip()) for name, var in
+            (("Gemini", "GEMINI_API_KEY"), ("Groq", "GROQ_API_KEY"), ("OpenAI", "OPENAI_API_KEY"))}
+    ai = info["mode"] == "ai-rag"
+    rows = [
+        ("Status", "Running"),
+        ("Answer mode", "AI + RAG (grounded answers with citations)" if ai else "Source-backed RAG (no AI key, free)"),
+        ("AI provider", f"{info['provider']} · {info['model']}" if ai else "None"),
+        ("API keys detected", ", ".join(f"{k}: {'yes' if v else 'no'}" for k, v in keys.items())),
+        ("Semantic search (embeddings)", "On" if info["semanticSearch"] else "Off (keyword BM25 search)"),
+        ("Curated NYIT articles", info["articles"]),
+        ("Office guides", info["officeCards"]),
+        ("Handbook sections (RAG chunks)", info["manualSections"]),
+        ("General-knowledge notes", info["generalFacts"]),
+        ("Student intents", info["intents"]),
+    ]
+    body = "".join(f"<tr><th>{escape(str(k))}</th><td>{escape(str(v))}</td></tr>" for k, v in rows)
+    badge = "#16a34a" if ai else "#4f46e5"
+    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>CampusCompass API status</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{{font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 16px;color:#1f2937}}
+h1{{margin-bottom:4px}}.badge{{display:inline-block;padding:4px 10px;border-radius:999px;color:#fff;background:{badge};font-size:14px}}
+table{{border-collapse:collapse;width:100%;margin:20px 0}}th,td{{text-align:left;padding:10px;border-bottom:1px solid #e5e7eb}}
+th{{width:45%;color:#6b7280;font-weight:500}}a{{color:#4f46e5}}</style></head><body>
+<h1>CampusCompass API</h1><span class="badge">{'AI + RAG ready' if ai else 'Source-backed mode'}</span>
+<table>{body}</table>
+<p>JSON status: <a href="/health">/health</a> · Try questions: <a href="/docs">/docs</a> (POST /chat)</p>
+<p style="color:#6b7280;font-size:13px">Keys are never shown here. To turn on free AI mode, put a GEMINI_API_KEY in python-api/.env and restart.</p>
+</body></html>"""
 
 
 @app.post("/chat")

@@ -26,7 +26,7 @@ cp .env.example .env        # optional key; see comments inside
 uvicorn main:app --reload --port 8000
 ```
 
-Open http://127.0.0.1:8000/docs to try `/chat`, and `/health` to see the mode, model and corpus counts.
+Open http://127.0.0.1:8000/ for the RAG status page (mode, AI provider, whether a key is detected, knowledge counts), `/health` for the same as JSON, and `/docs` to try `/chat`.
 
 ## Confidence tiers (the course's "intelligent fallback")
 

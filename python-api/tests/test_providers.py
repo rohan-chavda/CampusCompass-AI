@@ -79,5 +79,20 @@ class ChatCompletionsPathTests(unittest.TestCase):
         self.assertIn("Paris", result["answer"])
 
 
+class StatusPageTests(unittest.TestCase):
+    def test_root_page_shows_rag_status_without_secrets(self):
+        import main
+        with env(GEMINI_API_KEY="secret-test-key-123", CAMPUSCOMPASS_ENABLE_EMBEDDINGS="false"):
+            page = main.status_page()
+        self.assertIn("AI + RAG ready", page)
+        self.assertIn("gemini", page)
+        self.assertIn("Gemini: yes", page)
+        self.assertNotIn("secret-test-key-123", page)
+        with env():
+            page = main.status_page()
+        self.assertIn("Source-backed mode", page)
+        self.assertIn("General-knowledge notes", page)
+
+
 if __name__ == "__main__":
     unittest.main()
