@@ -277,7 +277,7 @@ GENERAL_FALLBACK = ("**That's outside what I have verified notes on, so I won't 
                     "I'm running in source-backed mode, which answers from CampusCompass's curated NYIT guides and its "
                     "general-knowledge notes (college life, living in New York, AI and data, business, science, math, history, "
                     "geography and writing). Open-ended general questions are answered when AI mode is switched on "
-                    "(an OpenAI API key in python-api/.env).\n\n"
+                    "(a free Gemini API key in python-api/.env; see .env.example).\n\n"
                     "Try rephrasing, or ask me about registration, tuition, financial aid, advising, graduation, ID cards, housing or careers.")
 
 

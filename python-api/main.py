@@ -45,6 +45,7 @@ def health() -> dict:
         "ok": True,
         "engine": "python-hybrid-rag",
         "mode": "ai-rag" if llm.ai_enabled() else "knowledge-only",
+        "provider": llm.provider() if llm.ai_enabled() else None,
         "model": llm.model_name() if llm.ai_enabled() else None,
         "semanticSearch": embeddings_enabled(),
         "articles": len(CURATED),

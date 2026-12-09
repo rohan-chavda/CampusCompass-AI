@@ -1,4 +1,4 @@
-"""Grounded answer generation with the OpenAI Responses API.
+"""Grounded answer generation through a free or paid model provider (Gemini, Groq, Ollama or OpenAI).
 
 The model receives numbered sources and must cite them as [1], [2]. Before an
 answer is shown, ``ungrounded_specifics`` checks every date, dollar amount,
@@ -16,6 +16,54 @@ from .corpus import Passage
 from .safety import redact
 
 DEFAULT_MODEL = "gpt-6-luna"
+
+# Free and paid model providers. Gemini, Groq and Ollama expose OpenAI-compatible endpoints, so one
+# client library covers all four. Pick one with CAMPUSCOMPASS_LLM_PROVIDER, or just set a key:
+# GEMINI_API_KEY, then GROQ_API_KEY, then OPENAI_API_KEY is used, in that order.
+PROVIDERS = {
+    # name: (base URL, key variable, model variable, default model, default embedding model or None)
+    "gemini": ("https://generativelanguage.googleapis.com/v1beta/openai/", "GEMINI_API_KEY", "GEMINI_MODEL",
+               "gemini-3.5-flash", "gemini-embedding-001"),
+    "groq": ("https://api.groq.com/openai/v1", "GROQ_API_KEY", "GROQ_MODEL", "llama-3.3-70b-versatile", None),
+    "ollama": (None, None, "OLLAMA_MODEL", "llama3.2", None),
+    "openai": (None, "OPENAI_API_KEY", "OPENAI_MODEL", DEFAULT_MODEL, "text-embedding-3-small"),
+}
+
+
+def _env(name: str | None) -> str:
+    return os.getenv(name, "").strip() if name else ""
+
+
+def provider() -> str | None:
+    """The configured provider, or None when no AI is set up (free source-backed mode)."""
+    chosen = _env("CAMPUSCOMPASS_LLM_PROVIDER").lower()
+    if chosen in PROVIDERS:
+        return chosen if chosen == "ollama" or _env(PROVIDERS[chosen][1]) else None
+    for name in ("gemini", "groq", "openai"):
+        if _env(PROVIDERS[name][1]):
+            return name
+    return None
+
+
+def client(timeout: float | None = None):
+    """An OpenAI-compatible client for the configured provider."""
+    from openai import OpenAI
+    name = provider()
+    base, key_var, *_ = PROVIDERS[name]
+    if name == "ollama":
+        base = _env("OLLAMA_BASE_URL") or "http://localhost:11434/v1"
+    return OpenAI(api_key=_env(key_var) or "ollama", base_url=base,
+                  timeout=timeout or float(os.getenv("CAMPUSCOMPASS_LLM_TIMEOUT", os.getenv("OPENAI_TIMEOUT", "25"))),
+                  max_retries=1)
+
+
+def embedding_model() -> str | None:
+    name = provider()
+    if not name or not PROVIDERS[name][4]:
+        return None
+    return _env("CAMPUSCOMPASS_EMBEDDING_MODEL") or (_env("OPENAI_EMBEDDING_MODEL") if name == "openai" else "") \
+        or PROVIDERS[name][4]
+
 
 INSTRUCTIONS = """You are CampusCompass, a warm, knowledgeable student-services guide for New York Tech (New York Institute of Technology, NYIT) students. You are an independent BUSA 730 classroom prototype, not an official university office, and you cannot see any student's records.
 
@@ -41,12 +89,13 @@ FORMAT
 
 
 def ai_enabled() -> bool:
-    return bool(os.getenv("OPENAI_API_KEY", "").strip()) and \
-        os.getenv("CAMPUSCOMPASS_ENABLE_AI", "true").lower() in ("1", "true", "yes")
+    return provider() is not None and os.getenv("CAMPUSCOMPASS_ENABLE_AI", "true").lower() in ("1", "true", "yes")
 
 
 def model_name() -> str:
-    return os.getenv("OPENAI_MODEL", "").strip() or DEFAULT_MODEL
+    name = provider() or "openai"
+    _, _, model_var, default, _ = PROVIDERS[name]
+    return _env("CAMPUSCOMPASS_LLM_MODEL") or _env(model_var) or default
 
 
 def format_sources(passages: list[Passage]) -> str:
@@ -137,14 +186,21 @@ def compose(message: str, history: list, passages: list[Passage], style: str, to
         f"{'REFERENCE NOTES' if general else 'SOURCES'}:\n{format_sources(passages) or '(none)'}\n\n"
         f"STUDENT QUESTION: {redact(message)}"
     )
+    system = GENERAL_INSTRUCTIONS if general else INSTRUCTIONS
+    max_tokens = int(os.getenv("CAMPUSCOMPASS_MAX_OUTPUT_TOKENS", os.getenv("OPENAI_MAX_OUTPUT_TOKENS", "1400")))
     try:
-        from openai import OpenAI
-        client = OpenAI(timeout=float(os.getenv("OPENAI_TIMEOUT", "25")), max_retries=1)
-        result = client.responses.create(
-            model=model_name(), instructions=GENERAL_INSTRUCTIONS if general else INSTRUCTIONS, input=prompt,
-            max_output_tokens=int(os.getenv("OPENAI_MAX_OUTPUT_TOKENS", "1400")), store=False,
-        )
-        text = (result.output_text or "").strip()
+        api = client()
+        if provider() == "openai":
+            result = api.responses.create(model=model_name(), instructions=system, input=prompt,
+                                          max_output_tokens=max_tokens, store=False)
+            text = (result.output_text or "").strip()
+        else:  # Gemini, Groq and Ollama: OpenAI-compatible Chat Completions
+            extra = {"reasoning_effort": os.getenv("GEMINI_REASONING_EFFORT", "low")} if provider() == "gemini" else {}
+            result = api.chat.completions.create(
+                model=model_name(), max_tokens=max_tokens, temperature=0.3,
+                messages=[{"role": "system", "content": system}, {"role": "user", "content": prompt}], **extra,
+            )
+            text = (result.choices[0].message.content or "").strip() if result.choices else ""
         return text or None
     except Exception as err:
         print(f"[campuscompass] AI generation failed: {type(err).__name__}: {str(err)[:200]}")

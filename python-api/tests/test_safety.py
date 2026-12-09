@@ -5,7 +5,8 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-os.environ.pop("OPENAI_API_KEY", None)
+for _var in ("OPENAI_API_KEY", "GEMINI_API_KEY", "GROQ_API_KEY", "CAMPUSCOMPASS_LLM_PROVIDER"):
+    os.environ.pop(_var, None)
 from campuscompass.engine import answer  # noqa: E402
 from campuscompass.safety import redact  # noqa: E402
 

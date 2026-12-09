@@ -6,7 +6,8 @@ from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-os.environ.pop("OPENAI_API_KEY", None)
+for _var in ("OPENAI_API_KEY", "GEMINI_API_KEY", "GROQ_API_KEY", "CAMPUSCOMPASS_LLM_PROVIDER"):
+    os.environ.pop(_var, None)
 from campuscompass import engine, llm  # noqa: E402
 
 HISTORY = [{"role": "user", "content": "email me at jane.doe@gmail.com"}, {"role": "assistant", "content": "ok"}]

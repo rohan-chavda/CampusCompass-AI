@@ -9,7 +9,8 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-os.environ.pop("OPENAI_API_KEY", None)
+for _var in ("OPENAI_API_KEY", "GEMINI_API_KEY", "GROQ_API_KEY", "CAMPUSCOMPASS_LLM_PROVIDER"):
+    os.environ.pop(_var, None)
 from campuscompass import engine, general, llm  # noqa: E402
 from campuscompass.corpus import BY_ID  # noqa: E402
 
