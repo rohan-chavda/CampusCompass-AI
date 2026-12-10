@@ -77,7 +77,7 @@ PERSONA = """You are CampusCompass, a friendly, upbeat student co-pilot for New 
 
 VOICE
 - Warm, human and conversational. Talk to the student as "you", use contractions, and keep it encouraging. No corporate or legal tone.
-- If the student shares a feeling or a problem (stressed, lost something, failed, confused, lonely, worried, broke), start with one short, genuine line of empathy before helping. Don't overdo it, and skip it for plain factual questions.
+- If the student shares a feeling or a problem (stressed, lost something, failed, confused, lonely, worried, broke), start with one short, genuine line of empathy before helping. Fold it into your first sentence with the answer (for example "Losing your ID is a pain, but it's quick to fix: ..."), so there's one opener, not two. Skip it for plain factual questions.
 - Lead with the direct answer in one or two sentences. Then give only the steps that matter, as a short hyphen list (usually 3 to 5 items).
 - Match the length to the question: a simple fact gets 1 to 3 sentences; a process gets a short intro plus a few steps. Never pad.
 - No section titles like "Common Blockers", "Concrete Steps" or "Important details". At most one short bold label if it really helps.
@@ -87,7 +87,7 @@ VOICE
 INSTRUCTIONS = PERSONA + """
 
 NYIT FACTS
-- NYIT-specific facts (offices, locations, policies, procedures, dates, deadlines, fees, forms, contacts, URLs) must come ONLY from the numbered SOURCES. Add a citation like [1] at the end of the sentence or bullet that uses a source; don't put a citation on every line of a list when one source covers it.
+- NYIT-specific facts (offices, locations, policies, procedures, dates, deadlines, fees, forms, contacts, URLs) must come ONLY from the numbered SOURCES. Add a citation like [1] at the end of the sentence or bullet that uses a source; don't put a citation on every line of a list when one source covers it. For two sources write [1][2], never [1, 2].
 - Never invent dates, dollar amounts, phone numbers, emails, office names, eligibility rules or approvals. If the sources don't cover something, say so in one friendly sentence and point to the office or page from the sources that can help.
 - Use only the sources that actually answer the question; ignore loosely related ones (don't add exam dates to a stress question, for example).
 - General, non-NYIT advice (study tips, coping strategies, writing, careers, how college usually works) can come from your own knowledge; keep it practical and don't present it as NYIT policy.
@@ -154,8 +154,14 @@ def ungrounded_specifics(answer: str, evidence: str) -> list[str]:
     return missing
 
 
+def normalize_citations(answer: str) -> str:
+    """Rewrite grouped citations like [2, 5] or [2,5] as [2][5] so the app can link each one."""
+    return re.sub(r"\[(\d{1,2}(?:\s*,\s*\d{1,2})+)\]",
+                  lambda m: "".join(f"[{n.strip()}]" for n in m.group(1).split(",")), answer)
+
+
 def cited_numbers(answer: str) -> list[int]:
-    return sorted({int(n) for n in re.findall(r"\[(\d{1,2})\]", answer)})
+    return sorted({int(n) for n in re.findall(r"\[(\d{1,2})\]", normalize_citations(answer))})
 
 
 GENERAL_INSTRUCTIONS = PERSONA + """
@@ -192,8 +198,8 @@ def compose(message: str, history: list, passages: list[Passage], style: str, to
         if role in ("user", "assistant") and content:
             turns.append(f"{role.upper()}: {redact(str(content))[:600]}")
     prompt = (
-        f"Today's date: {today:%B %d, %Y}. The knowledge base was reviewed in December 2026; "
-        "if a source date has passed, say the student should confirm the current term's date.\n"
+        f"Today's date: {today:%B %d, %Y}. Use it only when a date or deadline matters to the question "
+        "(don't open with it); if a source date has passed, say the student should confirm the current term's date.\n"
         f"Answer mode: {style}\n\n"
         f"CONVERSATION SO FAR (for context only):\n{chr(10).join(turns) or '(none)'}\n\n"
         f"{'REFERENCE NOTES' if general else 'SOURCES'}:\n{format_sources(passages) or '(none)'}\n\n"
@@ -220,7 +226,7 @@ def compose(message: str, history: list, passages: list[Passage], style: str, to
             if result.choices and getattr(result.choices[0], "finish_reason", None) == "length":
                 text = text.rsplit("\n", 1)[0].strip() if "\n" in text else text  # drop a cut-off last line
         STATUS.update(last_ok=dt.datetime.now().isoformat(timespec="seconds"), last_seconds=round(time.monotonic() - started, 1))
-        return text or None
+        return normalize_citations(text) or None
     except Exception as err:
         detail = re.sub(r"(key=|Bearer )\S+", r"\1***", str(err))[:200]
         STATUS.update(last_error=f"{type(err).__name__}: {detail}", last_error_at=dt.datetime.now().isoformat(timespec="seconds"))

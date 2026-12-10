@@ -340,7 +340,7 @@ def general_answer(message: str, history: list, style: str, hits: list, today: d
         return out
     notice = None
     if ai:
-        notes = [p for p, score in hits if score >= SUPPORT_THRESHOLD][:3]
+        notes = [p for p, score in hits if score >= SUPPORT_THRESHOLD and coverage(message, p) >= 0.6][:3]
         generated = llm.compose_general(message, history, notes, style, today=today)
         if generated:
             # NYIT specifics in a general answer must still come from the notes.
@@ -415,7 +415,10 @@ def answer(message: str, history: list | None = None, style: str = "detailed", t
     for passage, score in hits:
         if len(evidence) >= 6:
             break
-        if score >= SUPPORT_THRESHOLD and passage.id not in {p.id for p in evidence}:
+        # Extra evidence must share most of the question's meaning; loosely related passages (exam dates for a
+        # stress question) pull the model off topic.
+        same_topic = any(passage.title.startswith(e.title) for e in evidence)
+        if score >= SUPPORT_THRESHOLD and (same_topic or coverage(query, passage) >= 0.6) and passage.id not in {p.id for p in evidence}:
             evidence.append(passage)
     if not evidence:
         evidence = [PASSAGE_BY_ID["service_triage"], PASSAGE_BY_ID["contact_hub"]]

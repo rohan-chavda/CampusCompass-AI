@@ -137,7 +137,7 @@ RULES: list[tuple[str, str]] = [
     (r"parking|\bpark\b|commut|shuttle", "parking_id"),
     (r"\bdining\b|meal plan|cafeteria|\bcafe\b|dining hall|(where|what) (can|do|should) i (eat|get food)|\bfood\b.*\bcampus\b|\bcampus\b.*\bfood\b|hungry|bear bytes|flex dollars", "dining"),
     (r"tutor|learning center|\blibrary\b|librarian|study (room|space)|place to study", "tutoring_library"),
-    (r"\bclubs?\b|student organi[sz]ation|student government|campusgroups|greek life", "clubs_engagement"),
+    (r"\bclubs?\b|student organi[sz]ation|student government|campusgroups|greek life|make (new )?friends|meet (new )?people|social events?|get involved", "clubs_engagement"),
     (r"per credit|tuition (rate|cost|price)|how much (is|does|will) (tuition|it cost|nyit cost)|how much does .*\bcost|cost of (a |one )?(semester|year|credit|attendance)|tuition and fees", "tuition_rates"),
     (r"(class|course|credit)\w*.*\b(another|other|a different) (college|school|university)|(another|other) (college|school|university).*\b(class|course|credit)|community college|transfer (credit|a class|a course|courses|my credits)|credits? transfer", "transfer_credit"),
     (r"change (my )?major|switch (my )?major|declare (a |my )?(major|minor)|add a minor|\bminor\b|double major", "major_minor"),
