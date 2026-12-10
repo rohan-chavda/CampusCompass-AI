@@ -122,3 +122,10 @@ class StatusPageTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CitationFormatTests(unittest.TestCase):
+    def test_grouped_citations_are_split(self):
+        from campuscompass import llm as _llm
+        self.assertEqual(_llm.normalize_citations("Pay online [2, 5]. Done [1,3]."), "Pay online [2][5]. Done [1][3].")
+        self.assertEqual(_llm.cited_numbers("See [2, 5] and [1]."), [1, 2, 5])
