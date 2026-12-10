@@ -29,7 +29,7 @@ class ProviderSelectionTests(unittest.TestCase):
         with env(GEMINI_API_KEY="test-key"):
             self.assertEqual(llm.provider(), "gemini")
             self.assertTrue(llm.ai_enabled())
-            self.assertEqual(llm.model_name(), "gemini-3.5-flash")
+            self.assertEqual(llm.model_name(), "gemini-3.1-flash-lite")
             self.assertEqual(llm.embedding_model(), "gemini-embedding-001")
             self.assertIn("generativelanguage.googleapis.com", str(llm.client().base_url))
 
@@ -50,8 +50,8 @@ class ProviderSelectionTests(unittest.TestCase):
             self.assertIsNone(llm.provider())
 
     def test_model_override(self):
-        with env(GEMINI_API_KEY="k", GEMINI_MODEL="gemini-3.1-flash-lite"):
-            self.assertEqual(llm.model_name(), "gemini-3.1-flash-lite")
+        with env(GEMINI_API_KEY="k", GEMINI_MODEL="gemini-3.5-flash"):
+            self.assertEqual(llm.model_name(), "gemini-3.5-flash")
 
 
 class ChatCompletionsPathTests(unittest.TestCase):
@@ -65,7 +65,7 @@ class ChatCompletionsPathTests(unittest.TestCase):
         self.assertEqual(result["mode"], "ai-general")
         self.assertIn("330", result["answer"])
         kwargs = fake.chat.completions.create.call_args.kwargs
-        self.assertEqual(kwargs["model"], "gemini-3.5-flash")
+        self.assertEqual(kwargs["model"], "gemini-3.1-flash-lite")
         self.assertEqual(kwargs["messages"][0]["role"], "system")
         fake.responses.create.assert_not_called()
 

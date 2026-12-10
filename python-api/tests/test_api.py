@@ -20,10 +20,10 @@ def ask(message, history=None, style="detailed"):
 class CorpusTests(unittest.TestCase):
     def test_corpus_and_intents(self):
         self.assertEqual(len(CURATED), 47)
-        self.assertEqual(len(DIRECTORY), 18)
+        self.assertEqual(len(DIRECTORY), 19)
         self.assertEqual(len({d["intent"] for d in DOCS}), 10)
         info = health()
-        self.assertEqual(info["documents"], 65)
+        self.assertEqual(info["documents"], 66)
         self.assertEqual(info["manualSections"], 36)
         self.assertEqual(info["mode"], "knowledge-only")
 

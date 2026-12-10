@@ -140,7 +140,8 @@ RULES: list[tuple[str, str]] = [
     (r"per credit|tuition (rate|cost|price)|how much (is|does|will) (tuition|it cost|nyit cost)|how much does .*\bcost|cost of (a |one )?(semester|year|credit|attendance)|tuition and fees", "tuition_rates"),
     (r"(class|course|credit)\w*.*\b(another|other|a different) (college|school|university)|(another|other) (college|school|university).*\b(class|course|credit)|community college|transfer (credit|a class|a course|courses|my credits)|credits? transfer", "transfer_credit"),
     (r"change (my )?major|switch (my )?major|declare (a |my )?(major|minor)|add a minor|\bminor\b|double major", "major_minor"),
-    (r"probation|academic standing|dismiss|incomplete grade|\bincomplete\b|leave of absence|semester off|readmi|repeat a (class|course)|retake|pass[/ -]fail|academic integrity", "academic_policies"),
+    (r"dean of students|student complaint|file a (formal )?complaint|grievance|resolve a problem|treated (me )?unfairly", "dean_of_students"),
+    (r"\b(fail(ed|ing)?|flunk(ed)?) (a |my |the )?(class|course|exam|midterm|final)|failing grade|got an? f\b|probation|academic standing|dismiss|incomplete grade|\bincomplete\b|leave of absence|semester off|readmi|repeat a (class|course)|retake|pass[/ -]fail|academic integrity", "academic_policies"),
     (r"\badmission|apply to (nyit|new york tech)|prospective student|i was (admitted|accepted)|placement exam|orientation|new student checklist", "admissions"),
     # Registration and records
     (r"(class|classes|course|courses|registration|register|enroll\w*).*\b(blocked|block|won.?t let me|can.?t)\b|(blocked|can.?t|unable to) (from )?(register|enroll)", "registration_holds"),
@@ -160,7 +161,7 @@ RULES: list[tuple[str, str]] = [
     (r"grade.*(not posted|hasn.?t (been )?posted|missing)|missing (final )?grade|professor.*(hasn.?t|didn.?t) post", "grades"),
     (r"enrollment verification|letter .*\benrolled|enrollment letter|verify enrollment|proof of enrollment|proof i am a student|degree verification", "enrollment_verification"),
     (r"travel signature|travel endorsement|re-?entry|international travel|travel documents", "travel_documents"),
-    (r"career (office|center|services|success)|experiential education|resume review|mock interview|find (an )?internship|internship search", "career_services"),
+    (r"career (office|center|services|success)|experiential education|resume review|mock interview|find (an )?internship|internship search|(get|land|find|apply for|apply to|looking for|search for) (an |a |my )?(internship|co-?op|job)|internships? (for|as) (an? )?(mba|grad|graduate|undergrad)", "career_services"),
     (r"\bresume\b|curriculum vitae|\bcv\b|cover letter", "resume"),
     (r"(job|internship)? ?interview|star method|behavioral questions?", "interviews"),
     (r"networking|career fair|linkedin", "networking"),

@@ -52,7 +52,7 @@ OpenAI-compatible API, chosen by which key you set (or `CAMPUSCOMPASS_LLM_PROVID
 
 | Provider | Cost | Key | Default model |
 |---|---|---|---|
-| **Google Gemini** (recommended) | Free tier, no card | `GEMINI_API_KEY` from aistudio.google.com/apikey | `gemini-3.5-flash` (+ `gemini-embedding-001` for semantic search) |
+| **Google Gemini** (recommended) | Free tier, no card | `GEMINI_API_KEY` from aistudio.google.com/apikey | `gemini-3.1-flash-lite` (fast; `gemini-3.5-flash` also free but slower) + `gemini-embedding-001` for semantic search |
 | Groq | Free tier, no card | `GROQ_API_KEY` from console.groq.com/keys | `llama-3.3-70b-versatile` |
 | Ollama | Free, runs on your computer | none; set `CAMPUSCOMPASS_LLM_PROVIDER=ollama` | `llama3.2` |
 | OpenAI | Paid | `OPENAI_API_KEY` | `gpt-6-luna` |

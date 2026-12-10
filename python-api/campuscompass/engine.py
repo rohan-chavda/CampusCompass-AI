@@ -109,6 +109,14 @@ def _dedupe(sources: list[dict]) -> list[dict]:
 GREETING = re.compile(r"^(hi|hey|hello|hiya|good (morning|afternoon|evening)|yo)( there)?$")
 THANKS = re.compile(r"^(thanks|thank you|thank you so much|thx|ty|got it|okay thanks|ok thanks|perfect|great thanks)$")
 CONFUSED = re.compile(r"\b(confusing|confused|unclear|don'?t understand|makes no sense|not helpful|you are wrong|that'?s wrong)\b")
+HOW_ARE_YOU = re.compile(r"^(how are you|how are you doing|how'?s it going|what'?s up|sup|how do you do)( today)?$")
+JOKE = re.compile(r"\b(tell me a joke|say something funny|make me laugh|know any jokes?)\b")
+JOKES = [
+    "Why did the student bring a ladder to class? Because they heard the course was on a higher level.",
+    "My GPA and my sleep schedule have one thing in common: they both need a better advisor.",
+    "Why don't scientists trust atoms? Because they make up everything.",
+    "I told my laptop I needed a break, and it said: \"No problem, I'll go to sleep during your presentation.\"",
+]
 VAGUE = {"what should i do", "what do i do", "what now", "what next", "then what", "tell me more", "explain more",
          "who do i contact", "can you explain", "what should i do now", "and then"}
 
@@ -123,6 +131,14 @@ def conversation(message: str, history: list, style: str) -> dict | None:
                      "IT, wellbeing, ID cards, dining, study skills or careers, and I can answer general-knowledge questions too. "
                      "What do you need help with?",
                      intent="greeting", follow_ups=["How do I register for classes?", "I have a hold", "How do I reset my NYIT password?"])
+    if HOW_ARE_YOU.match(q):
+        return reply("I'm doing great, thanks for asking! Ready to help with anything from registration and financial aid "
+                     "to study tips or a random general question. What's on your mind?", intent="greeting",
+                     follow_ups=["How do I register for classes?", "I'm stressed about finals", "What can you help me with?"])
+    if JOKE.search(q):
+        joke = JOKES[len(history) // 2 % len(JOKES)]
+        return reply(f"Here's one for you: {joke}\n\nNow, anything I can help you sort out today?", intent="courtesy",
+                     follow_ups=["What can you help me with?", "How do I study for exams?"])
     if THANKS.match(q):
         return reply("You're welcome! Ask me anything else whenever you're ready.", intent="courtesy",
                      follow_ups=["How do I check my tuition bill?", "How do I order my transcript?"])
@@ -228,12 +244,35 @@ def related_docs(message: str, doc: dict) -> list[dict]:
         ids = ["scholarship_vs_balance", "financial_aid_disclosure", "financial_hold", "registration_holds"]
     elif doc["id"] == "opt_vs_cpt":
         ids = ["opt", "cpt"]
+    elif doc["id"] == "counseling_wellness" and re.search(r"lonely|alone|friends|homesick|isolated", q):
+        ids = ["clubs_engagement"]
     elif doc["id"] == "payment_confirmation" and re.search(r"\bhold\b", q):
         ids = ["financial_hold"]
     return [BY_ID[i] for i in ids if i in BY_ID and i != doc["id"]]
 
 
+EMPATHY = [  # (pattern on the student's words, warm opener for offline answers)
+    (r"\b(lost|lose|stolen|can'?t find|missing) (my )?(id|onecard|card|wallet|phone|keys|laptop|bag)", "Oh no, that's stressful, but it's quick to sort out."),
+    (r"\b(stress\w*|overwhelm\w*|anxious|anxiety|panic\w*|burn(ed|t)? ?out|can'?t cope)\b", "That sounds like a lot right now, and you're definitely not alone in feeling it."),
+    (r"\b(lonely|alone|no friends|homesick|isolated)\b", "I'm sorry you're feeling that way. It's really common, especially in the first year, and it does get better."),
+    (r"\b(fail(ed|ing)?|flunk\w*|bad grade|academic probation|on probation)\b", "That's a tough moment, but it's fixable and plenty of students recover from it."),
+    (r"\b(confus\w*|don'?t understand|lost about|no idea)\b", "No worries, this part trips a lot of people up."),
+    (r"\b(worried|scared|nervous|afraid|freaking out)\b", "I get why that's worrying. Let's figure out the next step together."),
+    (r"\b(broke|can'?t afford|can'?t pay|rent is due|no money)\b", "Money stress is the worst. Let's look at what can help."),
+    (r"\b(hold|blocked|won'?t let me|can'?t register)\b", "Annoying, but holds are usually straightforward to clear."),
+]
+
+
+def empathy(message: str) -> str:
+    q = message.lower()
+    return next((line + "\n\n" for pattern, line in EMPATHY if re.search(pattern, q)), "")
+
+
 def local_answer(message: str, doc: dict, related: list[dict], style: str) -> str:
+    return empathy(message) + _local_answer(message, doc, related, style)
+
+
+def _local_answer(message: str, doc: dict, related: list[dict], style: str) -> str:
     q = normalize(message)
     if doc["id"] in ("scholarship_vs_balance", "financial_aid_disclosure", "financial_aid") and \
             any(r["id"] == "financial_hold" for r in related):
@@ -246,6 +285,9 @@ def local_answer(message: str, doc: dict, related: list[dict], style: str) -> st
     if doc["id"] == "payment_confirmation" and re.search(r"\bhold\b", q):
         return formatted(doc, style) + ("\n\n**If your payment has posted but the hold is still there,** ask the Bursar to "
                                         "confirm the hold has been released. Don't pay a second time.")
+    if doc["id"] == "counseling_wellness" and any(r["id"] == "clubs_engagement" for r in related):
+        return formatted(doc, style) + ("\n\n**Meeting people helps too:** browse clubs and events for your campus on CampusGroups. "
+                                        "Joining one or two groups you actually like is one of the easiest ways to find your people.")
     return formatted(doc, style)
 
 
@@ -254,7 +296,7 @@ def extractive_answer(passage: Passage, style: str) -> str:
     prose = [ln for ln in lines if not ln.startswith("-") and not ln.lower().startswith("action-oriented")]
     steps = [ln.lstrip("- ").strip() for ln in lines if ln.startswith("-")]
     title = passage.title.split(" (")[0]
-    intro = f"**Here's what the CampusCompass handbook says about {title.lower()}.**"
+    intro = f"**Here's the short version on {title.lower()}.**"
     body = " ".join(prose)[:900]
     if style == "concise":
         return f"{intro}\n\n{body[:350].rsplit(' ', 1)[0]}…"
@@ -316,6 +358,11 @@ def general_answer(message: str, history: list, style: str, hits: list, today: d
                     follow_ups=follow, mode="general", notice=notice)
         out["topicId"] = fact.id
         return out
+    if ai and not general.looks_nyit_specific(message) and notice and "unavailable" in notice:
+        return reply("Sorry, my AI helper didn't respond just now (the free tier may be busy). Give it a few seconds and ask "
+                     "again. In the meantime I can answer NYIT questions like registration, tuition, financial aid or ID cards "
+                     "straight from my verified guides.", intent="fallback", sources=[],
+                     follow_ups=["What can you help me with?", "How do I register for classes?"])
     text = FALLBACK if general.looks_nyit_specific(message) or ai else GENERAL_FALLBACK
     return reply(text, intent="fallback", sources=[],
                  follow_ups=["Which office handles my question?", "What can you help me with?"], notice=notice)
@@ -395,7 +442,7 @@ def answer(message: str, history: list | None = None, style: str = "detailed", t
         sources = [s for d in [doc] + related for s in sources_for(d)]
         return reply(text, doc=doc, sources=sources, notice=notice)
     best = next(((p, s) for p, s in hits if p.kind == "manual"), None)
-    if best and best[1] >= MANUAL_THRESHOLD:
+    if best and best[1] >= MANUAL_THRESHOLD and coverage(query, best[0]) >= MIN_COVERAGE:
         return reply(extractive_answer(best[0], style), intent="handbook", sources=best[0].sources,
                      follow_ups=["Which office handles this?", "How do I contact the Student Service HUB?"], notice=notice)
     return reply(FALLBACK, intent="fallback", sources=[],
