@@ -79,6 +79,32 @@ class ChatCompletionsPathTests(unittest.TestCase):
         self.assertIn("Paris", result["answer"])
 
 
+class EmbeddingPacingTests(unittest.TestCase):
+    def test_free_tier_rate_limit_is_waited_out(self):
+        calls = []
+
+        class RateLimited(Exception):
+            status_code = 429
+
+        def fake_embed(texts, timeout=60.0):
+            calls.append(len(texts))
+            if len(calls) == 2:
+                raise RateLimited("429 Quota exceeded ... Please retry in 1.5s.")
+            return [[0.1] for _ in texts]
+        with env(GEMINI_API_KEY="k", CAMPUSCOMPASS_EMBED_PAUSE="0"), \
+                mock.patch.object(retrieval, "_embed", side_effect=fake_embed), \
+                mock.patch.object(retrieval.time, "sleep") as sleep:
+            vectors = retrieval._embed_paced(["t"] * 70)
+        self.assertEqual(len(vectors), 70)
+        self.assertEqual(calls, [30, 30, 30, 10])  # free-tier batches of 30; the rate-limited batch is retried
+        sleep.assert_called_once_with(3.5)
+
+    def test_other_errors_are_not_retried(self):
+        with env(GEMINI_API_KEY="k"), mock.patch.object(retrieval, "_embed", side_effect=ValueError("bad key")):
+            with self.assertRaises(ValueError):
+                retrieval._embed_paced(["t"])
+
+
 class StatusPageTests(unittest.TestCase):
     def test_root_page_shows_rag_status_without_secrets(self):
         import main
