@@ -83,6 +83,8 @@ def status_page() -> str:
         ("Answer mode", "AI + RAG (grounded answers with citations)" if ai else "Source-backed RAG (no AI key, free)"),
         ("AI provider", f"{info['provider']} · {info['model']}" if ai else "None"),
         ("API keys detected", ", ".join(f"{k}: {'yes' if v else 'no'}" for k, v in keys.items())),
+        ("Last AI answer", f"{llm.STATUS['last_seconds']} s at {llm.STATUS['last_ok']}" if llm.STATUS.get("last_ok") else "None yet"),
+        ("Last AI error", f"{llm.STATUS['last_error']} ({llm.STATUS['last_error_at']})" if llm.STATUS.get("last_error") else "None"),
         ("Semantic search (embeddings)", "On" if info["semanticSearch"] else "Off (keyword BM25 search)"),
         ("Curated NYIT articles", info["articles"]),
         ("Office guides", info["officeCards"]),

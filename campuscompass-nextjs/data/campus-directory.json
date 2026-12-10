@@ -823,5 +823,46 @@
         "url": "https://www.nyit.edu/student-life/support/bear-bytes"
       }
     ]
+  },
+  {
+    "id": "dean_of_students",
+    "intent": "student_services",
+    "title": "Dean of Students: student support and complaints",
+    "url": "https://www.nyit.edu/students/classes-schedules-and-transcripts/forms/student-complaints/",
+    "updated": "2026-12-10",
+    "keywords": [
+      "dean of students",
+      "dean",
+      "complaint",
+      "grievance",
+      "resolve a problem",
+      "unfair",
+      "treated badly",
+      "student issue",
+      "enrollment services center",
+      "esc"
+    ],
+    "questions": [
+      "Who is the dean of students?",
+      "How do I file a complaint?",
+      "A staff member treated me unfairly",
+      "Who do I talk to about a problem with an office?"
+    ],
+    "passage": "New York Tech's student complaint policy (Resolve a Problem) says to try an informal resolution first by talking directly with the staff member or administrator involved. The Enrollment Services Center (askesc@nyit.edu) is the first stop for general enrollment and academic problems. The Dean of Students office (DeanofStudents@nyit.edu, New York City and Long Island) handles formal complaints and other student-related issues. A formal grievance is filed within 10 days after informal attempts end, with relevant information and evidence. The Dean of Students or a designee investigates, most investigations finish within 60 days, results come in writing, and the office's decision is final. Retaliation is prohibited. Grade appeals, academic integrity, disability grievances, financial aid and scholarship appeals and Code of Conduct cases have their own processes.",
+    "shortAnswer": "**The Dean of Students office is New York Tech's go-to for student concerns and formal complaints; you can reach it at DeanofStudents@nyit.edu.**",
+    "answer": "**The Dean of Students office is New York Tech's go-to for student concerns and formal complaints; you can reach it at DeanofStudents@nyit.edu.**\n\n**How to resolve a problem**\n- Try talking it through first with the staff member or office involved; that's the university's recommended first step.\n- For general enrollment or academic problems, the Enrollment Services Center (askesc@nyit.edu) is the first stop.\n- If that doesn't fix it, file a formal grievance with the Dean of Students within 10 days, with the details and any evidence.\n- You'll get the outcome in writing; most investigations finish within 60 days, and retaliation is not allowed.\n- Grade appeals, academic integrity, disability, financial aid and conduct cases have their own separate processes.",
+    "followUps": [
+      "How do I appeal a grade?",
+      "How do I get disability accommodations?",
+      "Who handles Title IX?"
+    ],
+    "section": "Campus directory (where to go; confirm hours and contacts on the linked page)",
+    "references": [
+      {
+        "id": "student_complaints",
+        "title": "Resolve a Problem: Student Complaint Policy",
+        "url": "https://www.nyit.edu/students/classes-schedules-and-transcripts/forms/student-complaints/"
+      }
+    ]
   }
 ]
