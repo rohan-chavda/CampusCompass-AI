@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { backendUrl, type BackendHealth } from '@/lib/backend';
+import { backendHeaders, backendUrl, type BackendHealth } from '@/lib/backend';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
@@ -7,7 +7,7 @@ export async function GET() {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 4000);
   try {
-    const upstream = await fetch(backendUrl('health'), { cache: 'no-store', signal: controller.signal });
+    const upstream = await fetch(backendUrl('health'), { headers: backendHeaders(), cache: 'no-store', signal: controller.signal });
     if (!upstream.ok) throw new Error(`backend HTTP ${upstream.status}`);
     const data = await upstream.json() as Partial<BackendHealth>;
     const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : undefined);

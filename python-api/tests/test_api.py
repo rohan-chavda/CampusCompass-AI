@@ -193,3 +193,27 @@ class ReviewBugTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ApiTokenTests(unittest.TestCase):
+    def setUp(self):
+        from fastapi.testclient import TestClient
+        from main import app
+        self.client = TestClient(app)
+
+    def tearDown(self):
+        os.environ.pop("CAMPUSCOMPASS_API_TOKEN", None)
+
+    def test_no_token_configured_means_open(self):
+        os.environ.pop("CAMPUSCOMPASS_API_TOKEN", None)
+        self.assertEqual(self.client.post("/chat", json={"message": "How do I reset my password?"}).status_code, 200)
+
+    def test_token_required_for_chat_only(self):
+        os.environ["CAMPUSCOMPASS_API_TOKEN"] = "s3cret"
+        self.assertEqual(self.client.post("/chat", json={"message": "hi"}).status_code, 401)
+        self.assertEqual(self.client.post("/chat", json={"message": "hi"},
+                                          headers={"X-CampusCompass-Token": "wrong"}).status_code, 401)
+        ok = self.client.post("/chat", json={"message": "How do I reset my password?"},
+                              headers={"X-CampusCompass-Token": "s3cret"})
+        self.assertEqual(ok.status_code, 200)
+        self.assertEqual(self.client.get("/health").status_code, 200)

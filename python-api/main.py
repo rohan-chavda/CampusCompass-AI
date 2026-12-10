@@ -5,6 +5,7 @@ The same engine is importable from Google Colab: ``from campuscompass import eng
 """
 from __future__ import annotations
 
+import hmac
 import os
 from pathlib import Path
 from typing import Literal
@@ -12,8 +13,8 @@ from typing import Literal
 from dotenv import load_dotenv
 from html import escape
 
-from fastapi import FastAPI
-from fastapi.responses import HTMLResponse
+from fastapi import FastAPI, Request
+from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -50,7 +51,23 @@ async def lifespan(_: FastAPI):
 app = FastAPI(title="CampusCompass API", version="5.1.0", lifespan=lifespan)
 _origins = [o.strip() for o in os.getenv("CAMPUSCOMPASS_ALLOWED_ORIGINS", "").split(",") if o.strip()]
 if _origins:
-    app.add_middleware(CORSMiddleware, allow_origins=_origins, allow_methods=["POST", "GET"], allow_headers=["Content-Type"])
+    app.add_middleware(CORSMiddleware, allow_origins=_origins, allow_methods=["POST", "GET"],
+                       allow_headers=["Content-Type", "X-CampusCompass-Token"])
+
+
+@app.middleware("http")
+async def require_token(request: Request, call_next):
+    """When CAMPUSCOMPASS_API_TOKEN is set (public hosting), only callers with the token may use /chat.
+
+    The Next.js site sends it from its server, so strangers cannot use the AI key by calling the API directly.
+    The status page and /health stay open. Unset (local and Colab use) means no check.
+    """
+    token = os.getenv("CAMPUSCOMPASS_API_TOKEN", "").strip()
+    if token and request.url.path.rstrip("/") == "/chat":
+        sent = request.headers.get("x-campuscompass-token", "")
+        if not hmac.compare_digest(sent.encode(), token.encode()):
+            return JSONResponse({"error": "Missing or wrong API token."}, status_code=401)
+    return await call_next(request)
 
 
 @app.get("/health")

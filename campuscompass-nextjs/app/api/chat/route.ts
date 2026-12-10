@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { backendUrl, parseReply } from '@/lib/backend';
+import { backendHeaders, backendUrl, parseReply } from '@/lib/backend';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 const MAX_REQUEST_BYTES = 25000;
@@ -55,11 +55,12 @@ export async function POST(request: NextRequest) {
   const timeout = setTimeout(() => controller.abort(), BACKEND_TIMEOUT_MS);
   try {
     const upstream = await fetch(backendUrl('chat'), {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+      method: 'POST', headers: backendHeaders({ 'Content-Type': 'application/json' }), body: JSON.stringify(body),
       cache: 'no-store', signal: controller.signal,
     });
     if (!upstream.ok) {
       console.error('CampusCompass backend error: HTTP', upstream.status);
+      if (upstream.status === 401) return error('The site and the Python API have different access tokens. Set PYTHON_API_TOKEN on the site to the same value as CAMPUSCOMPASS_API_TOKEN on the API.', 502);
       return error(`The Python API returned an error (HTTP ${upstream.status}). Check the Python terminal for the details.`, 502);
     }
     let data: unknown;
