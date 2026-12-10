@@ -1,0 +1,28 @@
+{
+  "name": "CampusCompass AI (Next.js + Python API)",
+  "image": "mcr.microsoft.com/devcontainers/python:3.13",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "22" }
+  },
+  "secrets": {
+    "GEMINI_API_KEY": {
+      "description": "Optional. A free Google Gemini key turns on AI mode. Leave blank to run in free source-backed mode.",
+      "documentationUrl": "https://aistudio.google.com/apikey"
+    }
+  },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "postStartCommand": "bash .devcontainer/start.sh",
+  "forwardPorts": [3000, 8000],
+  "portsAttributes": {
+    "3000": { "label": "CampusCompass website", "onAutoForward": "openPreview" },
+    "8000": { "label": "Python API status", "onAutoForward": "silent" }
+  },
+  "customizations": {
+    "codespaces": {
+      "openFiles": ["CODESPACES.md"]
+    },
+    "vscode": {
+      "extensions": ["ms-python.python", "ms-toolsai.jupyter", "dbaeumer.vscode-eslint"]
+    }
+  }
+}

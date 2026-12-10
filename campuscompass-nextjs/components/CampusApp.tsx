@@ -21,7 +21,7 @@ const providerName = (p?: string | null) => (p && PROVIDER_NAMES[p]) || 'the AI 
 type KnowledgeStats = { articles?: number; officeCards?: number; manualSections?: number; intents?: number; model?: string | null; provider?: string | null };
 type Filter = 'all' | TopicGroup;
 type DialogName = 'search' | 'knowledge' | 'about' | null;
-type Status = 'checking' | 'knowledge-only' | 'ai-rag' | 'unavailable';
+type Status = 'checking' | 'waking' | 'knowledge-only' | 'ai-rag' | 'unavailable';
 const sourceHome = 'https://www.nyit.edu/students/student-service-hub/';
 const safeSourceUrl = (url: string) => { try { return new URL(url).protocol === 'https:'; } catch { return false; } };
 const isUniversitySource = (url: string) => { try { const host = new URL(url).hostname; return host === 'nyit.edu' || host.endsWith('.nyit.edu'); } catch { return false; } };
@@ -187,7 +187,18 @@ export default function CampusApp() {
 
   useEffect(() => { try { if (localStorage.getItem('campuscompass-theme') === 'dark') setTheme('dark'); } catch { /* optional */ } }, []);
   useEffect(() => { document.body.dataset.theme = theme; document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#101525' : '#11152f'); }, [theme]);
-  useEffect(() => { fetch('/api/health', { cache: 'no-store' }).then(r => r.json()).then(data => { setStatus(data.mode === 'ai-rag' ? 'ai-rag' : data.mode === 'knowledge-only' ? 'knowledge-only' : 'unavailable'); setStats(data); }).catch(() => setStatus('unavailable')); }, []);
+  // A free host puts the Python API to sleep when idle; it takes about a minute to wake, so keep checking for ~2 minutes.
+  useEffect(() => {
+    let cancelled = false; let timer: ReturnType<typeof setTimeout> | undefined;
+    const check = (attempt: number) => fetch('/api/health', { cache: 'no-store' }).then(r => r.json()).catch(() => ({})).then(data => {
+      if (cancelled) return;
+      if (data.mode === 'ai-rag' || data.mode === 'knowledge-only') { setStatus(data.mode); setStats(data); return; }
+      if (attempt >= 15) { setStatus('unavailable'); return; }
+      setStatus('waking'); timer = setTimeout(() => check(attempt + 1), 8000);
+    });
+    check(1);
+    return () => { cancelled = true; if (timer) clearTimeout(timer); };
+  }, []);
   useEffect(() => { scrollBottom(); }, [messages, busy, scrollBottom]);
   useEffect(() => { if (composerRef.current) { composerRef.current.style.height = 'auto'; composerRef.current.style.height = `${Math.min(composerRef.current.scrollHeight,130)}px`; } }, [draft]);
   useEffect(() => {
@@ -241,7 +252,7 @@ export default function CampusApp() {
 
     <main className="main-panel">
       <header className="topbar"><div className="topbar-left"><button className="icon-button mobile-menu" aria-label="Open navigation" aria-expanded={sidebarOpen} type="button" onClick={() => setSidebarOpen(v => !v)}><Icon name="menu"/></button><span className="topbar-breadcrumb">Workspace <span className="separator">/</span> <strong>Student assistant</strong></span></div>
-        <div className="topbar-right"><button className="command-button" type="button" onClick={openSearch}><Icon name="search"/><span>Quick search</span><kbd>Ctrl K</kbd></button><span className="status-badge"><span className="pulse-dot"/><span>{status === 'ai-rag' ? 'AI + RAG ready' : status === 'knowledge-only' ? 'Source-backed mode' : status === 'unavailable' ? 'Server offline' : 'Checking status'}</span></span><button className="icon-button theme-button" type="button" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}><Icon name={theme === 'dark' ? 'sun' : 'moon'}/></button><button className="icon-button about-button" type="button" aria-label="About CampusCompass" onClick={() => openInfo('about')}><Icon name="info"/></button></div>
+        <div className="topbar-right"><button className="command-button" type="button" onClick={openSearch}><Icon name="search"/><span>Quick search</span><kbd>Ctrl K</kbd></button><span className="status-badge"><span className="pulse-dot"/><span>{status === 'ai-rag' ? 'AI + RAG ready' : status === 'knowledge-only' ? 'Source-backed mode' : status === 'unavailable' ? 'Server offline' : status === 'waking' ? 'Waking server (up to 1 min)' : 'Checking status'}</span></span><button className="icon-button theme-button" type="button" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}><Icon name={theme === 'dark' ? 'sun' : 'moon'}/></button><button className="icon-button about-button" type="button" aria-label="About CampusCompass" onClick={() => openInfo('about')}><Icon name="info"/></button></div>
       </header>
       <section className="chat-space" ref={scrollRef} aria-label="Chat conversation" onScroll={updateScrollButton}>
         {messages.length === 0 ? <div className="welcome">

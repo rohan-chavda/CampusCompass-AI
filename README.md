@@ -1,5 +1,8 @@
 # CampusCompass AI
 
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/rohan-chavda/CampusCompass-AI?quickstart=1)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rohan-chavda/CampusCompass-AI/blob/main/notebooks/CampusCompass_Colab.ipynb)
+
 An AI student-services guide for New York Tech (NYIT) students, built for BUSA 730 (Practical AI). It is an independent classroom prototype, not an official NYIT service, and it cannot see any student's records.
 
 | Layer | Folder | Job |
@@ -54,9 +57,14 @@ Routing accuracy without AI (December 4, 2026):
 
 The holdout number before tuning is the honest estimate for brand-new phrasing; the gap is why AI mode adds embeddings and lets the model compose from several sources. Add real classmates' questions to both files over time.
 
+## Try it without installing anything
+
+- **GitHub Codespaces** (button above): opens the code in VS Code in your browser and starts both the website and the Python API automatically. See [CODESPACES.md](CODESPACES.md).
+- **Google Colab** (button above): runs the Python engine in a notebook.
+
 ## Deploying
 
-Deploy the Python API (for example Render, Railway, Fly.io or Vercel's Python runtime) and the Next.js site (Vercel), then set `PYTHON_API_URL` on the site. Before sharing a public URL with an API key attached: set a monthly spend cap in OpenAI, keep the rate limit, and move it to a shared store (for example Upstash) because the in-memory limiter resets per serverless instance.
+Free public deployment: the Next.js site on Vercel and the Python API on Render (`render.yaml`). Step-by-step guide: [DEPLOY.md](DEPLOY.md).
 
 ## Limits to state in the pitch
 

@@ -24,6 +24,13 @@ export function backendUrl(path: string): URL {
   return url;
 }
 
+// Shared secret for a publicly hosted Python API (set the same value as CAMPUSCOMPASS_API_TOKEN there).
+// It is only read on the server, so it never reaches the browser.
+export function backendHeaders(extra: Record<string, string> = {}): Record<string, string> {
+  const token = process.env.PYTHON_API_TOKEN?.trim();
+  return token ? { ...extra, 'X-CampusCompass-Token': token } : extra;
+}
+
 const isString = (v: unknown): v is string => typeof v === 'string';
 
 export function parseReply(value: unknown): ChatReply {

@@ -1,0 +1,21 @@
+# Render Blueprint: the CampusCompass Python API (FastAPI) on Render's free plan.
+# The whole repo is deployed because the engine reads the shared knowledge files in campuscompass-nextjs/.
+# Secrets (GEMINI_API_KEY, CAMPUSCOMPASS_API_TOKEN) are typed into Render's dashboard, never committed.
+services:
+  - type: web
+    name: campuscompass-api
+    runtime: python
+    plan: free
+    region: virginia
+    branch: main
+    buildCommand: pip install -r python-api/requirements.txt
+    startCommand: cd python-api && uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CAMPUSCOMPASS_API_TOKEN
+        generateValue: true
