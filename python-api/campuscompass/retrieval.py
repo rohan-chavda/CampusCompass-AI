@@ -15,6 +15,7 @@ import math
 import os
 import re
 import threading
+import time
 from collections import Counter
 from functools import lru_cache
 from pathlib import Path
@@ -225,6 +226,42 @@ def _embed(texts: list[str], timeout: float = 60.0) -> list[list[float]]:
     return out
 
 
+def _retry_after(err: Exception) -> float | None:
+    """Seconds to wait if ``err`` is a rate limit (HTTP 429), else None."""
+    text = str(err)
+    if getattr(err, "status_code", None) != 429 and "429" not in text and "RateLimit" not in type(err).__name__:
+        return None
+    m = re.search(r"retry in ([\d.]+)\s*s", text, re.I) or re.search(r"retryDelay\W+(\d+)", text)
+    return min(float(m.group(1)) + 2 if m else 30.0, 90.0)
+
+
+def _embed_paced(texts: list[str]) -> list[list[float]]:
+    """Embed the whole corpus within free-tier limits (Gemini free: 100 embedded texts per minute).
+
+    Sends small batches spaced out over time and waits out any 429 before retrying that batch.
+    Runs in the background thread only, so chat requests never wait for it.
+    """
+    from . import llm
+    free_tier = llm.provider() == "gemini"
+    batch = int(os.getenv("CAMPUSCOMPASS_EMBED_BATCH", "30" if free_tier else "96"))
+    pause = float(os.getenv("CAMPUSCOMPASS_EMBED_PAUSE", "20" if free_tier else "0"))
+    out: list[list[float]] = []
+    for i in range(0, len(texts), batch):
+        for attempt in range(5):
+            try:
+                out.extend(_embed(texts[i:i + batch]))
+                break
+            except Exception as err:
+                wait = _retry_after(err)
+                if wait is None or attempt == 4:
+                    raise
+                print(f"[campuscompass] embedding rate limit; waiting {wait:.0f}s ({len(out)}/{len(texts)} done)")
+                time.sleep(wait)
+        if pause and i + batch < len(texts):
+            time.sleep(pause)
+    return out
+
+
 def warm_up_embeddings() -> None:
     """Build the passage embeddings in a background thread so no chat request waits for it."""
     if embeddings_enabled() and _EMBEDDINGS is None:
@@ -259,7 +296,8 @@ def _build_passage_embeddings() -> list[list[float]] | None:
         if cache.exists():
             _EMBEDDINGS = json.loads(cache.read_text(encoding="utf-8"))
         else:
-            _EMBEDDINGS = _embed(texts)
+            print(f"[campuscompass] building semantic index for {len(texts)} passages in the background...")
+            _EMBEDDINGS = _embed_paced(texts)
             _CACHE_DIR.mkdir(exist_ok=True)
             cache.write_text(json.dumps(_EMBEDDINGS), encoding="utf-8")
             print(f"[campuscompass] semantic index ready ({len(_EMBEDDINGS)} passages)")
