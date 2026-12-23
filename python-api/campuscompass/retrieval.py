@@ -20,7 +20,7 @@ from collections import Counter
 from functools import lru_cache
 from pathlib import Path
 
-from .corpus import BY_ID, PASSAGES, Passage
+from .corpus import BY_ID, DOCS, PASSAGES, Passage
 
 STOP = set("""a an and are as at be been by can could do does did for from has have how i if in is it its me my of on or our
 please should so that the their them then there these they this to us was we what when where which who why will with would
@@ -126,19 +126,19 @@ RULES: list[tuple[str, str]] = [
     (r"phishing|suspicious (email|link)|fake login|scam email", "digital_safety"),
     (r"\bstudy (for|tips|better|habits|smarter)|how (do|should|can) i study|exam prep|prepare for (an |my |the )?(exam|test|midterm|final)|cramming", "study_methods"),
     # Campus directory (the review's biggest coverage gaps)
-    (r"counsel(ing|or)|therap(y|ist)|mental health|\banxi|\bdepress|stress(ed)?\b|overwhelm|lonely|burn(ed|t)? ?out|panic attack|grief", "counseling_wellness"),
+    (r"counsel(ing|or)(?! .*(aid|admission))|(friend|roommate|classmate) .*(worried|worry|acting strange|not ok|struggling)|therap(y|ist)|mental health|\banxi|\bdepress|stress(ed)?\b|overwhelm|lonely|burn(ed|t)? ?out|panic attack|grief", "counseling_wellness"),
     (r"accommodation|disabilit|accessibility|extended time|extra time on (exams?|tests?)|\badhd\b|\b504\b", "accessibility_services"),
     (r"title ix|sexual harass|harass|discriminat|stalk", "title_ix"),
     (r"\b(id card|student id|onecard|one card|campus card)\b|\b(lost|lose|replace|stolen|new|get) (my |a )?(student )?id\b", "onecard_id"),
-    (r"campus security|public safety|lost and found|\bstolen\b|theft|report a crime|safety escort|\blost (my |a )?(wallet|phone|keys?|laptop|bag|backpack|airpods|headphones|purse|umbrella)", "campus_security"),
+    (r"campus security|public safety|lost and found|\bstolen\b|theft|\bstole\b|report a crime|safety escort|\blost (my |a )?(wallet|phone|keys?|laptop|bag|backpack|airpods|headphones|purse|umbrella)", "campus_security"),
     (r"immuni[sz]|vaccin|\bmmr\b|meningitis|health form", "health_immunization"),
-    (r"password|\bpwreset\b|locked out|nyit email|email account|wi-?fi|\bduo\b|\bmfa\b|two[- ]factor|\bprint(ing|er)?\b|canvas|\bsoftware\b", "it_support"),
+    (r"help ?desk|password|\bpwreset\b|locked out|nyit email|email account|wi-?fi|\bduo\b|\bmfa\b|two[- ]factor|\bprint(ing|er)?\b|canvas|\bsoftware\b", "it_support"),
     (r"\bhousing\b|\bdorms?\b|residence (hall|life)|roommate|live on campus|move[- ]in", "housing"),
     (r"parking|\bpark\b|commut|shuttle", "parking_id"),
     (r"\bdining\b|meal plan|cafeteria|\bcafe\b|dining hall|(where|what) (can|do|should) i (eat|get food)|\bfood\b.*\bcampus\b|\bcampus\b.*\bfood\b|hungry|bear bytes|flex dollars", "dining"),
-    (r"tutor|learning center|\blibrary\b|librarian|study (room|space)|place to study", "tutoring_library"),
+    (r"tutor|learning center|\blibrary\b|librarian|study (room|space|area)|place to study|where .*\bstudy\b", "tutoring_library"),
     (r"\bclubs?\b|student organi[sz]ation|student government|campusgroups|greek life|make (new )?friends|meet (new )?people|social events?|get involved", "clubs_engagement"),
-    (r"per credit|tuition (rate|cost|price)|how much (is|does|will) (tuition|it cost|nyit cost)|how much does .*\bcost|cost of (a |one )?(semester|year|credit|attendance)|tuition and fees", "tuition_rates"),
+    (r"how (expensive|much money) is|is (nyit|new york tech) (expensive|affordable)|per credit|tuition (rate|cost|price)|how much (is|does|will) (tuition|it cost|nyit cost)|how much does .*\bcost|cost of (a |one )?(semester|year|credit|attendance)|tuition and fees", "tuition_rates"),
     (r"(class|course|credit)\w*.*\b(another|other|a different) (college|school|university)|(another|other) (college|school|university).*\b(class|course|credit)|community college|transfer (credit|a class|a course|courses|my credits)|credits? transfer", "transfer_credit"),
     (r"change (my )?major|switch (my )?major|declare (a |my )?(major|minor)|add a minor|\bminor\b|double major", "major_minor"),
     (r"dean of students|student complaint|file a (formal )?complaint|grievance|resolve a problem|treated (me )?unfairly", "dean_of_students"),
@@ -147,25 +147,25 @@ RULES: list[tuple[str, str]] = [
     # Registration and records
     (r"(class|classes|course|courses|registration|register|enroll\w*).*\b(blocked|block|won.?t let me|can.?t)\b|(blocked|can.?t|unable to) (from )?(register|enroll)", "registration_holds"),
     (r"(add[/ ]drop|withdraw\w*|drop) (deadline|last day)|last day to (add|drop|withdraw)|deadline to (add|drop|withdraw)", "academic_calendar"),
-    (r"wait ?list|wait listed|class is full|course is full|no seats|closed section", "waitlist"),
-    (r"prerequisit|corequisit|consent required|permission required|override|permission to enroll", "prerequisite_permission"),
+    (r"wait ?list|wait listed|(class|course|section)s? (is|are|of .* (is|are)) full|no seats|closed section|full (class|section)", "waitlist"),
+    (r"pre-?req\w*|corequisit|consent required|permission required|override|permission to enroll", "prerequisite_permission"),
     (r"am i enrolled|confirm.*enroll|registered successfully|in my cart|did i register|really got in|(registration|enrollment|classes) .*went through", "enrollment_confirmation"),
     # Money: scholarship/aid vs bill. "aid" only as a whole word.
     (r"(scholarship|grant|award|\baid\b).*\b(not|isnt|hasnt|missing|pending|bill|balance)\b", "scholarship_vs_balance"),
     (r"\bpayer\b|\b(parents?|dad|mom|father|mother|guardian|family|sponsor)\b.*\b(pay|see|access|tuition|bill)", "authorized_payer"),
     (r"payment.*(not|isnt|hasnt|doesnt|isn t) ?(showing|show|posted|post|appear)|payment.*pending|payment.*\bnot\b.*(account|hub|balance)|\bpaid\b.*\b(still|yet|balance|hold)\b|already paid|payment receipt|verify.*payment", "payment_confirmation"),
     (r"\brefund|credit balance|overpayment|money back", "refunds"),
-    (r"degree audit|degree requirements|missing capstone|program requirement|missing course.*graduat", "degree_audit"),
+    (r"degree audit|(class|course)\w* .*\b(i have left|left to take|still need|do i still)|degree requirements|missing capstone|program requirement|missing course.*graduat", "degree_audit"),
     (r"commencement.*graduat|graduat.*commencement|degree conferral|degree conferred|walk at graduation", "graduation_vs_commencement"),
     (r"diploma|proof of degree|cediploma", "diploma_delivery"),
-    (r"appeal.*\bgrade|grade appeal|incorrect grade|wrong grade|disagree.*grade|grade (is )?wrong", "grade_appeal"),
+    (r"appeal.*\bgrade|grade appeal|incorrect grade|wrong grade|disagree.*grade|(fight|dispute|challenge|contest|unfair).*\bgrade|grade.*unfair|grade (is )?wrong", "grade_appeal"),
     (r"grade.*(not posted|hasn.?t (been )?posted|missing)|missing (final )?grade|professor.*(hasn.?t|didn.?t) post", "grades"),
-    (r"enrollment verification|letter .*\benrolled|enrollment letter|verify enrollment|proof of enrollment|proof i am a student|degree verification", "enrollment_verification"),
+    (r"enrollment verification|letter .*\benrolled|enrollment letter|(letter|proof|document) .*\b(im|i am|that i|being) .*\bstudent|verify enrollment|proof of enrollment|proof i am a student|degree verification", "enrollment_verification"),
     (r"travel signature|travel endorsement|re-?entry|international travel|travel documents", "travel_documents"),
-    (r"career (office|center|services|success)|experiential education|resume review|mock interview|find (an )?internship|internship search|(get|land|find|apply for|apply to|looking for|search for) (an |a |my )?(internship|co-?op|job)|internships? (for|as) (an? )?(mba|grad|graduate|undergrad)", "career_services"),
+    (r"career (office|center|services|success)|experiential education|resume review|mock interview|(find|finding|get|getting) (an |a )?internships?|internship search|(get|land|find|apply for|apply to|looking for|search for) (an |a |my )?(internship|co-?op|job)|jobs? after graduat|internships? (for|as) (an? )?(mba|grad|graduate|undergrad)", "career_services"),
     (r"\bresume\b|curriculum vitae|\bcv\b|cover letter", "resume"),
     (r"(job|internship)? ?interview|star method|behavioral questions?", "interviews"),
-    (r"networking|career fair|linkedin", "networking"),
+    (r"networking|alumni (network|mentor|event)|(connect|network|talk) with alumni|career fair|linkedin", "networking"),
     (r"which office|who.*contact|registrar vs bursar|who handles|escalat|contact (the )?(registrar|bursar|financial aid)|(registrar|bursar)\S* (office|email|phone)", "service_triage"),
     (r"\bopt\b|optional practical training", "opt"),
     (r"\bcpt\b|curricular practical training", "cpt"),
@@ -176,10 +176,10 @@ RULES: list[tuple[str, str]] = [
     (r"payment plan|installment|pay monthly|monthly payment|split tuition|illumia|transact", "payment_plan"),
     (r"\bhold\b", "registration_holds"),
     (r"\bswap\b|add[/ ]drop|drop (a |the |my )?(class|course)|withdraw|change my schedule|switch (class|course)", "schedule_changes"),
-    (r"\bi-?20\b|\boie\b|\bdso\b|international (student|office)|\bf-?1\b", "international_support"),
+    (r"\bi-?20\b|\boie\b|\bdso\b|international (student|office)|\bvisas?\b|\bf-?1\b", "international_support"),
     (r"transcript", "transcripts"),
     (r"\bgrades?\b|\bgpa\b", "grades"),
-    (r"e-?bill|tuition bill|billing statement|invoice|view.*balance|see.*balance", "billing"),
+    (r"e-?bill|tuition bill|billing statement|invoice|(see|find|view|check|read|understand) (my |the )?(tuition )?bill|view.*balance|see.*balance", "billing"),
     (r"how (do|can) i pay (my |the )?(tuition|bill|balance|fees?|nyit|new york tech|for (my )?(classes|courses|tuition|school|semester|credits?))|how (do|can) i pay$|pay (my )?tuition|payment method|credit card payment|pay (by|with) (a )?credit card|echeck|flywire|transfermate|make a payment", "payments"),
     (r"financial aid|scholarship|\bfafsa\b|\bgrants?\b|\bawards?\b|\baid\b", "financial_aid"),
     (r"advis[oe]r|advising|\bengage\b", "advising"),
@@ -189,11 +189,29 @@ RULES: list[tuple[str, str]] = [
     (r"student service hub|student portal|my tasks", "hub"),
     (r"\bbursar\b|\bregistrar\b|student services?", "contact_hub"),
 ]
-_COMPILED = [(re.compile(p), aid) for p, aid in RULES]
+# Official-page guides carry their own narrow patterns in ``data/nyit-guides.json`` ("routes"), so
+# adding a guide does not need a code change. They are more specific than RULES and are tried first.
+GUIDE_ROUTES: list[tuple[str, str]] = [(p, doc["id"]) for doc in DOCS for p in doc.get("routes", [])]
+_COMPILED = [(re.compile(p), aid) for p, aid in GUIDE_ROUTES + RULES]
+
+
+# A question that matches a listed one word for word always gets that guide. Guides written from official
+# pages win over older articles that list the same question.
+_QUESTIONS: dict[str, str] = {}
+for _doc in sorted(DOCS, key=lambda d: "routes" not in d):
+    for _q in _doc.get("questions", []):
+        _QUESTIONS.setdefault(normalize(_q).strip(" ."), _doc["id"])
+
+
+def exact_question(message: str) -> str | None:
+    return _QUESTIONS.get(normalize(message).strip(" ."))
 
 
 def route_rule(message: str) -> str | None:
-    q = normalize(message)
+    exact = exact_question(message)
+    if exact:
+        return exact
+    q = normalize(message).strip(" .")
     for pattern, article_id in _COMPILED:
         if pattern.search(q) and article_id in BY_ID:
             return article_id

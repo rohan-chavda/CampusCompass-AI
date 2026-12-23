@@ -21,7 +21,7 @@ from typing import Any
 
 from . import general, llm
 from .corpus import BY_ID, PASSAGE_BY_ID, Passage, sources_for
-from .retrieval import coverage, normalize, route_rule, search, tokenize
+from .retrieval import coverage, exact_question, normalize, route_rule, search, tokenize
 from .safety import PRIVATE_REPLY, boundary, crisis_response, private_data
 
 INTENT_LABELS = {
@@ -269,7 +269,9 @@ def empathy(message: str) -> str:
 
 
 def local_answer(message: str, doc: dict, related: list[dict], style: str) -> str:
-    return empathy(message) + _local_answer(message, doc, related, style)
+    text = _local_answer(message, doc, related, style)
+    warm = re.match(r"\*\*(I'm (sorry|glad)|One F is hard|You're not alone|Lost your)", text)  # the guide already opens kindly
+    return text if warm else empathy(message) + text
 
 
 def _local_answer(message: str, doc: dict, related: list[dict], style: str) -> str:
@@ -277,10 +279,9 @@ def _local_answer(message: str, doc: dict, related: list[dict], style: str) -> s
     if doc["id"] in ("scholarship_vs_balance", "financial_aid_disclosure", "financial_aid") and \
             any(r["id"] == "financial_hold" for r in related):
         aid, hold = BY_ID["scholarship_vs_balance"], BY_ID["financial_hold"]
-        return ("**When aid is missing and registration is blocked, treat it as a two-part workflow, not one mystery error.** "
-                "A missing scholarship doesn't prove what caused a hold, so check both.\n\n"
-                "**1. Check the scholarship or aid posting**\n" + formatted(aid, style) +
-                "\n\n**2. Check the actual hold**\n" + formatted(hold, style) +
+        return ("**These are probably two separate things, so check both: the missing scholarship and the hold.**\n\n"
+                "**1. The scholarship**\n\n" + formatted(aid, style) +
+                "\n\n**2. The hold**\n\n" + formatted(hold, style) +
                 "\n\n**Privacy:** I can't see your student ledger. Don't share student IDs, account screenshots or payment credentials here.")
     if doc["id"] == "payment_confirmation" and re.search(r"\bhold\b", q):
         return formatted(doc, style) + ("\n\n**If your payment has posted but the hold is still there,** ask the Bursar to "
@@ -309,18 +310,24 @@ def extractive_answer(passage: Passage, style: str) -> str:
 
 FALLBACK = ("**I don't have verified NYIT information on that yet, so I won't guess.**\n\n"
             "**Where to get a reliable answer**\n"
-            "- The **Student Service HUB** lists every student-services office and your own tasks and holds.\n"
-            "- Not sure which office? The HUB's **Offices** page explains who handles what (Registrar, Bursar, Financial Aid, Advising, OIE).\n"
-            "- Your **academic advisor** is a good first stop for anything academic.\n\n"
+            "- **Enrollment Services Center**, the best first stop for registration, records and billing: askesc@nyit.edu or 516.686.7878.\n"
+            "- **Academic Advising**, for courses and degree plans: advising@nyit.edu.\n"
+            "- **Dean of Students**, for anything else affecting student life: deanofstudents@nyit.edu or 516.686.7635.\n\n"
             "I can help with registration, holds, tuition and aid, advising, graduation, international students, transcripts, "
             "housing, IT and passwords, ID cards, dining, counseling and accessibility, campus safety, study skills and careers, "
             "plus common general-knowledge questions (AI and data, business, science, math, history, geography, college life).")
 GENERAL_FALLBACK = ("**That's outside what I have verified notes on, so I won't guess.**\n\n"
-                    "I'm running in source-backed mode, which answers from CampusCompass's curated NYIT guides and its "
+                    "Right now I answer from CampusCompass's reviewed NYIT guides and its "
                     "general-knowledge notes (college life, living in New York, AI and data, business, science, math, history, "
-                    "geography and writing). Open-ended general questions are answered when AI mode is switched on "
-                    "(a free Gemini API key in python-api/.env; see .env.example).\n\n"
+                    "geography and writing). Open-ended general questions need AI mode, which is off right now.\n\n"
                     "Try rephrasing, or ask me about registration, tuition, financial aid, advising, graduation, ID cards, housing or careers.")
+
+
+def nearest_questions(hits: list, default: list[str]) -> list[str]:
+    """Turn the closest guides into tappable questions, so an unanswered question is never a dead end."""
+    near = [BY_ID[p.article_id]["questions"][0] for p, score in hits
+            if p.article_id and score >= 0.4 and BY_ID[p.article_id].get("questions")]
+    return list(dict.fromkeys(near[:2] + default))[:3]
 
 
 def _general_sources(fact: "general.Fact | None", notes: list[Passage], text: str = "") -> list[dict]:
@@ -365,7 +372,7 @@ def general_answer(message: str, history: list, style: str, hits: list, today: d
                      follow_ups=["What can you help me with?", "How do I register for classes?"])
     text = FALLBACK if general.looks_nyit_specific(message) or ai else GENERAL_FALLBACK
     return reply(text, intent="fallback", sources=[],
-                 follow_ups=["Which office handles my question?", "What can you help me with?"], notice=notice)
+                 follow_ups=nearest_questions(hits, ["Which office handles my question?", "What can you help me with?"]), notice=notice)
 
 
 def answer(message: str, history: list | None = None, style: str = "detailed", today: dt.date | None = None,
@@ -404,7 +411,7 @@ def answer(message: str, history: list | None = None, style: str = "detailed", t
     nyit_score = confidence if doc else max((s for p, s in hits if p.kind == "manual"), default=0.0)
     # A word-for-word match on a curated general question ("how is gpa calculated") also beats a routing rule.
     clearly_general = (fact_score >= GENERAL_OVERRIDE and fact_score > nyit_score + 0.05 and (not doc or confidence < 1.0)
-                       or fact_score >= general.EXACT) and not general.looks_nyit_specific(message)
+                       or fact_score >= general.EXACT and not exact_question(message)) and not general.looks_nyit_specific(message)
     weak_nyit = not doc and nyit_score < MANUAL_THRESHOLD and not general.looks_nyit_specific(message)
     if clearly_general or weak_nyit:
         return general_answer(message, history, style, hits, today, ai=ai)
@@ -449,4 +456,4 @@ def answer(message: str, history: list | None = None, style: str = "detailed", t
         return reply(extractive_answer(best[0], style), intent="handbook", sources=best[0].sources,
                      follow_ups=["Which office handles this?", "How do I contact the Student Service HUB?"], notice=notice)
     return reply(FALLBACK, intent="fallback", sources=[],
-                 follow_ups=["Which office handles my question?", "How do I find my academic advisor?"], notice=notice)
+                 follow_ups=nearest_questions(hits, ["Which office handles my question?", "How do I find my academic advisor?"]), notice=notice)

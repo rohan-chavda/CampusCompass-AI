@@ -2,7 +2,8 @@
 
 Three kinds of evidence are indexed together:
 
-* ``article``   curated answers in ``data/knowledge.json`` and ``data/student-guides.json``
+* ``article``   curated answers in ``data/knowledge.json``, ``data/student-guides.json``
+                and ``data/nyit-guides.json`` (written from official NYIT pages)
 * ``directory`` "where to go" office cards in ``data/campus-directory.json``
 * ``manual``    sections of the seven RAG handbooks in ``rag-documents/*.txt``,
                 chunked by their ``## `` headings and read at startup
@@ -22,7 +23,7 @@ REPO = Path(__file__).resolve().parents[2]
 SHARED = Path(os.getenv("CAMPUSCOMPASS_DATA_ROOT", REPO / "campuscompass-nextjs"))
 DATA = SHARED / "data"
 MANUALS = SHARED / "rag-documents"
-ARTICLE_FILES = ("knowledge.json", "student-guides.json")
+ARTICLE_FILES = ("knowledge.json", "student-guides.json", "nyit-guides.json")
 DIRECTORY_FILE = "campus-directory.json"
 
 

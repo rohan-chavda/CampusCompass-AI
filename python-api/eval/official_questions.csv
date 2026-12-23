@@ -1,0 +1,278 @@
+question,expected
+how much is a semester if im undergrad full time,tuition_undergraduate
+whats the cost of the ms in cybersecurity,tuition_graduate
+how much per credit for masters,tuition_graduate
+when is my tuition due for spring,tuition_due_dates
+i missed the payment deadline what happens,special_fees
+can my dad pay my tuition,authorized_payer
+do they charge extra for credit cards,payment_methods
+can i pay in installments,payment_plan
+last day to join the payment plan for spring,payment_plan
+where do i get my 1098t,tax_form_1098t
+i dropped a class do i get my money back,drop_refund_policy
+if i withdraw in week 3 how much do i owe,drop_refund_policy
+what is the tuition insurance thing on my bill,tuition_insurance
+fafsa school code,fafsa_tap
+when is fafsa due for next year,fafsa_tap
+how do i keep my scholarship,sap
+im about to lose my financial aid,sap
+how much loan can i take as a grad student,student_loans
+are there scholarships for international grad students,scholarships_graduate
+i want to be a TA,graduate_assistantship
+on campus jobs for international students,f1_work
+how many hours can i work per week on campus,student_jobs
+i cant pay my tuition this semester,financial_hardship
+im broke and cant buy groceries,food_pantry
+where can i get free food on campus,food_pantry
+is there a food pantry,food_pantry
+is the food pantry open during break,food_pantry
+when does spring semester start,spring_2027_start
+when is spring break 2027,breaks_holidays
+do we have class on presidents day,breaks_holidays
+is campus open on christmas eve,office_hours
+what time does the bursar close,office_hours
+are offices open between christmas and new years,office_hours
+when is graduation ceremony,commencement_2027
+deadline to apply for may 2027 graduation,graduation_deadline
+what gpa do i need for magna cum laude,graduation_requirements
+how do i know what classes i have left,degree_audit
+i lost my diploma,duplicate_diploma
+how long does it take to get my diploma,diploma_delivery
+how do i calculate gpa at nyit,grading_scale
+what is a b plus worth,grading_scale
+how to get on the dean's list,deans_list
+my gpa is below 2.0 what happens,academic_notice
+im on academic probation,academic_policies
+i got an F in accounting,fail_class
+can i retake a class i failed,repeat_course
+professor gave me an incomplete when is it due,incomplete_deadlines
+how do i fight a grade i think is unfair,grade_appeal
+order official transcript cost,transcripts
+can i use chatgpt to write my essay,academic_integrity
+got accused of plagiarism,academic_integrity
+can my mom see my grades,ferpa
+i want to change my name in the system,preferred_name
+i moved how do i update my address,preferred_name
+i have the flu and will miss an exam,attendance_religious
+i need to miss class for diwali,attendance_religious
+my professor is being unfair,complaints
+can i smoke on campus,conduct
+is weed allowed in dorms,conduct
+report hazing,conduct
+where is the manhattan campus,campus_locations
+nyit phone number,campus_locations
+does nyit have a nursing program,academic_schools
+what majors do you have,academic_schools
+do you offer a phd in computer science,academic_schools
+is nyit accredited,about_nyit
+can i do bachelors and masters together,combined_degrees
+how do i declare a minor in business,declare_minor
+i want to switch my major to computer science,major_minor
+what are the gen ed requirements,gen_ed
+can i talk to an advisor today,advising_help_desk
+i dont know who my advisor is,advising
+how many credits is full time for grad students,credit_load
+can i take 21 credits,credit_load
+how do i withdraw from biology,schedule_changes
+does a W look bad on my transcript,withdraw_course
+i want to drop out,withdraw_all
+i want to take next semester off,academic_policies
+how do i return after a year away,readmission
+do you accept clep credits,prior_learning
+can i take a summer class at nassau community college,transfer_credit
+when does summer session start,summer_courses
+winter classes in january,intersession
+what does hybrid class mean,course_modes
+do i have to take a math placement test,math_placement
+i just got accepted what do i do next,new_student_steps
+how do i apply to nyit,apply_undergrad
+do i need sat scores,apply_undergrad
+do i need the gre for data science,apply_graduate
+can i defer my admission to fall,apply_graduate
+minimum ielts score,international_admission
+how much bank balance for i20,international_admission
+how many online classes can i take on f1,f1_enrollment
+can i drop a class on f1 visa,f1_enrollment
+i want to go home to india in january what do i need,travel_signature
+my i20 is about to expire,i20_extension
+when can i apply for opt,cpt_opt_timing
+how long can i be unemployed on opt,cpt_opt_timing
+what is cpt,cpt
+where is the international office,contact_oie
+do f1 students have to file taxes,international_taxes
+how do i get an ssn,f1_work
+i use the gi bill,veterans
+what is heop,heop
+how do i join honors college,honors_college
+where is the library in manhattan,library_info
+what time does the library close,tutoring_library
+can i borrow a laptop,library_info
+can i 3d print something,library_info
+i need help with calculus,tutoring_contacts
+can someone proofread my essay,writing
+is there a gym,fitness_recreation
+when does the gym reopen,fitness_recreation
+shuttle from hicksville times,commute_long_island
+how do i get to old westbury from the city,commute_long_island
+which train goes to the manhattan campus,commute_nyc
+where do i park in long island,parking_id
+how do i get a parking permit,parking_id
+i got a parking ticket,parking_id
+is school closed tomorrow because of snow,weather_closing
+free microsoft office for students,software_laptop
+what laptop should i buy for architecture,software_laptop
+is a chromebook ok,software_laptop
+why am i being charged for health insurance,health_insurance
+waive health insurance deadline,health_insurance
+what vaccines do i need,health_immunization
+is there a doctor on campus,medical_care
+how much is a dorm in manhattan,housing
+can i have a guest stay over in the dorm,housing
+where can i eat on long island campus,dining
+what time does the metro cafe close,dining
+i lost my onecard,onecard_id
+how much is a replacement id,onecard_id
+forgot my password,it_support
+wifi not working,it_support
+i cant log into canvas,it_support
+new phone and i cant do the okta login,it_support
+feeling really anxious about exams,counseling_wellness
+i need someone to talk to,counseling_wellness
+i need extra time on tests,accessibility_services
+someone is harassing me in class,title_ix
+i lost my backpack,campus_security
+i need a safety escort,campus_security
+help me find an internship,career_services
+where can i get a free suit for interviews,tech_threads
+someone to review my resume,resume
+clubs for gamers,clubs_engagement
+how do i start a club,clubs_engagement
+any events coming up,campus_events
+who is the title ix coordinator,title_ix
+who do i email about my bill,billing
+registrar email,contact_registrar
+financial aid office phone number,contact_financial_aid
+dean of students office location,dean_of_students
+how do i buy textbooks,book_advance
+is there an ai policy at nyit,ai_policy
+what is ursa,ai_assistants
+can i get undergraduate research experience,research_opportunities
+how do i find a mentor,new_to_college_support
+yo how do i sign up for classes,registration
+it says i have a hold,registration_holds
+hey whats the deal with housing prices next semester,housing
+tuition for international undergrads,tuition_undergraduate
+do part time students pay the college fee,tuition_undergraduate
+where do i send a check for tuition,payment_methods
+my refund hasnt come yet,bankmobile_refund
+can i use my 529,payment_methods
+what happens if my check bounces,special_fees
+scholarships for transfer students,scholarships_undergrad
+my dad is a cop is there a scholarship for that,scholarships_undergrad
+does nyit give merit aid,financial_aid
+can i get work study,student_jobs
+subsidized vs unsubsidized,student_loans
+when are finals for spring,spring_2027_start
+when does cycle d start,cycle_dates
+is there school on march 26,breaks_holidays
+where is commencement,commencement_2027
+do i have to apply to graduate,graduation
+does nyit have latin honors,graduation_requirements
+when do grades come out,grades
+how do i send my transcript to another school,transcripts
+i need a letter saying im a student for my bank,enrollment_verification
+the class i want is full,waitlist
+im missing a prereq,prerequisite_permission
+can i drop a class online,schedule_changes
+deadline to withdraw from a class,withdraw_course
+i failed my midterm,fail_class
+can i take a class pass fail,academic_policies
+how do i report my roommate,housing
+my roommate is loud,housing
+whats the wifi password,it_support
+how do i get adobe,software_laptop
+where can i print,it_support
+do you have study rooms,tutoring_library
+who can help me with my resume,resume
+does nyit help with jobs after graduation,career_services
+is my cpt allowed part time,cpt
+can i work at starbucks on f1,f1_work
+i lost my i-20,i20_extension
+my visa expired can i stay,international_support
+how long is a travel signature good for,travel_signature
+international student health insurance,health_insurance
+can i bring my dog to the dorm,housing
+do i get a meal plan with the dorm,housing
+is there a bus from the train station to campus,commute_long_island
+closest subway to campus,commute_nyc
+how do i pay a parking ticket,parking_id
+lost and found,campus_security
+who do i call if i feel unsafe walking at night,title_ix
+i have adhd,accessibility_services
+is counseling free,counseling_wellness
+my friend is acting strange and i am worried,counseling_wellness
+how do i join student government,clubs_engagement
+are there fraternities,clubs_engagement
+basketball court hours,fitness_recreation
+does nyit have a football team,fitness_recreation
+what master programs do you have in ai,academic_schools
+does nyit have campus in canada,campus_locations
+how big is nyit,about_nyit
+can i visit campus,visit_campus
+when is the application deadline,apply_graduate
+how do i check my application,apply_graduate
+can i transfer my credits from qcc,transfer_credit
+how do i change my schedule,schedule_changes
+whos my financial aid counselor,contact_financial_aid
+nyit help desk number,it_support
+vaccine exemption,health_immunization
+how do i contact the library,library_info
+what is engage,advising
+what is handshake,career_services
+where is schure hall,buildings
+what are bursar office hours,office_hours
+is the registrar open on monday january 4,office_hours
+how expensive is nyit,tuition_rates
+do i get charged more than 18 credits,credit_load
+how do i see my bill,billing
+can i get an extension on my tuition payment,financial_hardship
+i need to pay from china,payment_methods
+do veterans get free tuition,veterans
+what documents do i need for fafsa,financial_aid
+parent plus loan limit,student_loans
+does dropping a class affect my aid,financial_aid
+when will my financial aid be disbursed,financial_aid
+how do i accept my scholarship,financial_aid
+minimum gpa for scholarship,scholarships_undergrad
+whats the last day to drop a class for spring,academic_calendar
+is there class the day before thanksgiving,breaks_holidays
+when does fall 2027 start,academic_calendar
+what is an audit course,audit_course
+how many times can i repeat a class,repeat_course
+what is a cycle b class,cycle_dates
+can i finish my degree online,online_programs
+how do i find my student id number,onecard_id
+where do i pick up my id card,onecard_id
+where do i take my id photo,onecard_id
+is there a nurse,medical_care
+i think i have covid,medical_care
+how do i report sexual harassment,title_ix
+someone stole my laptop,campus_security
+can i park overnight,parking_id
+is the shuttle running over winter break,commute_long_island
+how long is the train from penn to campus,commute_nyc
+where do i get an advisor signature,advising
+how do i access canvas,it_support
+can alumni use the library,tutoring_library
+do i get free linkedin learning,software_laptop
+when is career fair,networking
+how do i connect with alumni,networking
+does nyit help with visas,international_support
+what is sevis,i20_extension
+can i do cpt in my first semester,cpt
+what happens to my status if i fail a class,fail_class
+how do i cancel my housing,housing
+is 525 lexington a dorm,housing
+meal plan cost,dining
+tell me about the honors program,honors_college
+how do i get involved,clubs_engagement

@@ -10,7 +10,7 @@ An AI student-services guide for New York Tech (NYIT) students, built for BUSA 7
 | **Next.js** (UX/UI) | `campuscompass-nextjs/` | Chat interface, topic cards, sources panel, answer depth. Proxies `/api/chat` to Python. |
 | **Python / FastAPI** (AI) | `python-api/` | The only answer engine: safety, routing, hybrid retrieval, grounded LLM, evaluation. |
 | **Google Colab** (team) | `notebooks/CampusCompass_Colab.ipynb` | Runs the same engine for testing, evaluation and experiments. |
-| **Knowledge base** | `campuscompass-nextjs/data/`, `rag-documents/` | 47 curated articles, 18 "where to go" office guides, 7 handbooks (36 sections), 194 general-knowledge notes. |
+| **Knowledge base** | `campuscompass-nextjs/data/`, `rag-documents/` | 139 curated articles (92 of them in `nyit-guides.json`, written from official nyit.edu, policy and catalog pages), 19 "where to go" office cards, 7 handbooks (36 sections), 194 general-knowledge notes. |
 
 ## How a question is answered
 
@@ -69,5 +69,6 @@ Free public deployment: the Next.js site on Vercel and the Python API on Render 
 ## Limits to state in the pitch
 
 - University information is a reviewed snapshot (December 2026), not a live feed; the model is told today's date and asked to flag passed dates.
-- Office guides point to the right NYIT page but deliberately omit phone numbers and hours that could not be verified.
+- Guides are written in our own words from official NYIT pages, each with its source link and review date. They are not page dumps, and nothing is fetched live. Phone numbers, fees and dates should be re-checked each term.
+- To add a topic, edit `campuscompass-nextjs/data/nyit-guides.json` (each guide lists its own questions and optional `routes`). Dates and the closure notice on the home page live in `data/campus-dates.json`.
 - FERPA: the bot uses only public procedures and never connects to Student Service HUB data. Showing grades, holds or balances would need NYIT SSO, a vendor data agreement, audit logging and a records-office review.

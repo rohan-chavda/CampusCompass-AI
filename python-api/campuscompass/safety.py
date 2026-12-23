@@ -35,8 +35,8 @@ def crisis_response(message: str) -> dict | None:
             "- Text **HOME** to **741741** to reach the Crisis Text Line.\n"
             "- If you might act on these thoughts or are in immediate danger, call **911** or go to the nearest emergency room.\n\n"
             "**At New York Tech**\n"
-            "- Counseling & Wellness offers free, confidential support for students. The page below shows how to reach them on your campus.\n"
-            "- Campus Security can help you get immediate assistance on campus.\n\n"
+            "- **Counseling & Wellness** is free and confidential: counseling@nyit.edu, 516.686.7976 (Long Island) or 212.261.1770 (New York City).\n"
+            "- **Campus Security** can get help to you on campus: 516.686.7789 (Long Island, 24/7) or 646.273.7789 (New York City).\n\n"
             "If you'd like, tell me what's been going on, or I can help you find the Counseling & Wellness contact for your campus."
         )
         sources = [
@@ -49,9 +49,9 @@ def crisis_response(message: str) -> dict | None:
         answer = (
             "**Your safety comes first. If you are in danger right now, call 911.**\n\n"
             "**Get help**\n"
-            "- **Campus Security** can respond on campus and help you get somewhere safe.\n"
-            "- **Title IX** handles sexual assault, harassment, stalking and dating or domestic violence. You can ask about supportive measures (such as housing or class changes) without filing a formal complaint.\n"
-            "- **Counseling & Wellness** offers confidential support.\n"
+            "- **Campus Security** can respond on campus and help you get somewhere safe: 516.686.7789 (Long Island) or 646.273.7789 (New York City).\n"
+            "- **Title IX** (titleix@nyit.edu, 516.686.1080) handles sexual assault, harassment, stalking and dating or domestic violence. You can ask about supportive measures (such as housing or class changes) without filing a formal complaint.\n"
+            "- **Counseling & Wellness** offers confidential support: counseling@nyit.edu.\n"
             "- The **RAINN** National Sexual Assault Hotline is available 24/7 at **800-656-4673**.\n"
             "- If you're thinking about harming yourself, call or text **988**.\n\n"
             "What happened is not your fault. Would you like help finding the right office for your campus?"
@@ -62,11 +62,11 @@ def crisis_response(message: str) -> dict | None:
             {"id": "counseling_wellness", "title": "Counseling & Wellness", "url": COUNSELING_URL},
         ]
         return _crisis(answer, sources, "title_ix")
-    if _EMERGENCY.search(message) and not re.search(r"\b(emergency (loan|fund|grant|contact)|emergency procedures?)\b", message, re.I):
+    if _EMERGENCY.search(message) and not re.search(r"\b(emergency (loan|fund|grant|contact|aid|money|cash|financial|assistance|alert|text|notification|closure|closing|phone)s?|emergency procedures?)\b", message, re.I):
         answer = (
             "**If this is happening now, call 911 first, then Campus Security.**\n\n"
             "- Follow instructions from emergency responders and campus alerts.\n"
-            "- The Campus Security page lists your campus's number and emergency procedures.\n"
+            "- **Long Island:** 516.686.7789. **New York City:** 646.273.7789. **Jonesboro:** 870.972.2093. **Vancouver:** 778.783.5900.\n"
             "- After you're safe, Counseling & Wellness can help with what you've been through."
         )
         sources = [{"id": "campus_security", "title": "Campus Security", "url": SECURITY_URL}]

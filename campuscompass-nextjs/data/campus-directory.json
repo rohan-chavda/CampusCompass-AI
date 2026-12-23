@@ -4,7 +4,7 @@
     "intent": "student_services",
     "title": "Counseling & Wellness: mental health support",
     "url": "https://www.nyit.edu/student-life/counseling-and-wellness/",
-    "updated": "2026-12-04",
+    "updated": "2026-12-23",
     "keywords": [
       "counseling",
       "counselor",
@@ -29,14 +29,14 @@
       "Where can I talk to a counselor?",
       "I'm really stressed and overwhelmed"
     ],
-    "passage": "New York Tech's Counseling and Wellness Services offers confidential support for students dealing with stress, anxiety, low mood, relationships, adjustment and other personal concerns. Services for enrolled students are generally free and confidential. The office's page lists how to request an appointment on each campus and links to community mental health resources for after-hours or off-campus care. CampusCompass cannot provide counseling or clinical advice; it can only point students to the right people.",
-    "shortAnswer": "**New York Tech's Counseling and Wellness Services offers confidential support for students dealing with stress, anxiety, low mood, relationships, adjustment and other personal concerns.**",
-    "answer": "**New York Tech's Counseling and Wellness Services offers confidential support for students dealing with stress, anxiety, low mood, relationships, adjustment and other personal concerns.**\n\n**How to get help**\n- Open the Counseling & Wellness page and choose your campus to see how to request an appointment.\n- If you are not sure counseling is for you, you can still reach out; a first conversation helps decide next steps.\n- For after-hours or off-campus support, see the Community Mental Health Resources page.\n- If you are in crisis or thinking about harming yourself, call or text 988 (Suicide & Crisis Lifeline) or call 911 now.",
+    "passage": "I'm glad you asked. Counseling at New York Tech is free and confidential for enrolled students. How to reach a counselor; Email: counseling@nyit.edu; Long Island: Student Activity Center, 3rd floor, 516.686.7976; New York City: 33 W. 60th Street, room 308, 212.261.1770; You don't need a diagnosis or a crisis. A first conversation is enough. Need to talk right now? Call or text 988 any time, day or night. If someone is in immediate danger, call 911, then Campus Security (Long Island 516.686.7789, New York City 646.273.7789).",
+    "shortAnswer": "**I'm glad you asked. Counseling at New York Tech is free and confidential for enrolled students.**",
+    "answer": "**I'm glad you asked. Counseling at New York Tech is free and confidential for enrolled students.**\n\n**How to reach a counselor**\n- **Email:** counseling@nyit.edu\n- **Long Island:** Student Activity Center, 3rd floor, 516.686.7976\n- **New York City:** 33 W. 60th Street, room 308, 212.261.1770\n- You don't need a diagnosis or a crisis. A first conversation is enough.\n\n**Need to talk right now?** Call or text **988** any time, day or night. If someone is in immediate danger, call 911, then Campus Security (Long Island 516.686.7789, New York City 646.273.7789).",
     "followUps": [
       "Where can I find disability accommodations?",
       "How do I contact Campus Security?"
     ],
-    "section": "Campus directory (where to go; confirm hours and contacts on the linked page)",
+    "section": "Curated from official New York Tech pages; confirm time-sensitive details on the linked page",
     "references": [
       {
         "id": "counseling_wellness",
@@ -55,7 +55,7 @@
     "intent": "student_services",
     "title": "Accessibility Services: disability accommodations",
     "url": "https://www.nyit.edu/student-life/counseling-and-wellness/accessibility-services/",
-    "updated": "2026-12-04",
+    "updated": "2026-12-23",
     "keywords": [
       "accessibility",
       "disability",
@@ -73,21 +73,21 @@
       "How do I get disability accommodations?",
       "Can I get extra time on exams?"
     ],
-    "passage": "Accessibility Services, part of Counseling and Wellness, works with students who have documented disabilities to arrange reasonable academic and housing accommodations such as testing adjustments. Students start by registering with the office and providing documentation; accommodations are not retroactive, so it helps to apply early in the term. Faculty receive an accommodation letter rather than medical details.",
-    "shortAnswer": "**Accessibility Services, part of Counseling and Wellness, works with students who have documented disabilities to arrange reasonable academic and housing accommodations such as testing adjustments.**",
-    "answer": "**Accessibility Services, part of Counseling and Wellness, works with students who have documented disabilities to arrange reasonable academic and housing accommodations such as testing adjustments.**\n\n**How to get help**\n- Open the Accessibility Services page and follow the steps to register and submit documentation.\n- Request accommodations early each term; they generally apply going forward, not to past exams.\n- Once approved, share your accommodation letter with each instructor as the office directs.\n- Housing accommodation requests may have separate deadlines; check with Residence Life as well.",
+    "passage": "Accessibility Services arranges accommodations such as extra test time, note support and housing adjustments. It's confidential. How to get accommodations; Complete the online self-identification form.; Have your clinician send in the clinician form.; Meet with the office to agree on accommodations.; Request your letters every semester and share them with your instructors.; Book the testing center at least five days before an exam. Long Island: Student Activity Center, room 307, 516.686.4934, hschorr@nyit.edu. New York City: 33 W. 60th Street, room 326, 646.290.6126, slippman@nyit.edu. Accommodations aren't retroactive, so start early.",
+    "shortAnswer": "**Accessibility Services arranges accommodations such as extra test time, note support and housing adjustments. It's confidential.**",
+    "answer": "**Accessibility Services arranges accommodations such as extra test time, note support and housing adjustments. It's confidential.**\n\n**How to get accommodations**\n- Complete the online self-identification form.\n- Have your clinician send in the clinician form.\n- Meet with the office to agree on accommodations.\n- Request your letters **every semester** and share them with your instructors.\n- Book the testing center at least five days before an exam.\n\n**Long Island:** Student Activity Center, room 307, 516.686.4934, hschorr@nyit.edu. **New York City:** 33 W. 60th Street, room 326, 646.290.6126, slippman@nyit.edu. Accommodations aren't retroactive, so start early.",
     "followUps": [
       "I need mental health counseling",
       "How do I apply for housing?"
     ],
-    "section": "Campus directory (where to go; confirm hours and contacts on the linked page)"
+    "section": "Curated from official New York Tech pages; confirm time-sensitive details on the linked page"
   },
   {
     "id": "campus_security",
     "intent": "student_services",
     "title": "Campus Security and emergencies",
-    "url": "https://www.nyit.edu/about/offices/campus-security/",
-    "updated": "2026-12-04",
+    "url": "https://www.nyit.edu/student-life/campus-safety/",
+    "updated": "2026-12-23",
     "keywords": [
       "campus security",
       "security",
@@ -106,14 +106,14 @@
       "How do I contact Campus Security?",
       "Something was stolen on campus"
     ],
-    "passage": "Campus Security responds to emergencies, safety concerns and incidents on New York Tech campuses, and publishes emergency procedures for medical, psychological and critical safety situations. In an immediate emergency, call 911 first. The Campus Security page lists campus-specific contact numbers and services such as reporting incidents.",
-    "shortAnswer": "**Campus Security responds to emergencies, safety concerns and incidents on New York Tech campuses, and publishes emergency procedures for medical, psychological and critical safety situations.**",
-    "answer": "**Campus Security responds to emergencies, safety concerns and incidents on New York Tech campuses, and publishes emergency procedures for medical, psychological and critical safety situations.**\n\n**How to get help**\n- In any immediate emergency, call 911.\n- Use the Campus Security page to find the number for your campus and save it in your phone.\n- Report theft, suspicious activity or safety concerns to Campus Security as soon as you can.\n- Review the Emergency Procedures pages so you know what to do before something happens.",
+    "passage": "In an emergency, call 911 first. Then call Campus Security. Campus Security numbers; Long Island: 516.686.7789, Simonson House, open 24/7; New York City: 646.273.7789, security desk at 1855 Broadway; Jonesboro, Arkansas: 870.972.2093; Vancouver: 778.783.5900 Security can also help with lost and found, a safety escort to your car, a dead battery, and reporting theft or another incident. The free TechSafe app puts these contacts on your phone, and nyit.edu/alerts signs you up for emergency texts.",
+    "shortAnswer": "**In an emergency, call 911 first. Then call Campus Security.**",
+    "answer": "**In an emergency, call 911 first. Then call Campus Security.**\n\n**Campus Security numbers**\n- **Long Island:** 516.686.7789, Simonson House, open 24/7\n- **New York City:** 646.273.7789, security desk at 1855 Broadway\n- **Jonesboro, Arkansas:** 870.972.2093\n- **Vancouver:** 778.783.5900\n\nSecurity can also help with **lost and found**, a **safety escort** to your car, a dead battery, and reporting theft or another incident. The free TechSafe app puts these contacts on your phone, and nyit.edu/alerts signs you up for emergency texts.",
     "followUps": [
       "Where can I talk to a counselor?",
       "How do I report harassment?"
     ],
-    "section": "Campus directory (where to go; confirm hours and contacts on the linked page)",
+    "section": "Curated from official New York Tech pages; confirm time-sensitive details on the linked page",
     "references": [
       {
         "id": "campus_security",
@@ -131,8 +131,8 @@
     "id": "title_ix",
     "intent": "student_services",
     "title": "Title IX: sexual misconduct, harassment and discrimination",
-    "url": "https://site.nyit.edu/about/title_ix",
-    "updated": "2026-12-04",
+    "url": "https://www.nyit.edu/student-life/residence-life/policies-and-procedures/title-vi-at-new-york-tech/",
+    "updated": "2026-12-23",
     "keywords": [
       "title ix",
       "sexual harassment",
@@ -149,14 +149,14 @@
       "How do I report harassment?",
       "Who handles Title IX at NYIT?"
     ],
-    "passage": "New York Tech's Title IX and Gender-Based Misconduct office handles reports of sexual harassment, sexual assault, dating or domestic violence, stalking and gender-based discrimination. Students can learn about reporting options, confidential resources and supportive measures (such as schedule or housing changes) whether or not they file a formal complaint. Counseling and Wellness offers confidential support.",
-    "shortAnswer": "**New York Tech's Title IX and Gender-Based Misconduct office handles reports of sexual harassment, sexual assault, dating or domestic violence, stalking and gender-based discrimination.**",
-    "answer": "**New York Tech's Title IX and Gender-Based Misconduct office handles reports of sexual harassment, sexual assault, dating or domestic violence, stalking and gender-based discrimination.**\n\n**How to get help**\n- If you are in danger, call 911 or Campus Security right away.\n- Open the Title IX page to see reporting options and the Title IX Coordinator's contact details.\n- You can ask about supportive measures without deciding to file a formal complaint.\n- For confidential support, contact Counseling & Wellness; the RAINN hotline (800-656-4673) is available 24/7.",
+    "passage": "I'm sorry if something happened to you or someone you know. You choose what happens next, and support is available whether or not you file a report. Who to contact; In danger now: 911, then Campus Security (Long Island 516.686.7789, New York City 646.273.7789); Title IX, Title VI and Section 504 Coordinator: Emily Whearty, titleix@nyit.edu, 516.686.1080, Tower House room 106; Confidential support: Counseling, counseling@nyit.edu; Off campus, 24/7: RAINN at 800.656.4673; National Domestic Violence Hotline at 800.799.7233 You can ask for supportive measures such as a schedule or housing change. Reports to the coordinator are private but not fully confidential; a counselor's are. Retaliation is prohibited.",
+    "shortAnswer": "**I'm sorry if something happened to you or someone you know. You choose what happens next, and support is available whether or not you file a report.**",
+    "answer": "**I'm sorry if something happened to you or someone you know. You choose what happens next, and support is available whether or not you file a report.**\n\n**Who to contact**\n- **In danger now:** 911, then Campus Security (Long Island 516.686.7789, New York City 646.273.7789)\n- **Title IX, Title VI and Section 504 Coordinator:** Emily Whearty, titleix@nyit.edu, 516.686.1080, Tower House room 106\n- **Confidential support:** Counseling, counseling@nyit.edu\n- **Off campus, 24/7:** RAINN at 800.656.4673; National Domestic Violence Hotline at 800.799.7233\n\nYou can ask for supportive measures such as a schedule or housing change. Reports to the coordinator are private but not fully confidential; a counselor's are. Retaliation is prohibited.",
     "followUps": [
       "Where can I talk to a counselor?",
       "How do I contact Campus Security?"
     ],
-    "section": "Campus directory (where to go; confirm hours and contacts on the linked page)",
+    "section": "Curated from official New York Tech pages; confirm time-sensitive details on the linked page",
     "references": [
       {
         "id": "title_ix",
@@ -173,9 +173,9 @@
   {
     "id": "health_immunization",
     "intent": "student_services",
-    "title": "Health requirements and immunizations",
+    "title": "Immunization requirements",
     "url": "https://www.nyit.edu/student-life/counseling-and-wellness/immunization-policy/",
-    "updated": "2026-12-04",
+    "updated": "2026-12-23",
     "keywords": [
       "immunization",
       "vaccine",
@@ -194,21 +194,21 @@
       "What immunizations do I need?",
       "I have an immunization hold"
     ],
-    "passage": "New York State requires students to submit proof of certain immunizations, and New York Tech's immunization policy explains what to submit and where. Missing immunization records can lead to a hold that blocks registration. CampusCompass cannot give medical advice; for illness or medical questions, contact a healthcare provider, and in an emergency call 911.",
-    "shortAnswer": "**New York State requires students to submit proof of certain immunizations, and New York Tech's immunization policy explains what to submit and where.**",
-    "answer": "**New York State requires students to submit proof of certain immunizations, and New York Tech's immunization policy explains what to submit and where.**\n\n**How to get help**\n- Open the Immunization Policy page to see which records are required and how to submit them.\n- If the HUB shows an immunization or health hold, submit the missing record and allow time for processing.\n- For medical symptoms or advice, contact your healthcare provider or urgent care; in an emergency call 911.",
+    "passage": "If you take six or more credits, New York State requires proof of measles, mumps and rubella (MMR) immunity and a completed meningitis response form. How to submit; Upload your records through the secure portal on the immunization page by the first day of the semester. Emailed records aren't processed.; Ask your doctor, high school or previous college for your shot record.; Can't find a record? Ask your doctor what to do, or visit your local Department of Health.; Questions: Yahaira Ruiz, yruiz@nyit.edu. Don't wait: missing records can block registration or remove you from classes. I can't give medical advice.",
+    "shortAnswer": "**If you take six or more credits, New York State requires proof of measles, mumps and rubella (MMR) immunity and a completed meningitis response form.**",
+    "answer": "**If you take six or more credits, New York State requires proof of measles, mumps and rubella (MMR) immunity and a completed meningitis response form.**\n\n**How to submit**\n- Upload your records through the secure portal on the immunization page by the first day of the semester. Emailed records aren't processed.\n- Ask your doctor, high school or previous college for your shot record.\n- Can't find a record? Ask your doctor what to do, or visit your local Department of Health.\n- Questions: Yahaira Ruiz, yruiz@nyit.edu.\n\nDon't wait: missing records can block registration or remove you from classes. I can't give medical advice.",
     "followUps": [
       "What is a registration hold?",
       "Where can I talk to a counselor?"
     ],
-    "section": "Campus directory (where to go; confirm hours and contacts on the linked page)"
+    "section": "Curated from official New York Tech pages; confirm time-sensitive details on the linked page"
   },
   {
     "id": "it_support",
     "intent": "student_services",
-    "title": "IT help: passwords, NYIT email, Wi-Fi and printing",
-    "url": "https://www.nyit.edu/about/offices/information-technology-services/student-resources/",
-    "updated": "2026-12-04",
+    "title": "IT help: passwords, NYIT email, Wi-Fi and Canvas",
+    "url": "https://www.nyit.edu/about/offices/information-technology-services/get-help/",
+    "updated": "2026-12-23",
     "keywords": [
       "password",
       "reset password",
@@ -235,14 +235,14 @@
       "My NYIT email isn't working",
       "How do I print on campus?"
     ],
-    "passage": "New York Tech's Information Technology Services supports student accounts, NYIT email, Wi-Fi, multi-factor sign-in, printing and software. Students can reset or change their NYIT password through the self-service password management site, and the IT Student Resources page links to help for email, Wi-Fi, printing and other tools. Never share your password with anyone, including chatbots or people claiming to be IT staff.",
-    "shortAnswer": "**New York Tech's Information Technology Services supports student accounts, NYIT email, Wi-Fi, multi-factor sign-in, printing and software.**",
-    "answer": "**New York Tech's Information Technology Services supports student accounts, NYIT email, Wi-Fi, multi-factor sign-in, printing and software.**\n\n**How to get help**\n- To reset a forgotten password, use NYIT Password Management (pwreset.nyit.edu) and follow the identity checks.\n- For email, Wi-Fi, printing or software problems, start at the IT Student Resources page.\n- If self-service does not work, contact the IT service desk listed on that page and describe the exact error.\n- Never type your password into a chat or email; IT will not ask for it.",
+    "passage": "Reset your NYIT password yourself at pwreset.nyit.edu. It covers email, the HUB, Canvas and Wi-Fi. If that doesn't fix it; ITS Help Desk: 516.686.1188, Monday to Friday; Ursa, the 24/7 AI help desk: text or call 516.212.5159; New York City: 1855 Broadway, 7th floor, room 703; Long Island: Harry Schure Hall, 2nd floor; Wi-Fi: choose eduroam and sign in with your full NYIT email; Printing: the libraries have printers and scanners you can use New phone and can't pass the multi-factor sign-in? The help desk can reset it. ITS never asks for your password; report suspicious messages to infosec@nyit.edu.",
+    "shortAnswer": "**Reset your NYIT password yourself at pwreset.nyit.edu. It covers email, the HUB, Canvas and Wi-Fi.**",
+    "answer": "**Reset your NYIT password yourself at pwreset.nyit.edu. It covers email, the HUB, Canvas and Wi-Fi.**\n\n**If that doesn't fix it**\n- **ITS Help Desk:** 516.686.1188, Monday to Friday\n- **Ursa, the 24/7 AI help desk:** text or call 516.212.5159\n- **New York City:** 1855 Broadway, 7th floor, room 703\n- **Long Island:** Harry Schure Hall, 2nd floor\n- **Wi-Fi:** choose eduroam and sign in with your full NYIT email\n- **Printing:** the libraries have printers and scanners you can use\n\nNew phone and can't pass the multi-factor sign-in? The help desk can reset it. ITS never asks for your password; report suspicious messages to infosec@nyit.edu.",
     "followUps": [
       "How do I spot a phishing email?",
       "How do I log in to the Student Service HUB?"
     ],
-    "section": "Campus directory (where to go; confirm hours and contacts on the linked page)",
+    "section": "Curated from official New York Tech pages; confirm time-sensitive details on the linked page",
     "references": [
       {
         "id": "it_student_resources",
@@ -261,7 +261,7 @@
     "intent": "student_services",
     "title": "Housing and Residence Life",
     "url": "https://www.nyit.edu/student-life/residence-life/",
-    "updated": "2026-12-04",
+    "updated": "2026-12-23",
     "keywords": [
       "housing",
       "dorm",
@@ -280,29 +280,30 @@
       "How do I apply for housing?",
       "Does NYIT have dorms?"
     ],
-    "passage": "The Office of Residence Life manages student housing, housing applications, room assignments and residential policies. Housing options differ by campus, so the New York City and Long Island housing pages each describe what is available and how to apply. Housing contracts, fees and deadlines are set by Residence Life, and housing charges appear on the student account.",
-    "shortAnswer": "**The Office of Residence Life manages student housing, housing applications, room assignments and residential policies.**",
-    "answer": "**The Office of Residence Life manages student housing, housing applications, room assignments and residential policies.**\n\n**How to get help**\n- Start at the Residence Life page, then open the housing page for your campus (New York City or Long Island).\n- Check the application steps and deadlines for the term you need, including summer housing if relevant.\n- Read the residence hall contract and community standards before you sign.\n- Contact Residence Life for roommate, room change or move-in questions.",
+    "passage": "New York Tech has housing for both New York campuses. Rates below are per semester for 2026–2027. Options and prices; Long Island: 120 Jericho Turnpike. New York City: 525 Lexington Avenue at 49th Street.; Single: $16,700. Double: $12,000. Triple: $10,400.; Meal plan: required at Jericho, $3,000 per semester; To reserve: $500 deposit, plus a $400 damage deposit; Summer 2026 rates were $1,700 to $3,400 per month; ask about 2027 Contact: housingli@nyit.edu (Long Island) or housingma@nyit.edu, 212.261.1737 (New York City). Overnight guests are limited to two nights in any seven, and candles and open-coil cooking appliances aren't allowed.",
+    "shortAnswer": "**New York Tech has housing for both New York campuses. Rates below are per semester for 2026–2027.**",
+    "answer": "**New York Tech has housing for both New York campuses. Rates below are per semester for 2026–2027.**\n\n**Options and prices**\n- **Long Island:** 120 Jericho Turnpike. **New York City:** 525 Lexington Avenue at 49th Street.\n- **Single:** $16,700. **Double:** $12,000. **Triple:** $10,400.\n- **Meal plan:** required at Jericho, $3,000 per semester\n- **To reserve:** $500 deposit, plus a $400 damage deposit\n- **Summer 2026 rates** were $1,700 to $3,400 per month; ask about 2027\n\n**Contact:** housingli@nyit.edu (Long Island) or housingma@nyit.edu, 212.261.1737 (New York City). Overnight guests are limited to two nights in any seven, and candles and open-coil cooking appliances aren't allowed.",
     "followUps": [
       "How do I get disability accommodations?",
-      "How do I view my e-bill?"
+      "What meal plans are there?",
+      "How much is undergraduate tuition?"
     ],
-    "section": "Campus directory (where to go; confirm hours and contacts on the linked page)",
+    "section": "Curated from official New York Tech pages; confirm time-sensitive details on the linked page",
     "references": [
       {
-        "id": "residence_life",
-        "title": "Residence Life",
+        "id": "housing",
+        "title": "Housing and Residence Life",
         "url": "https://www.nyit.edu/student-life/residence-life/"
       },
       {
-        "id": "nyc_housing",
-        "title": "NYC Housing",
-        "url": "https://www.nyit.edu/student-life/nyc/housing/"
+        "id": "housing_1",
+        "title": "Long Island housing",
+        "url": "https://www.nyit.edu/student-life/long-island/housing/"
       },
       {
-        "id": "li_housing",
-        "title": "Long Island Housing",
-        "url": "https://www.nyit.edu/student-life/long-island/housing/"
+        "id": "housing_2",
+        "title": "New York City housing",
+        "url": "https://www.nyit.edu/student-life/nyc/housing/"
       }
     ]
   },
@@ -311,7 +312,7 @@
     "intent": "student_services",
     "title": "Parking permits and commuting",
     "url": "https://www.nyit.edu/student-life/long-island/commuting/parking-permits/",
-    "updated": "2026-12-04",
+    "updated": "2026-12-23",
     "keywords": [
       "parking",
       "parking permit",
@@ -324,14 +325,15 @@
       "How do I get a parking permit?",
       "How do I get to campus by train or shuttle?"
     ],
-    "passage": "New York Tech publishes commuting information and parking-permit instructions for the Long Island campus, and campus parking and vehicle rules apply on U.S. campuses. Rules, fees and pickup locations vary by campus.",
-    "shortAnswer": "**New York Tech publishes commuting information and parking-permit instructions for the Long Island campus, and campus parking and vehicle rules apply on U.S.**",
-    "answer": "**New York Tech publishes commuting information and parking-permit instructions for the Long Island campus, and campus parking and vehicle rules apply on U.S.**\n\n**How to get help**\n- For parking, open the Parking Permits page and follow the request steps for your campus.\n- Review the Commuting page for shuttles and transit options.\n- For a new or replacement student ID (OneCard), ask CampusCompass \"I lost my ID card\".",
+    "passage": "Long Island parking permits are free and last five years. How to get one; Register your car online, then pick up the permit at Simonson House within seven days. Bring your license, registration and NYIT ID.; Parking without a permit is a $25 fine. Appeal a ticket in person at Simonson House within 10 days.; No car? A free shuttle runs between the Hicksville LIRR station and campus on class days, and a campus loop shuttle runs weekdays 7 a.m. to 10 p.m.; New York City: permits are for Long Island. Take the A, B, C, D or 1 train to Columbus Circle. Security: 516.686.7789.",
+    "shortAnswer": "**Long Island parking permits are free and last five years.**",
+    "answer": "**Long Island parking permits are free and last five years.**\n\n**How to get one**\n- Register your car online, then pick up the permit at Simonson House within seven days. Bring your license, registration and NYIT ID.\n- Parking without a permit is a $25 fine. Appeal a ticket in person at Simonson House within 10 days.\n- **No car?** A free shuttle runs between the Hicksville LIRR station and campus on class days, and a campus loop shuttle runs weekdays 7 a.m. to 10 p.m.\n- **New York City:** permits are for Long Island. Take the A, B, C, D or 1 train to Columbus Circle.\n\nSecurity: 516.686.7789.",
     "followUps": [
-      "How do I contact Campus Security?",
-      "How do I apply for housing?"
+      "What time is the Hicksville shuttle?",
+      "How do I get to the New York City campus?",
+      "How do I get my student ID?"
     ],
-    "section": "Campus directory (where to go; confirm hours and contacts on the linked page)",
+    "section": "Curated from official New York Tech pages; confirm time-sensitive details on the linked page",
     "references": [
       {
         "id": "parking",
@@ -354,8 +356,8 @@
     "id": "career_services",
     "intent": "career_readiness",
     "title": "Career Success and Experiential Education (NYIT career office)",
-    "url": "https://www.nyit.edu/academics/academic-success/career-success-and-experiential-education/get-experience/",
-    "updated": "2026-12-04",
+    "url": "https://www.nyit.edu/academics/academic-success/career-success-and-experiential-education/",
+    "updated": "2026-12-23",
     "keywords": [
       "career services",
       "career office",
@@ -376,21 +378,22 @@
       "Who can review my resume?",
       "How do I find an internship at NYIT?"
     ],
-    "passage": "New York Tech's Office of Career Success and Experiential Education helps students explore careers, find internships and jobs, prepare resumes and practice interviews. It also coordinates experiential learning and works with the Office of International Education on CPT and OPT employment questions for F-1 students.",
-    "shortAnswer": "**New York Tech's Office of Career Success and Experiential Education helps students explore careers, find internships and jobs, prepare resumes and practice interviews.**",
-    "answer": "**New York Tech's Office of Career Success and Experiential Education helps students explore careers, find internships and jobs, prepare resumes and practice interviews.**\n\n**How to get help**\n- Start at the Career Success and Experiential Education page to see internship, job and advising resources.\n- Book a career advising session to get your resume reviewed or practice interviewing.\n- International students: confirm CPT/OPT authorization with OIE before starting any work.\n- Use CampusCompass resume, interview and networking guides to prepare before your appointment.",
+    "passage": "The career office offers free one-on-one help with internships, jobs, resumes and interviews. Email career@nyit.edu. Start here; Handshake: search internships and jobs, and book a career advisor; Big Interview: practice interviews on video; Parker Dewey: short paid projects. CareerShift: search for employers and contacts.; New York City: 33 W. 60th Street, room 344, 212.261.1537; Long Island: Student Activity Center, 2R, 516.686.7527 F-1 students need CPT approval before any off-campus internship starts, paid or not.",
+    "shortAnswer": "**The career office offers free one-on-one help with internships, jobs, resumes and interviews. Email career@nyit.edu.**",
+    "answer": "**The career office offers free one-on-one help with internships, jobs, resumes and interviews. Email career@nyit.edu.**\n\n**Start here**\n- **Handshake:** search internships and jobs, and book a career advisor\n- **Big Interview:** practice interviews on video\n- **Parker Dewey:** short paid projects. **CareerShift:** search for employers and contacts.\n- **New York City:** 33 W. 60th Street, room 344, 212.261.1537\n- **Long Island:** Student Activity Center, 2R, 516.686.7527\n\nF-1 students need CPT approval before any off-campus internship starts, paid or not.",
     "followUps": [
-      "How should I prepare for an internship interview?",
+      "Where can I get free interview clothes?",
+      "How should I prepare for an interview?",
       "What is CPT?"
     ],
-    "section": "Campus directory (where to go; confirm hours and contacts on the linked page)"
+    "section": "Curated from official New York Tech pages; confirm time-sensitive details on the linked page"
   },
   {
     "id": "tutoring_library",
     "intent": "student_services",
     "title": "Tutoring, the Learning Center and the library",
-    "url": "https://www.nyit.edu/academics/academic-success/tutoring/learning-center/",
-    "updated": "2026-12-04",
+    "url": "https://www.nyit.edu/library/",
+    "updated": "2026-12-23",
     "keywords": [
       "tutor",
       "tutoring",
@@ -410,24 +413,25 @@
       "What are the library hours?",
       "Where can I study on campus?"
     ],
-    "passage": "The Learning Center provides tutoring and academic support for New York Tech students, and the university libraries offer study space, research databases and help from librarians on each campus. The Learning Center's page explains how to book sessions and its policies; the library pages list each campus library's hours and services.",
-    "shortAnswer": "**The Learning Center provides tutoring and academic support for New York Tech students, and the university libraries offer study space, research databases and help from librarians on each campus.**",
-    "answer": "**The Learning Center provides tutoring and academic support for New York Tech students, and the university libraries offer study space, research databases and help from librarians on each campus.**\n\n**How to get help**\n- For tutoring, open the Learning Center page and follow the steps to book a session.\n- For research help, databases or study space, visit the library page for your campus.\n- Library and tutoring hours change by term, so check the current schedule on those pages.\n- Your academic advisor can also suggest course-specific support.",
+    "passage": "For somewhere to study or help with a class, start with the library or the free tutoring centers. Where to go; New York City library: 1855 Broadway, 2nd floor, 212.261.1526; Long Island library: Salten Hall, room 300, 516.686.7657; Library hours change with breaks and finals, so check the library page for today's times. Study rooms can be booked online.; Tutoring: free peer, math and writing help, in person and online Email askalibrarian@nyit.edu for research help. Campus offices are closed December 24 to January 3.",
+    "shortAnswer": "**For somewhere to study or help with a class, start with the library or the free tutoring centers.**",
+    "answer": "**For somewhere to study or help with a class, start with the library or the free tutoring centers.**\n\n**Where to go**\n- **New York City library:** 1855 Broadway, 2nd floor, 212.261.1526\n- **Long Island library:** Salten Hall, room 300, 516.686.7657\n- **Library hours** change with breaks and finals, so check the library page for today's times. Study rooms can be booked online.\n- **Tutoring:** free peer, math and writing help, in person and online\n\nEmail askalibrarian@nyit.edu for research help. Campus offices are closed December 24 to January 3.",
     "followUps": [
-      "How does active recall work?",
-      "How do I find credible sources?"
+      "Can I borrow a laptop?",
+      "Where can I get tutoring?",
+      "Where can I get writing help?"
     ],
-    "section": "Campus directory (where to go; confirm hours and contacts on the linked page)",
+    "section": "Curated from official New York Tech pages; confirm time-sensitive details on the linked page",
     "references": [
       {
-        "id": "learning_center",
-        "title": "Learning Center",
-        "url": "https://www.nyit.edu/academics/academic-success/tutoring/learning-center/"
+        "id": "tutoring_library",
+        "title": "Tutoring, the Learning Center and the library",
+        "url": "https://www.nyit.edu/library/"
       },
       {
-        "id": "library",
-        "title": "Library",
-        "url": "https://www3.nyit.edu/library"
+        "id": "tutoring_library_1",
+        "title": "Tutoring",
+        "url": "https://www.nyit.edu/academics/academic-success/tutoring/"
       }
     ]
   },
@@ -435,8 +439,8 @@
     "id": "clubs_engagement",
     "intent": "student_services",
     "title": "Clubs, organizations and student life",
-    "url": "https://www.nyit.edu/student-life/",
-    "updated": "2026-12-04",
+    "url": "https://www.nyit.edu/student-life/activities-and-organizations/",
+    "updated": "2026-12-23",
     "keywords": [
       "club",
       "clubs",
@@ -454,14 +458,15 @@
       "How do I join a club?",
       "How do I start a student club?"
     ],
-    "passage": "Student clubs and organizations at New York Tech are listed by campus, and students can browse and join groups through the campus clubs pages and CampusGroups. Starting a new club generally requires registering it with Student Engagement and meeting its requirements, such as a minimum number of members and an advisor.",
-    "shortAnswer": "**Student clubs and organizations at New York Tech are listed by campus, and students can browse and join groups through the campus clubs pages and CampusGroups.**",
-    "answer": "**Student clubs and organizations at New York Tech are listed by campus, and students can browse and join groups through the campus clubs pages and CampusGroups.**\n\n**How to get help**\n- Browse clubs on the Clubs & Organizations page for your campus (New York City or Long Island).\n- Join groups or RSVP to events through CampusGroups.\n- To start a new club, contact Student Engagement and ask for the club registration requirements.\n- Check Student Life for campus events and involvement opportunities.",
+    "passage": "Browse and join clubs on Campus Groups with your NYIT login. There are academic, cultural, gaming, service and professional groups on both campuses. Ways to get involved; Clubs: search the list for your campus and message the officers; Student Government Association: represents students and helps fund clubs; Campus Programming Board: plans events and trips; Fraternities and sororities: ifscow@nyit.edu; Start a club: you'll need interested members, an advisor and registration with Student Engagement Student Engagement: Student Activity Center, 3rd floor (Long Island) and 1849 Broadway, 2nd floor (New York City).",
+    "shortAnswer": "**Browse and join clubs on Campus Groups with your NYIT login. There are academic, cultural, gaming, service and professional groups on both campuses.**",
+    "answer": "**Browse and join clubs on Campus Groups with your NYIT login. There are academic, cultural, gaming, service and professional groups on both campuses.**\n\n**Ways to get involved**\n- **Clubs:** search the list for your campus and message the officers\n- **Student Government Association:** represents students and helps fund clubs\n- **Campus Programming Board:** plans events and trips\n- **Fraternities and sororities:** ifscow@nyit.edu\n- **Start a club:** you'll need interested members, an advisor and registration with Student Engagement\n\nStudent Engagement: Student Activity Center, 3rd floor (Long Island) and 1849 Broadway, 2nd floor (New York City).",
     "followUps": [
-      "Where can I get tutoring?",
-      "How do I find an internship at NYIT?"
+      "What events are coming up?",
+      "Is there a gym on campus?",
+      "Is there a mentor program?"
     ],
-    "section": "Campus directory (where to go; confirm hours and contacts on the linked page)",
+    "section": "Curated from official New York Tech pages; confirm time-sensitive details on the linked page",
     "references": [
       {
         "id": "student_life",
@@ -483,9 +488,9 @@
   {
     "id": "tuition_rates",
     "intent": "tuition_payments",
-    "title": "Tuition rates and fees (cost per credit)",
-    "url": "https://www.nyit.edu/bursar/undergraduate_tuition_fees",
-    "updated": "2026-12-04",
+    "title": "Tuition rates and fees 2026–2027",
+    "url": "https://catalog.nyit.edu/tuition/",
+    "updated": "2026-12-23",
     "keywords": [
       "tuition rate",
       "tuition cost",
@@ -502,38 +507,39 @@
       "What is the tuition cost per credit?",
       "How much is tuition?"
     ],
-    "passage": "CampusCompass does not store tuition rates because they change each academic year and differ by program, level and campus. The Bursar publishes current undergraduate and graduate tuition and fee schedules, and Admissions publishes estimated total costs of attendance. Always use the official schedule for the exact term.",
-    "shortAnswer": "**CampusCompass does not store tuition rates because they change each academic year and differ by program, level and campus.**",
-    "answer": "**CampusCompass does not store tuition rates because they change each academic year and differ by program, level and campus.**\n\n**How to get help**\n- Undergraduates: open the Bursar's Undergraduate Tuition & Fees page.\n- Graduate students: open the Graduate Tuition & Fees page.\n- For a full cost estimate (housing, books and other costs), see Tuition & Costs under Admissions.\n- Your actual charges appear on your e-bill in the Student Service HUB.\n\n**I can't quote a dollar amount** because I don't have a verified current rate; the linked schedules are the authority.",
+    "passage": "For 2026–2027, full-time undergraduate tuition is $24,150 per semester ($48,300 a year), and most graduate programs are $1,800 per credit. Main rates; Undergraduate part-time: $1,610 per credit; Undergraduate college fee: $1,300 per semester full-time, $600 part-time; Graduate fee: $450 per semester full-time, $325 part-time; Lower graduate rates: online Computer Science, Data Science and AI are $1,350 per credit; the online AI-integrated MBA is $1,260 These are published prices before scholarships. Housing, meals, books and health insurance are extra. I can't quote a dollar amount for your own bill; the Student Service HUB shows that, and rates can change each year.",
+    "shortAnswer": "**For 2026–2027, full-time undergraduate tuition is $24,150 per semester ($48,300 a year), and most graduate programs are $1,800 per credit.**",
+    "answer": "**For 2026–2027, full-time undergraduate tuition is $24,150 per semester ($48,300 a year), and most graduate programs are $1,800 per credit.**\n\n**Main rates**\n- **Undergraduate part-time:** $1,610 per credit\n- **Undergraduate college fee:** $1,300 per semester full-time, $600 part-time\n- **Graduate fee:** $450 per semester full-time, $325 part-time\n- **Lower graduate rates:** online Computer Science, Data Science and AI are $1,350 per credit; the online AI-integrated MBA is $1,260\n\nThese are published prices before scholarships. Housing, meals, books and health insurance are extra. I can't quote a dollar amount for your own bill; the Student Service HUB shows that, and rates can change each year.",
     "followUps": [
-      "Can I pay tuition in installments?",
-      "How do I view my e-bill?"
+      "How much is graduate tuition?",
+      "What scholarships can undergraduates get?",
+      "How do I set up a payment plan?"
     ],
-    "section": "Campus directory (where to go; confirm hours and contacts on the linked page)",
+    "section": "Curated from official New York Tech pages; confirm time-sensitive details on the linked page",
     "references": [
       {
-        "id": "ug_tuition",
-        "title": "Undergraduate Tuition & Fees",
-        "url": "https://www.nyit.edu/bursar/undergraduate_tuition_fees"
+        "id": "tuition_rates",
+        "title": "Tuition rates and fees 2026–2027",
+        "url": "https://catalog.nyit.edu/tuition/"
       },
       {
-        "id": "grad_tuition",
-        "title": "Graduate Tuition & Fees",
-        "url": "https://www.nyit.edu/bursar/graduate_tuition_fees"
+        "id": "tuition_rates_1",
+        "title": "Undergraduate tuition",
+        "url": "https://www.nyit.edu/admissions/costs-and-aid/tuition-and-costs/undergraduate/"
       },
       {
-        "id": "tuition_costs",
-        "title": "Tuition & Costs (Estimated Costs)",
-        "url": "https://www.nyit.edu/admissions/costs-and-aid/tuition-and-costs/"
+        "id": "tuition_rates_2",
+        "title": "Graduate tuition",
+        "url": "https://www.nyit.edu/admissions/costs-and-aid/tuition-and-costs/graduate/"
       }
     ]
   },
   {
     "id": "transfer_credit",
     "intent": "student_services",
-    "title": "Taking a course at another college and transferring credit",
-    "url": "https://files.nyit.edu/files/registrar/REGISTRAR_Forms_PermissionToTakeCoursesAtAnotherCollege.pdf",
-    "updated": "2026-12-04",
+    "title": "Transferring credit and taking a course elsewhere",
+    "url": "https://www.nyit.edu/admissions/transfer/",
+    "updated": "2026-12-23",
     "keywords": [
       "another college",
       "other college",
@@ -550,33 +556,33 @@
       "Can I take a class at another college and transfer it?",
       "How do transfer credits work?"
     ],
-    "passage": "Current New York Tech students who want to take a course at another college should get approval before enrolling, using the Registrar's Permission to Take Courses at Another College form. The form's rules explain which approvals are needed and conditions such as minimum grades for credit to transfer. Prospective transfer students can estimate how prior credits may apply with the Transfer Credit Evaluator.",
-    "shortAnswer": "**Current New York Tech students who want to take a course at another college should get approval before enrolling, using the Registrar's Permission to Take Courses at Another College form.**",
-    "answer": "**Current New York Tech students who want to take a course at another college should get approval before enrolling, using the Registrar's Permission to Take Courses at Another College form.**\n\n**How to get help**\n- Talk to your academic advisor first to confirm the outside course matches a requirement.\n- Complete the Permission to Take Courses at Another College form and get the approvals it lists before you register elsewhere.\n- After the course, have an official transcript sent to New York Tech so the credit can be posted.\n- Check your degree audit afterward to confirm the credit applied.",
+    "passage": "Already a New York Tech student? Get permission before you take a course at another college, or it may not count. Taking a course elsewhere; Complete the Registrar's Permission to Take Courses at Another College form and get your advisor's and department's approval.; Earn at least a C- (undergraduate) or a B (graduate).; Send the official transcript within one month of finishing.; With 70 or more credits, the course must be at a four-year college.; The credits transfer, but the grade doesn't count in your GPA. Transferring in? Admissions evaluates your previous credits; bachelor's students must still earn at least 30 credits at New York Tech. Contact evaluations@nyit.edu.",
+    "shortAnswer": "**Already a New York Tech student? Get permission before you take a course at another college, or it may not count.**",
+    "answer": "**Already a New York Tech student? Get permission before you take a course at another college, or it may not count.**\n\n**Taking a course elsewhere**\n- Complete the Registrar's Permission to Take Courses at Another College form and get your advisor's and department's approval.\n- Earn at least a C- (undergraduate) or a B (graduate).\n- Send the official transcript within one month of finishing.\n- With 70 or more credits, the course must be at a four-year college.\n- The credits transfer, but the grade doesn't count in your GPA.\n\n**Transferring in?** Admissions evaluates your previous credits; bachelor's students must still earn at least 30 credits at New York Tech. Contact evaluations@nyit.edu.",
     "followUps": [
-      "How do I find my academic advisor?",
-      "What is a degree audit?"
+      "Can I get credit for CLEP or AP?",
+      "What GPA do I need to graduate?"
     ],
-    "section": "Campus directory (where to go; confirm hours and contacts on the linked page)",
+    "section": "Curated from official New York Tech pages; confirm time-sensitive details on the linked page",
     "references": [
       {
-        "id": "permission_other_college",
-        "title": "Permission to Take Courses at Another College (form)",
-        "url": "https://files.nyit.edu/files/registrar/REGISTRAR_Forms_PermissionToTakeCoursesAtAnotherCollege.pdf"
+        "id": "transfer_credit",
+        "title": "Transferring credit and taking a course elsewhere",
+        "url": "https://www.nyit.edu/admissions/transfer/"
       },
       {
-        "id": "transfer_evaluator",
-        "title": "Transfer Credit Evaluator",
-        "url": "https://www.nyit.edu/admissions/transfer/credits/evaluator/"
+        "id": "transfer_credit_1",
+        "title": "Academic policies",
+        "url": "https://catalog.nyit.edu/policies_and_rules/academic_policies/"
       }
     ]
   },
   {
     "id": "academic_policies",
     "intent": "student_services",
-    "title": "Academic policies: probation, incomplete grades, leave of absence",
-    "url": "https://catalog.nyit.edu/policies_and_rules/academic_policies",
-    "updated": "2026-12-04",
+    "title": "Academic policies: standing, incompletes and time away",
+    "url": "https://catalog.nyit.edu/policies_and_rules/academic_policies/",
+    "updated": "2026-12-23",
     "keywords": [
       "academic probation",
       "probation",
@@ -599,14 +605,15 @@
       "How do I get an incomplete grade?",
       "Can I take a leave of absence?"
     ],
-    "passage": "The New York Tech catalog's Academic Policies section is the official source for rules on academic standing and probation, incomplete grades, repeating courses, leaves of absence, withdrawal and readmission. Policies can differ between undergraduate and graduate programs and some programs have additional rules, so students should read the current catalog and confirm their situation with an academic advisor.",
-    "shortAnswer": "**The New York Tech catalog's Academic Policies section is the official source for rules on academic standing and probation, incomplete grades, repeating courses, leaves of absence, withdrawal and readmission.**",
-    "answer": "**The New York Tech catalog's Academic Policies section is the official source for rules on academic standing and probation, incomplete grades, repeating courses, leaves of absence, withdrawal and readmission.**\n\n**How to get help**\n- Open the catalog's Academic Policies page and find the section for your question.\n- Talk to your academic advisor about how the policy applies to you before acting.\n- Incomplete grades usually require instructor agreement; ask your instructor early.\n- A leave of absence or withdrawal can affect financial aid and, for F-1 students, immigration status; check with Financial Aid and OIE first.",
+    "passage": "Here are the academic rules students ask about most. The university catalog is the official source. Quick answers; Probation (Academic Notice): starts below a 2.0 GPA, or 3.0 for graduate students. Meet your advisor; a second notice limits you to 16 credits.; Incomplete: becomes an F if you miss the deadline. Fall 2026 incompletes are due August 31, 2027.; Repeat a course: allowed after a C- or lower, up to twice; the higher grade counts.; Leave of absence: not offered outside the medical school. For a semester off, ask your advisor about maintaining matriculation or readmission.; Pass/fail: it was a temporary option in spring 2021 and isn't available now. Tell me which one fits your situation and I can go into detail.",
+    "shortAnswer": "**Here are the academic rules students ask about most. The university catalog is the official source.**",
+    "answer": "**Here are the academic rules students ask about most. The university catalog is the official source.**\n\n**Quick answers**\n- **Probation (Academic Notice):** starts below a 2.0 GPA, or 3.0 for graduate students. Meet your advisor; a second notice limits you to 16 credits.\n- **Incomplete:** becomes an F if you miss the deadline. Fall 2026 incompletes are due August 31, 2027.\n- **Repeat a course:** allowed after a C- or lower, up to twice; the higher grade counts.\n- **Leave of absence:** not offered outside the medical school. For a semester off, ask your advisor about maintaining matriculation or readmission.\n- **Pass/fail:** it was a temporary option in spring 2021 and isn't available now.\n\nTell me which one fits your situation and I can go into detail.",
     "followUps": [
-      "How do I find my academic advisor?",
-      "How do I drop a class?"
+      "What happens if I fail a class?",
+      "How do I come back after time away?",
+      "Can I retake a class to improve my grade?"
     ],
-    "section": "Campus directory (where to go; confirm hours and contacts on the linked page)",
+    "section": "Curated from official New York Tech pages; confirm time-sensitive details on the linked page",
     "references": [
       {
         "id": "catalog_academic_policies",
@@ -624,8 +631,8 @@
     "id": "major_minor",
     "intent": "student_services",
     "title": "Changing your major or declaring a minor",
-    "url": "https://site.nyit.edu/registrar/change_your_major",
-    "updated": "2026-12-04",
+    "url": "https://www.nyit.edu/academics/academic-success/advising/",
+    "updated": "2026-12-23",
     "keywords": [
       "change major",
       "change my major",
@@ -641,29 +648,25 @@
       "How do I change my major?",
       "How do I add a minor?"
     ],
-    "passage": "Changing a major or declaring a minor at New York Tech uses Registrar forms that need advisor and department approvals. The Registrar's Change Your Major page and forms list explain the steps, and the Minors page lists available minors. A change can affect remaining requirements, graduation timing and, for international students, the I-20.",
-    "shortAnswer": "**Changing a major or declaring a minor at New York Tech uses Registrar forms that need advisor and department approvals.**",
-    "answer": "**Changing a major or declaring a minor at New York Tech uses Registrar forms that need advisor and department approvals.**\n\n**How to get help**\n- Meet your academic advisor to compare requirements and graduation timing.\n- Use the Registrar's Change Your Major page, or the Application to Declare an Undergraduate Minor, and collect the required signatures.\n- Check your degree audit after the change is processed.\n- F-1 students: tell OIE, because a major change may require an updated I-20.",
+    "passage": "You can change your major with a Registrar form that your new school's dean's office signs. Steps; Talk with an advisor in the new major about requirements, credits that carry over and your new graduation date.; Complete the change of major form, get the required signature and send it to registrar@nyit.edu.; Graduate students: changing programs goes through Admissions at grad@nyit.edu.; F-1 students: get an updated I-20 from International Education.; Minor: 15 to 21 credits, up to two; declare it before finishing the second course. Ask Financial Aid whether the change affects your aid or time limit.",
+    "shortAnswer": "**You can change your major with a Registrar form that your new school's dean's office signs.**",
+    "answer": "**You can change your major with a Registrar form that your new school's dean's office signs.**\n\n**Steps**\n- Talk with an advisor in the new major about requirements, credits that carry over and your new graduation date.\n- Complete the change of major form, get the required signature and send it to registrar@nyit.edu.\n- **Graduate students:** changing programs goes through Admissions at grad@nyit.edu.\n- **F-1 students:** get an updated I-20 from International Education.\n- **Minor:** 15 to 21 credits, up to two; declare it before finishing the second course.\n\nAsk Financial Aid whether the change affects your aid or time limit.",
     "followUps": [
-      "How do I find my academic advisor?",
-      "What is a degree audit?"
+      "What are the Professional Futures minors?",
+      "What programs does NYIT offer?",
+      "How do I find my advisor?"
     ],
-    "section": "Campus directory (where to go; confirm hours and contacts on the linked page)",
+    "section": "Curated from official New York Tech pages; confirm time-sensitive details on the linked page",
     "references": [
       {
-        "id": "change_major",
-        "title": "Change Your Major",
+        "id": "major_minor",
+        "title": "Changing your major or declaring a minor",
+        "url": "https://www.nyit.edu/academics/academic-success/advising/"
+      },
+      {
+        "id": "major_minor_1",
+        "title": "Change your major",
         "url": "https://site.nyit.edu/registrar/change_your_major"
-      },
-      {
-        "id": "minors",
-        "title": "Minors",
-        "url": "https://www.nyit.edu/academics/academic-success/advising/degree-pathways/minors/"
-      },
-      {
-        "id": "registrar_forms",
-        "title": "Registrar Forms",
-        "url": "https://site.nyit.edu/registrar/forms"
       }
     ]
   },
@@ -671,8 +674,8 @@
     "id": "admissions",
     "intent": "student_services",
     "title": "Admissions for prospective and admitted students",
-    "url": "https://catalog.nyit.edu/general_information/admissions_undergraduate",
-    "updated": "2026-12-04",
+    "url": "https://www.nyit.edu/admissions/",
+    "updated": "2026-12-23",
     "keywords": [
       "admission",
       "admissions",
@@ -690,14 +693,15 @@
       "How do I apply to NYIT?",
       "I was admitted, what are my next steps?"
     ],
-    "passage": "New York Tech's catalog describes undergraduate admission requirements, and Admissions publishes separate steps for first-year, transfer and international applicants. Admitted students follow a New Student Checklist that covers items such as placement exams, immunization records, advising and orientation.",
-    "shortAnswer": "**New York Tech's catalog describes undergraduate admission requirements, and Admissions publishes separate steps for first-year, transfer and international applicants.**",
-    "answer": "**New York Tech's catalog describes undergraduate admission requirements, and Admissions publishes separate steps for first-year, transfer and international applicants.**\n\n**How to get help**\n- Prospective students: review the catalog's undergraduate admissions requirements and apply through Admissions.\n- Transfer applicants: use the Transfer Credit Evaluator to see how credits may apply.\n- Admitted students: work through the New Student Checklist, including placement exams and immunization records.\n- International applicants: see the Admitted International Students page for I-20 steps.",
+    "passage": "New York Tech has rolling admission, and SAT or ACT scores are optional for most undergraduate programs. Contact Admissions; Undergraduate: admissions@nyit.edu; Graduate: grad@nyit.edu; Phone: 800.345.NYIT (6948); Visit: Gerry House (Long Island, 516.686.7520) or 16 W. 61st Street (New York City, 212.261.1508); Bailey, the admissions AI assistant: text or call 516.715.2696 Already admitted? Your Admissions Portal lists your next steps, including placement, immunization records, advising and orientation.",
+    "shortAnswer": "**New York Tech has rolling admission, and SAT or ACT scores are optional for most undergraduate programs.**",
+    "answer": "**New York Tech has rolling admission, and SAT or ACT scores are optional for most undergraduate programs.**\n\n**Contact Admissions**\n- **Undergraduate:** admissions@nyit.edu\n- **Graduate:** grad@nyit.edu\n- **Phone:** 800.345.NYIT (6948)\n- **Visit:** Gerry House (Long Island, 516.686.7520) or 16 W. 61st Street (New York City, 212.261.1508)\n- **Bailey, the admissions AI assistant:** text or call 516.715.2696\n\nAlready admitted? Your Admissions Portal lists your next steps, including placement, immunization records, advising and orientation.",
     "followUps": [
-      "What immunizations do I need?",
-      "How do I register for classes?"
+      "How do I apply to NYIT?",
+      "How do I apply to a master's program?",
+      "What do new students need to do?"
     ],
-    "section": "Campus directory (where to go; confirm hours and contacts on the linked page)",
+    "section": "Curated from official New York Tech pages; confirm time-sensitive details on the linked page",
     "references": [
       {
         "id": "ug_admissions",
@@ -720,8 +724,8 @@
     "id": "onecard_id",
     "intent": "student_services",
     "title": "OneCard student ID: get, replace or report a lost card",
-    "url": "https://www.nyit.edu/?p=30188",
-    "updated": "2026-12-09",
+    "url": "https://www.nyit.edu/about/offices/campus-security/onecard/",
+    "updated": "2026-12-23",
     "keywords": [
       "id card",
       "student id",
@@ -745,15 +749,14 @@
       "My ID card was stolen",
       "How do I add money to my OneCard?"
     ],
-    "passage": "The New York Tech OneCard is the campus ID and access card for students, faculty and staff. It opens campus buildings, pays for dining and meal plans, and pays for printing and copying. Students manage it in the OneCard Portal: add funds, view transactions, check dining and flex-dollar balances, track meal plan use and update the card photo. If a card is lost, report it to Campus Security immediately so it is deactivated and cannot be misused. Replacement cards are issued on the Long Island campus at Simonson House and on the New York City campus at the 1855 Broadway Security Desk. The page does not list a replacement fee, so ask when you pick it up.",
-    "shortAnswer": "**If you lost your NYIT OneCard (student ID), report it to Campus Security right away so it gets deactivated, then pick up a replacement.**",
-    "answer": "**If you lost your NYIT OneCard (student ID), report it to Campus Security right away so it gets deactivated, then pick up a replacement.**\n\nDeactivating the card stops anyone else from using your building access, meal plan or dining funds.\n\n**What to do**\n- Report the lost card to Campus Security as soon as you notice it is missing.\n- Get a replacement on the Long Island campus at **Simonson House**, or on the New York City campus at the **1855 Broadway Security Desk**.\n- Ask about any replacement fee when you pick it up (the OneCard page doesn't list one).\n- After you get the new card, open the OneCard Portal to check that your dining, flex-dollar and printing balances carried over.\n- If you think the card was stolen, say so when you report it; Campus Security can also take a theft report.\n\n**Tip:** check Lost and Found with Campus Security first, because found IDs are often turned in there.",
+    "passage": "Lost your OneCard? Report it to Campus Security right away so no one else can use it. A replacement is $25. Get or replace a card; Long Island: Simonson House, 516.686.7789; New York City: security desk, 1855 Broadway, 646.273.7789; New students: upload your photo at onecard.nyit.edu about 24 hours after you register. Your first card is free.; Add money or check your balance: use the OneCard Portal Your OneCard opens buildings and works for dining and the library.",
+    "shortAnswer": "**Lost your OneCard? Report it to Campus Security right away so no one else can use it. A replacement is $25.**",
+    "answer": "**Lost your OneCard? Report it to Campus Security right away so no one else can use it. A replacement is $25.**\n\n**Get or replace a card**\n- **Long Island:** Simonson House, 516.686.7789\n- **New York City:** security desk, 1855 Broadway, 646.273.7789\n- **New students:** upload your photo at onecard.nyit.edu about 24 hours after you register. Your first card is free.\n- **Add money or check your balance:** use the OneCard Portal\n\nYour OneCard opens buildings and works for dining and the library.",
     "followUps": [
-      "How do I contact Campus Security?",
-      "How do I add money to my OneCard?",
-      "Where can I eat on campus?"
+      "Where can I eat on campus?",
+      "How do I contact Campus Security?"
     ],
-    "section": "Campus directory (where to go; confirm hours and contacts on the linked page)",
+    "section": "Curated from official New York Tech pages; confirm time-sensitive details on the linked page",
     "references": [
       {
         "id": "onecard",
@@ -771,8 +774,8 @@
     "id": "dining",
     "intent": "student_services",
     "title": "Dining, meal plans and food on campus",
-    "url": "https://www.nyit.edu/student-life/dining",
-    "updated": "2026-12-09",
+    "url": "https://www.nyit.edu/student-life/dining/",
+    "updated": "2026-12-23",
     "keywords": [
       "dining",
       "food",
@@ -797,30 +800,29 @@
       "Is there a cafeteria?",
       "I can't afford food"
     ],
-    "passage": "New York Tech has four dining locations on the Long Island campus and the Metro Cafe on the New York City campus. Students pay with the NYIT OneCard, which holds meal plans (Commuter and Residence Hall plans) and dining funds. The Meal Plans page describes plan options and the Dining Locations page lists each location and its hours. Bear Bytes is New York Tech's healthy eating and student support program for students who need help with food.",
-    "shortAnswer": "**New York Tech has four dining locations on the Long Island campus and the Metro Café on the New York City campus, and you pay with your OneCard.**",
-    "answer": "**New York Tech has four dining locations on the Long Island campus and the Metro Café on the New York City campus, and you pay with your OneCard.**\n\n**How it works**\n- Check the Dining Locations page for what's open and current hours on your campus.\n- Meal plans (Commuter and Residence Hall plans) and dining funds load onto your OneCard; check your balance in the OneCard Portal.\n- The Meal Plans page explains the plan options and how to change one.\n- If paying for food is a struggle, look at **Bear Bytes**, New York Tech's healthy eating and student support program, or talk to the Dean of Students office.",
+    "passage": "You can eat at four spots on Long Island and at the Metro Café in New York City. Pay with your OneCard. Where and when; Salten Café (Long Island): Monday to Thursday 7:30 a.m. to 6 p.m., Friday to 3 p.m.; Riland Café (Long Island): 7:30 a.m. to 2:30 p.m.; Cool Beans, Student Activity Center (Long Island): Monday to Thursday 9 a.m. to 4 p.m.; Education Hall Café (Long Island): Tuesday and Friday 9 a.m. to 3 p.m.; Metro Café (New York City): 1849 Broadway, Monday to Thursday 8:30 a.m. to 5:30 p.m., Friday to 3 p.m. Meal plans: residents at Jericho have a required plan. Commuters can load Commuter Plus from $50 and skip sales tax on Long Island; it expires in May. Hours change during breaks. If money is tight, the Grizzly Cupboard pantry is free.",
+    "shortAnswer": "**You can eat at four spots on Long Island and at the Metro Café in New York City. Pay with your OneCard.**",
+    "answer": "**You can eat at four spots on Long Island and at the Metro Café in New York City. Pay with your OneCard.**\n\n**Where and when**\n- **Salten Café (Long Island):** Monday to Thursday 7:30 a.m. to 6 p.m., Friday to 3 p.m.\n- **Riland Café (Long Island):** 7:30 a.m. to 2:30 p.m.\n- **Cool Beans, Student Activity Center (Long Island):** Monday to Thursday 9 a.m. to 4 p.m.\n- **Education Hall Café (Long Island):** Tuesday and Friday 9 a.m. to 3 p.m.\n- **Metro Café (New York City):** 1849 Broadway, Monday to Thursday 8:30 a.m. to 5:30 p.m., Friday to 3 p.m.\n\n**Meal plans:** residents at Jericho have a required plan. Commuters can load Commuter Plus from $50 and skip sales tax on Long Island; it expires in May. Hours change during breaks. If money is tight, the Grizzly Cupboard pantry is free.",
     "followUps": [
-      "I lost my ID card",
-      "How do I apply for housing?",
-      "Where can I study on campus?"
+      "Where is the food pantry?",
+      "How do I add money to my OneCard?"
     ],
-    "section": "Campus directory (where to go; confirm hours and contacts on the linked page)",
+    "section": "Curated from official New York Tech pages; confirm time-sensitive details on the linked page",
     "references": [
       {
         "id": "dining",
-        "title": "New York Tech Dining",
-        "url": "https://www.nyit.edu/student-life/dining"
+        "title": "Dining, meal plans and food on campus",
+        "url": "https://www.nyit.edu/student-life/dining/"
       },
       {
-        "id": "meal_plans",
-        "title": "Meal Plans",
-        "url": "https://www.nyit.edu/student-life/dining/meal-plans"
+        "id": "dining_1",
+        "title": "Dining locations",
+        "url": "https://www.nyit.edu/student-life/dining/locations/"
       },
       {
-        "id": "bear_bytes",
-        "title": "Bear Bytes: Healthy Eating and Student Support Program",
-        "url": "https://www.nyit.edu/student-life/support/bear-bytes"
+        "id": "dining_2",
+        "title": "Meal plans",
+        "url": "https://www.nyit.edu/student-life/dining/meal-plans/"
       }
     ]
   },
@@ -829,7 +831,7 @@
     "intent": "student_services",
     "title": "Dean of Students: student support and complaints",
     "url": "https://www.nyit.edu/students/classes-schedules-and-transcripts/forms/student-complaints/",
-    "updated": "2026-12-10",
+    "updated": "2026-12-23",
     "keywords": [
       "dean of students",
       "dean",
@@ -848,15 +850,15 @@
       "A staff member treated me unfairly",
       "Who do I talk to about a problem with an office?"
     ],
-    "passage": "New York Tech's student complaint policy (Resolve a Problem) says to try an informal resolution first by talking directly with the staff member or administrator involved. The Enrollment Services Center (askesc@nyit.edu) is the first stop for general enrollment and academic problems. The Dean of Students office (DeanofStudents@nyit.edu, New York City and Long Island) handles formal complaints and other student-related issues. A formal grievance is filed within 10 days after informal attempts end, with relevant information and evidence. The Dean of Students or a designee investigates, most investigations finish within 60 days, results come in writing, and the office's decision is final. Retaliation is prohibited. Grade appeals, academic integrity, disability grievances, financial aid and scholarship appeals and Code of Conduct cases have their own processes.",
-    "shortAnswer": "**The Dean of Students office is New York Tech's go-to for student concerns and formal complaints; you can reach it at DeanofStudents@nyit.edu.**",
-    "answer": "**The Dean of Students office is New York Tech's go-to for student concerns and formal complaints; you can reach it at DeanofStudents@nyit.edu.**\n\n**How to resolve a problem**\n- Try talking it through first with the staff member or office involved; that's the university's recommended first step.\n- For general enrollment or academic problems, the Enrollment Services Center (askesc@nyit.edu) is the first stop.\n- If that doesn't fix it, file a formal grievance with the Dean of Students within 10 days, with the details and any evidence.\n- You'll get the outcome in writing; most investigations finish within 60 days, and retaliation is not allowed.\n- Grade appeals, academic integrity, disability, financial aid and conduct cases have their own separate processes.",
+    "passage": "The Dean of Students helps when something is getting in the way of school: an emergency, a conflict, a serious illness or a complaint. Email deanofstudents@nyit.edu. Where to go; Long Island: Student Activity Center, room 208, 516.686.7635; New York City: 1849 Broadway, 2nd floor, 212.261.1532; Worried about a friend? Submit a Student of Concern form. In an emergency, call 911.; Complaints: try to resolve it directly first, then submit a formal grievance Enrollment or academic problem and not sure where to start? Try the Enrollment Services Center at askesc@nyit.edu or 516.686.7878.",
+    "shortAnswer": "**The Dean of Students helps when something is getting in the way of school: an emergency, a conflict, a serious illness or a complaint. Email deanofstudents@nyit.edu.**",
+    "answer": "**The Dean of Students helps when something is getting in the way of school: an emergency, a conflict, a serious illness or a complaint. Email deanofstudents@nyit.edu.**\n\n**Where to go**\n- **Long Island:** Student Activity Center, room 208, 516.686.7635\n- **New York City:** 1849 Broadway, 2nd floor, 212.261.1532\n- **Worried about a friend?** Submit a Student of Concern form. In an emergency, call 911.\n- **Complaints:** try to resolve it directly first, then submit a formal grievance\n\nEnrollment or academic problem and not sure where to start? Try the Enrollment Services Center at askesc@nyit.edu or 516.686.7878.",
     "followUps": [
       "How do I appeal a grade?",
       "How do I get disability accommodations?",
       "Who handles Title IX?"
     ],
-    "section": "Campus directory (where to go; confirm hours and contacts on the linked page)",
+    "section": "Curated from official New York Tech pages; confirm time-sensitive details on the linked page",
     "references": [
       {
         "id": "student_complaints",

@@ -1,0 +1,27 @@
+{
+  "source": "https://www.nyit.edu/students/classes-schedules-and-transcripts/academic-calendar/",
+  "reviewed": "2026-12-23",
+  "notices": [
+    {
+      "from": "2026-12-22",
+      "to": "2027-01-03",
+      "text": "New York Tech offices are closed December 24 to January 3 and reopen Monday, January 4. Online services stay open.",
+      "question": "Are the offices open during winter break?"
+    }
+  ],
+  "dates": [
+    { "date": "2026-12-23", "title": "Fall semester ends", "question": "When does the fall semester end?" },
+    { "date": "2027-01-01", "title": "Spring tuition is due", "question": "When is spring tuition due?" },
+    { "date": "2027-01-04", "title": "Offices reopen, Intersession begins", "question": "When is winter intersession?" },
+    { "date": "2027-01-14", "title": "Last day for the 3-payment plan", "question": "How do I set up a payment plan?" },
+    { "date": "2027-01-25", "title": "Spring classes begin", "question": "When does the spring semester start?" },
+    { "date": "2027-02-07", "title": "Last day to add or drop", "question": "When is the last day to add a class in spring?" },
+    { "date": "2027-02-19", "title": "Apply for May graduation", "question": "When is the deadline to apply for May 2027 graduation?" },
+    { "date": "2027-03-20", "title": "Spring recess begins", "question": "When is spring break?" },
+    { "date": "2027-04-01", "title": "Summer registration opens", "question": "How do I register for summer courses?" },
+    { "date": "2027-05-13", "title": "Last day to withdraw from a class", "question": "How do I withdraw from a class?" },
+    { "date": "2027-05-17", "title": "Spring finals begin", "question": "When are spring finals?" },
+    { "date": "2027-05-23", "title": "Commencement", "question": "When is commencement 2027?" },
+    { "date": "2027-05-26", "title": "Summer classes begin", "question": "When do summer classes start?" }
+  ]
+}

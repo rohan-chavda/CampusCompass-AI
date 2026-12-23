@@ -10,18 +10,18 @@ How does the waitlist work?,waitlist
 It says I'm missing a prerequisite,prerequisite_permission
 How do I get instructor permission to enroll?,prerequisite_permission
 How can I check that my registration actually went through?,enrollment_confirmation
-When does the spring term start?,academic_calendar
+When does the spring term start?,spring_2027_start
 When are final exams this fall?,academic_calendar
 What's the last day to drop a class?,academic_calendar
 Where do I see my tuition bill?,billing
 How do I view my e-bill?,billing
-What payment methods are accepted for tuition?,payments
-Can I pay with Flywire?,payments
+What payment methods are accepted for tuition?,payment_methods
+Can I pay with Flywire?,payment_methods
 Is there a monthly payment plan?,payment_plan
 Can I split tuition into installments?,payment_plan
 I made a payment but it isn't showing up,payment_confirmation
 I already paid but my balance still shows,payment_confirmation
-How do I get a refund of my credit balance?,refunds
+How do I get a refund of my credit balance?,bankmobile_refund
 I overpaid. How do I get my money back?,refunds
 How can my dad pay my tuition online?,authorized_payer
 How do I add my parent as an authorized payer?,authorized_payer
@@ -45,8 +45,8 @@ I need proof of enrollment for my insurance,enrollment_verification
 What is OPT?,opt
 How do I apply for CPT?,cpt
 What's the difference between OPT and CPT?,opt_vs_cpt
-I need a travel signature on my I-20,travel_documents
-How do I contact the Office of International Education?,international_support
+I need a travel signature on my I-20,travel_signature
+How do I contact the Office of International Education?,contact_oie
 Which office handles billing questions vs registration?,service_triage
 How do I log in to the Student Service HUB?,hub
 How do I make a study schedule?,study_plan
@@ -73,7 +73,7 @@ How do I apply for on-campus housing?,housing
 Can I request a roommate change?,housing
 Where can I get a parking permit?,parking_id
 I lost my student ID card,onecard_id
-Where can I get tutoring for chemistry?,tutoring_library
+Where can I get tutoring for chemistry?,tutoring_contacts
 What are the library hours?,tutoring_library
 How do I join a club?,clubs_engagement
 How much is tuition per credit?,tuition_rates
@@ -82,7 +82,7 @@ How do I switch my major?,major_minor
 Can I take a semester off?,academic_policies
 What happens if my GPA drops and I'm put on probation?,academic_policies
 I was admitted. What are my next steps?,admissions
-How do I apply to New York Tech as a transfer student?,admissions
+How do I apply to New York Tech as a transfer student?,apply_undergrad
 I paid my bill but still have a hold,payment_confirmation
 i lost my id card,onecard_id
 my onecard was stolen,onecard_id
@@ -91,8 +91,8 @@ where can I eat on campus,dining
 how do meal plans work,dining
 I lost my wallet on campus,campus_security
 who is the dean of students,dean_of_students
-how do I file a complaint about an office,dean_of_students
-I failed a class what happens now,academic_policies
+how do I file a complaint about an office,complaints
+I failed a class what happens now,fail_class
 how do I get an internship as an MBA student,career_services
 how do I make friends here?,clubs_engagement
 I want to meet new people on campus,clubs_engagement
