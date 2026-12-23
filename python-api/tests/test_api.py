@@ -19,11 +19,11 @@ def ask(message, history=None, style="detailed"):
 
 class CorpusTests(unittest.TestCase):
     def test_corpus_and_intents(self):
-        self.assertEqual(len(CURATED), 47)
+        self.assertEqual(len(CURATED), 139)
         self.assertEqual(len(DIRECTORY), 19)
         self.assertEqual(len({d["intent"] for d in DOCS}), 10)
         info = health()
-        self.assertEqual(info["documents"], 66)
+        self.assertEqual(info["documents"], 158)
         self.assertEqual(info["manualSections"], 36)
         self.assertEqual(info["mode"], "knowledge-only")
 
@@ -96,7 +96,7 @@ class AnswerQualityTests(unittest.TestCase):
     def test_compound_aid_and_hold(self):
         result = ask("My scholarship is missing and I have a registration hold. What do I do?")
         self.assertEqual(result["topicId"], "scholarship_vs_balance")
-        self.assertIn("two-part workflow", result["answer"])
+        self.assertIn("two separate things", result["answer"])
         self.assertIn("Bursar", result["answer"])
         self.assertGreaterEqual(len(result["sources"]), 2)
 
@@ -165,7 +165,8 @@ class ReviewBugTests(unittest.TestCase):
     def test_tuition_rate_is_honest(self):
         result = ask("What is the tuition cost per credit")
         self.assertEqual(result["topicId"], "tuition_rates")
-        self.assertIn("can't quote a dollar amount", result["answer"])
+        self.assertIn("$1,610", result["answer"])
+        self.assertIn("can't quote a dollar amount for your own bill", result["answer"])
 
     def test_grade_not_posted_has_no_privacy_preamble(self):
         result = ask("My professor hasn't posted my grade")
@@ -185,7 +186,7 @@ class ReviewBugTests(unittest.TestCase):
             "How do I get disability accommodations?": "accessibility_services", "Who handles Title IX?": "title_ix",
             "Can I take a leave of absence?": "academic_policies", "How do I get an incomplete grade?": "academic_policies",
             "What happens if I'm on academic probation?": "academic_policies", "How do I add a minor?": "major_minor",
-            "Is there tutoring for calculus?": "tutoring_library", "How do I apply to NYIT?": "admissions",
+            "Is there tutoring for calculus?": "tutoring_contacts", "How do I apply to NYIT?": "apply_undergrad",
         }
         for question, expected in cases.items():
             self.assertEqual(ask(question)["topicId"], expected, question)

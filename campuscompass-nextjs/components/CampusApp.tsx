@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ChangeEvent } from 'react';
 import Icon from './Icon';
-import { TOPICS, SUGGESTED_QUESTIONS, type Topic, type TopicGroup } from '@/lib/topics';
+import { SCENARIOS, SUGGESTED_QUESTIONS, TOPICS, type Topic, type TopicGroup } from '@/lib/topics';
+import { activeNotice, newYorkToday, searchGuides, upcomingDates, type CampusCalendar, type Guide } from '@/lib/guides';
 
 type UiMessage = {
   id: number;
@@ -26,13 +27,32 @@ const sourceHome = 'https://www.nyit.edu/students/student-service-hub/';
 const safeSourceUrl = (url: string) => { try { return new URL(url).protocol === 'https:'; } catch { return false; } };
 const isUniversitySource = (url: string) => { try { const host = new URL(url).hostname; return host === 'nyit.edu' || host.endsWith('.nyit.edu'); } catch { return false; } };
 
+function formatDate(iso: string, withYear = false) {
+  return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', ...(withYear ? { year: 'numeric' } : {}), timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
+}
 function formatTime() {
   return new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' }).format(new Date());
+}
+// Phone numbers, email addresses and nyit.edu addresses in answers become links; everything else stays plain text.
+const LINKABLE = /([A-Za-z0-9._-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}|\b\d{3}[.-]\d{3}[.-]\d{4}\b|\b(?:[a-z0-9-]+\.)*nyit\.edu(?:\/[A-Za-z0-9/_-]+)?)/g;
+function linkFor(text: string) {
+  if (text.includes('@')) return `mailto:${text}`;
+  if (/^\d/.test(text)) return `tel:+1${text.replace(/\D/g, '')}`;
+  return `https://${text}`;
+}
+function renderLinks(text: string) {
+  return text.split(LINKABLE).map((part, i) => {
+    if (i % 2 === 0) return part;
+    const href = linkFor(part);
+    return href.startsWith('https:')
+      ? <a key={i} href={href} target="_blank" rel="noopener noreferrer">{part}</a>
+      : <a key={i} href={href}>{part}</a>;
+  });
 }
 function renderBold(text: string) {
   // Whitelisted markdown-lite rendering; never interpret generated HTML.
   return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) => part.startsWith('**') && part.endsWith('**')
-    ? <strong key={i}>{part.slice(2, -2)}</strong> : <span key={i}>{part}</span>);
+    ? <strong key={i}>{renderLinks(part.slice(2, -2))}</strong> : <span key={i}>{renderLinks(part)}</span>);
 }
 function CopyableText({ content }: { content: string }) {
   const blocks = content.trim().split(/\n\s*\n+/);
@@ -53,12 +73,13 @@ function SourcePanel({ sources }: { sources: NonNullable<UiMessage['sources']> }
   const [expanded, setExpanded] = useState(false);
   const trustedSources = sources.filter(source => safeSourceUrl(source.url));
   if (!trustedSources.length) return null;
+  const reviewed = trustedSources.map(source => source.updated).filter(Boolean).sort().at(-1);
   return <div className="sources">
     <button type="button" className="sources-toggle" aria-expanded={expanded} onClick={() => setExpanded(value => !value)}>
-      <span><Icon name="shield" /> Verify sources <span className="source-optional">· optional</span></span>
-      <span>{trustedSources.length} source{trustedSources.length === 1 ? '' : 's'} <Icon name="chevron" /></span>
+      <span><Icon name="shield" /> {trustedSources.length === 1 ? '1 source' : `${trustedSources.length} sources`}{reviewed && <span className="source-optional">reviewed {formatDate(reviewed, true)}</span>}</span>
+      <Icon name="chevron" />
     </button>
-    {expanded && <div className="sources-list"><div className="sources-caption">This is a CampusCompass explanation based on public university references, not an official policy decision. Non-NYIT links are general study or career references, not university policy. Reviewed December 2026.</div>{trustedSources.map(source => <a key={source.id} className="source-link" href={source.url} target="_blank" rel="noopener noreferrer"><Icon name="book"/><span>{source.title}{!isUniversitySource(source.url) && <small> · general reference</small>}</span><Icon name="arrow-up"/></a>)}</div>}
+    {expanded && <div className="sources-list">{trustedSources.map(source => <a key={source.id} className="source-link" href={source.url} target="_blank" rel="noopener noreferrer"><span>{source.title}<small>{new URL(source.url).hostname}{!isUniversitySource(source.url) && ' · general reference'}</small></span><Icon name="arrow-up"/></a>)}<p className="sources-caption">Written by CampusCompass from these pages. For decisions about your own record, the office has the final word.</p></div>}
   </div>;
 }
 function MessageBubble({ message, onFollowUp, onToast }: { message: UiMessage; onFollowUp: (s: string) => void; onToast: (s: string) => void }) {
@@ -76,7 +97,7 @@ function MessageBubble({ message, onFollowUp, onToast }: { message: UiMessage; o
   return <div className={`message-group ${isUser ? 'user-group' : 'bot-group'}`}>
     {!isUser && <span className="message-avatar"><Icon name="compass" /></span>}
     <div className="message-body">
-      {!isUser && <div className="message-author">CampusCompass <span className="bot-label">{message.mode === 'ai-rag' ? 'AI + Sources' : message.mode === 'ai-general' ? 'AI · General knowledge' : message.mode === 'general' ? 'General knowledge' : 'Source-backed'}</span></div>}
+      {!isUser && <div className="message-author">CampusCompass <span className="bot-label">{message.mode === 'ai-general' || message.mode === 'general' ? 'General knowledge' : message.sources?.length ? 'From official sources' : 'Assistant'}</span></div>}
       <div className={isUser ? 'user-bubble' : 'bot-bubble'}><CopyableText content={message.content}/></div>
       <div className="message-meta"><span className="message-time">{message.time}</span>
         {!isUser && <>
@@ -85,25 +106,14 @@ function MessageBubble({ message, onFollowUp, onToast }: { message: UiMessage; o
         </>}
       </div>
       {!isUser && !!message.sources?.length && <SourcePanel sources={message.sources} />}
-      {!isUser && !!message.notice && <div className="notice">{message.notice}</div>}
-      {!isUser && !!message.followUps?.length && <div className="followups">{message.followUps.slice(0,3).map(followUp => <button key={followUp} type="button" className="followup-chip" onClick={() => onFollowUp(followUp)}>{followUp} ↗</button>)}</div>}
+      {!isUser && !!message.followUps?.length && <div className="followups">{message.followUps.slice(0,3).map(followUp => <button key={followUp} type="button" className="followup-chip" onClick={() => onFollowUp(followUp)}>{followUp}</button>)}</div>}
     </div>
   </div>;
 }
 function TypingIndicator() {
-  return <div className="message-group bot-group" id="typingIndicator"><div className="message-avatar"><Icon name="compass" /></div><div className="message-body"><div className="message-author">CampusCompass <span className="bot-label">Thinking</span></div><div className="bot-bubble typing-bubble"><span/><span/><span/></div></div></div>;
+  return <div className="message-group bot-group" id="typingIndicator"><div className="message-avatar"><Icon name="compass" /></div><div className="message-body"><div className="message-author">CampusCompass <span className="bot-label">Looking that up</span></div><div className="bot-bubble typing-bubble"><span/><span/><span/></div></div></div>;
 }
-function HeroArt() {
-  return <div className="hero-art" aria-hidden="true">
-    <div className="art-halo halo-one"/><div className="art-halo halo-two"/><div className="art-halo halo-three"/><div className="orbit-dot orbit-dot-one"/><div className="orbit-dot orbit-dot-two"/><div className="planet-shadow"/>
-    <div className="planet"><div className="planet-shine"/><svg className="hero-compass" viewBox="0 0 140 140"><circle cx="70" cy="70" r="41" fill="none" stroke="currentColor" strokeWidth="1.3" opacity=".58"/><circle cx="70" cy="70" r="59" fill="none" stroke="currentColor" strokeWidth=".7" opacity=".24"/><path d="m87 53-11.5 23-23 11.5L64 64z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"/><circle cx="70" cy="70" r="3.5" fill="currentColor"/><path d="M70 8v11m0 102v11M8 70h11m102 0h11" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/></svg></div>
-    <div className="floating-card float-verified"><span className="float-verified-icon"><Icon name="shield"/></span><span><strong>Source-backed</strong><small>Official university links</small></span><Icon name="check" className="icon float-check"/></div>
-    <div className="floating-card float-topics"><span className="float-topics-number">10</span><span><strong>Topics covered</strong><small>One smart guide</small></span></div>
-    <span className="art-twinkle twinkle-one">✦</span><span className="art-twinkle twinkle-two">✧</span>
-  </div>;
-}
-
-export default function CampusApp() {
+export default function CampusApp({ guides, calendar }: { guides: Guide[]; calendar: CampusCalendar }) {
   const [messages, setMessages] = useState<UiMessage[]>([]);
   const [draft, setDraft] = useState('');
   const [answerStyle, setAnswerStyle] = useState<'detailed' | 'concise' | 'checklist'>('detailed');
@@ -116,6 +126,7 @@ export default function CampusApp() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [dialog, setDialog] = useState<DialogName>(null);
   const [searchText, setSearchText] = useState('');
+  const [today, setToday] = useState<string | null>(null); // set in the browser so the page never shows a stale build date
   const [toast, setToast] = useState('');
   const [showScroll, setShowScroll] = useState(false);
   const scrollRef = useRef<HTMLElement>(null);
@@ -128,7 +139,11 @@ export default function CampusApp() {
   const suggestionIndexRef = useRef(-1);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const visibleTopics = useMemo(() => TOPICS.filter(topic => topicFilter === 'all' || topic.group === topicFilter), [topicFilter]);
-  const searchResults = useMemo(() => TOPICS.filter(topic => [topic.title, topic.summary, topic.question, topic.searchTerms].join(' ').toLowerCase().includes(searchText.toLowerCase().trim())), [searchText]);
+  const searchResults = useMemo(() => searchText.trim()
+    ? searchGuides(guides, searchText).map(({ guide, question }) => ({ id: guide.id, title: question, detail: guide.title, question, icon: 'book' }))
+    : TOPICS.map(topic => ({ id: topic.id, title: topic.title, detail: topic.summary, question: topic.question, icon: topic.icon })), [guides, searchText]);
+  const notice = today ? activeNotice(calendar, today) : null;
+  const dates = today ? upcomingDates(calendar, today) : [];
 
   const showToast = useCallback((text: string) => {
     if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
@@ -173,7 +188,7 @@ export default function CampusApp() {
       setMessages(current => [...current, { id: ++messageIdRef.current, role: 'assistant', content: reply.answer, topicId: reply.topicId ?? undefined, sources: reply.sources || [], followUps: reply.followUps || [], notice: reply.notice, mode: reply.mode, time: formatTime() }]);
     } catch (error) {
       if (id !== requestIdRef.current || (error instanceof Error && error.name === 'AbortError')) return;
-      setMessages(current => [...current, { id: ++messageIdRef.current, role: 'assistant', content: `I couldn't reach the assistant. ${error instanceof Error ? error.message : 'Please try again.'} Check that the Next.js site and the Python API are both running.`, time: formatTime(), mode: 'knowledge-only' }]);
+      setMessages(current => [...current, { id: ++messageIdRef.current, role: 'assistant', content: `I couldn't reach the assistant. ${error instanceof Error ? error.message : 'Please try again.'} Please try again in a moment, or contact the Enrollment Services Center at askesc@nyit.edu.`, time: formatTime(), mode: 'knowledge-only' }]);
     } finally {
       if (id === requestIdRef.current) { setBusy(false); controllerRef.current = null; }
     }
@@ -185,8 +200,9 @@ export default function CampusApp() {
   }), []);
   const openSearch = useCallback(() => { setSearchText(''); setSidebarOpen(false); setDialog('search'); }, []);
 
+  useEffect(() => { setToday(newYorkToday()); }, []);
   useEffect(() => { try { if (localStorage.getItem('campuscompass-theme') === 'dark') setTheme('dark'); } catch { /* optional */ } }, []);
-  useEffect(() => { document.body.dataset.theme = theme; document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#101525' : '#11152f'); }, [theme]);
+  useEffect(() => { document.body.dataset.theme = theme; document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0c1628' : '#0b2347'); }, [theme]);
   // A free host puts the Python API to sleep when idle; it takes about a minute to wake, so keep checking for ~2 minutes.
   useEffect(() => {
     let cancelled = false; let timer: ReturnType<typeof setTimeout> | undefined;
@@ -199,7 +215,17 @@ export default function CampusApp() {
     check(1);
     return () => { cancelled = true; if (timer) clearTimeout(timer); };
   }, []);
-  useEffect(() => { scrollBottom(); }, [messages, busy, scrollBottom]);
+  // While waiting, show the newest message; when an answer arrives, start reading from the question, not the end.
+  useEffect(() => {
+    if (!messages.length) return;
+    if (messages.at(-1)?.role === 'user') { scrollBottom(); return; }
+    requestAnimationFrame(() => {
+      const area = scrollRef.current;
+      const question = area?.querySelector<HTMLElement>('.message-group.user-group:nth-last-child(2)');
+      if (area && question) area.scrollTo({ top: area.scrollTop + question.getBoundingClientRect().top - area.getBoundingClientRect().top - 24 });
+      updateScrollButton();
+    });
+  }, [messages, scrollBottom]);
   useEffect(() => { if (composerRef.current) { composerRef.current.style.height = 'auto'; composerRef.current.style.height = `${Math.min(composerRef.current.scrollHeight,130)}px`; } }, [draft]);
   useEffect(() => {
     const modal = dialogRef.current;
@@ -230,48 +256,113 @@ export default function CampusApp() {
     setDraft(SUGGESTED_QUESTIONS[suggestionIndexRef.current]); showToast('Question added to your message box'); focusComposer();
   }
   function askTopic(topic: Topic) { void sendMessage(topic.question); }
-  const demoQuestions = [
-    { title: 'Resolve a blocked registration', kicker: 'MULTI-STEP', question: 'My scholarship is not showing and I have a registration hold. What should I do?' },
-    { title: 'Check graduation readiness', kicker: 'ACADEMIC WORKFLOW', question: 'My degree audit says I am missing a required course. How do I resolve it before graduation?' },
-    { title: 'Compare training processes', kicker: 'EXPLAIN & COMPARE', question: 'What is the difference between CPT and OPT? Explain the steps for each.' },
-    { title: 'Troubleshoot a full class', kicker: 'DECISION SUPPORT', question: 'The course I need is full. Can I join a waitlist and how do I know I am enrolled?' }
-  ];
   function openInfo(name: 'knowledge' | 'about') { setSidebarOpen(false); setDialog(name); }
+
+  const guideCount = stats.articles !== undefined && stats.officeCards !== undefined ? stats.articles + stats.officeCards : guides.length;
+  const statusText = status === 'ai-rag' || status === 'knowledge-only' ? 'Ready' : status === 'unavailable' ? 'Offline' : status === 'waking' ? 'Starting up, about a minute' : 'Connecting';
 
   return <div className="app-shell">
     {sidebarOpen && <div className="sidebar-scrim" onClick={() => setSidebarOpen(false)} role="presentation"/>}
     <aside className={`sidebar ${sidebarOpen ? 'expanded' : ''}`} aria-label="Main navigation">
-      <div className="brand-row"><div className="brand-mark"><Icon name="compass"/></div><div className="brand-copy"><strong>campus<span>compass</span></strong><small>YOUR STUDENT CO-PILOT</small></div><button type="button" className="sidebar-close icon-button" aria-label="Close navigation" onClick={() => setSidebarOpen(false)}><Icon name="x"/></button></div>
-      <div className="sidebar-actions"><button type="button" className="new-chat" onClick={reset}><Icon name="plus"/><span>New conversation</span></button><button type="button" className="sidebar-search" onClick={openSearch}><Icon name="search"/><span>Search topics</span><kbd>⌘ K</kbd></button></div>
-      <div className="side-label"><span>EXPLORE CAMPUS</span><span>10</span></div>
-      <nav className="topic-list" aria-label="Student services topics">{TOPICS.map(topic => <button key={topic.id} type="button" className={`topic ${selectedTopic === topic.id ? 'selected' : ''}`} onClick={() => askTopic(topic)}><span className="topic-icon"><Icon name={topic.icon}/></span><span>{topic.title}</span><Icon name="arrow" className="icon topic-go"/></button>)}</nav>
-      <div className="sidebar-grow"/>
-      <button type="button" className="knowledge-teaser" onClick={() => openInfo('knowledge')}><span className="knowledge-teaser-top"><span className="knowledge-icon"><Icon name="book"/></span><span className="knowledge-tag">KNOWLEDGE BASE</span><Icon name="arrow-up" className="icon teaser-arrow"/></span><strong>Answers with receipts.</strong><p>Explore how official university sources help power your answers.</p><span className="knowledge-bottom"><span className="pulse-dot"/> {(stats.articles ?? 47) + (stats.officeCards ?? 16)} guides · {stats.manualSections ?? 36} handbook sections <Icon name="arrow"/></span></button>
-      <div className="sidebar-footer"><span className="footer-avatar">B</span><span><strong>BUSA 730 · Practical AI</strong><small>Student project / 2026</small></span><span className="footer-dot"/></div>
+      <div className="brand-row">
+        <span className="brand-mark"><Icon name="compass"/></span>
+        <span className="brand-copy"><strong>CampusCompass</strong><small>Student services assistant</small></span>
+        <button type="button" className="sidebar-close icon-button" aria-label="Close navigation" onClick={() => setSidebarOpen(false)}><Icon name="x"/></button>
+      </div>
+      <button type="button" className="new-chat" onClick={reset}><Icon name="plus"/> New conversation</button>
+      <nav className="topic-list" aria-label="Student services topics">
+        {TOPICS.map(topic => <button key={topic.id} type="button" className={`topic ${selectedTopic === topic.id ? 'selected' : ''}`} onClick={() => askTopic(topic)}><Icon name={topic.icon}/> {topic.title}</button>)}
+      </nav>
+      <div className="sidebar-help">
+        <strong>Need help right now?</strong>
+        <p>Emergency: <a href="tel:911">911</a><br/>Crisis support, 24/7: call or text <a href="tel:988">988</a><br/>Campus Security: <a href="tel:+15166867789">516.686.7789</a></p>
+      </div>
+      <button type="button" className="sidebar-about" onClick={() => openInfo('knowledge')}><Icon name="book"/> How answers are sourced</button>
+      <p className="sidebar-footer">Student-built prototype for BUSA 730. Not an official New York Tech service.</p>
     </aside>
 
     <main className="main-panel">
-      <header className="topbar"><div className="topbar-left"><button className="icon-button mobile-menu" aria-label="Open navigation" aria-expanded={sidebarOpen} type="button" onClick={() => setSidebarOpen(v => !v)}><Icon name="menu"/></button><span className="topbar-breadcrumb">Workspace <span className="separator">/</span> <strong>Student assistant</strong></span></div>
-        <div className="topbar-right"><button className="command-button" type="button" onClick={openSearch}><Icon name="search"/><span>Quick search</span><kbd>Ctrl K</kbd></button><span className="status-badge"><span className="pulse-dot"/><span>{status === 'ai-rag' ? 'AI + RAG ready' : status === 'knowledge-only' ? 'Source-backed mode' : status === 'unavailable' ? 'Server offline' : status === 'waking' ? 'Waking server (up to 1 min)' : 'Checking status'}</span></span><button className="icon-button theme-button" type="button" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}><Icon name={theme === 'dark' ? 'sun' : 'moon'}/></button><button className="icon-button about-button" type="button" aria-label="About CampusCompass" onClick={() => openInfo('about')}><Icon name="info"/></button></div>
+      <header className="topbar">
+        <button className="icon-button mobile-menu" aria-label="Open navigation" aria-expanded={sidebarOpen} type="button" onClick={() => setSidebarOpen(v => !v)}><Icon name="menu"/></button>
+        <button className="command-button" type="button" onClick={openSearch}><Icon name="search"/><span>Search {guideCount} guides</span><kbd>Ctrl K</kbd></button>
+        <div className="topbar-right">
+          <span className={`status-badge ${status === 'unavailable' ? 'is-offline' : status === 'ai-rag' || status === 'knowledge-only' ? '' : 'is-pending'}`}>{statusText}</span>
+          <button className="icon-button" type="button" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}><Icon name={theme === 'dark' ? 'sun' : 'moon'}/></button>
+          <button className="icon-button" type="button" aria-label="About CampusCompass" onClick={() => openInfo('about')}><Icon name="info"/></button>
+        </div>
       </header>
+      {notice && <div className="campus-notice" role="status"><Icon name="calendar"/><span>{notice.text}</span><button type="button" onClick={() => void sendMessage(notice.question)}>Details</button></div>}
       <section className="chat-space" ref={scrollRef} aria-label="Chat conversation" onScroll={updateScrollButton}>
         {messages.length === 0 ? <div className="welcome">
-          <section className="hero-panel" aria-labelledby="heroTitle"><div className="hero-glow"/><div className="hero-grain"/><div className="hero-content"><div className="hero-pill"><span className="hero-pill-spark"><Icon name="spark"/></span> MEET YOUR CAMPUS CO-PILOT <span className="hero-pill-star">✦</span></div><h1 id="heroTitle">Campus life,<br/><span>minus the maze.</span></h1><p>One helpful place for university questions. Discover the right steps, explore student services, and get answers grounded in official sources.</p><div className="hero-actions"><button className="hero-primary" type="button" onClick={focusComposer}>Start a conversation <Icon name="arrow"/></button><button className="hero-secondary" type="button" onClick={() => document.getElementById('discover')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>Explore topics <Icon name="arrow-up"/></button></div></div><HeroArt/></section>
-          <section className="discover" id="discover"><div className="discover-heading"><div><div className="section-kicker"><span className="kicker-line"/> DISCOVER YOUR CAMPUS</div><h2>What’s on your mind<span className="question-mark">?</span></h2><p>Pick a topic or ask about campus services, study methods, research, and careers.</p></div><div className="section-counter"><span>01</span><span className="counter-line"/><span>10</span></div></div>
-            <div className="filters" aria-label="Filter topics">{([['all','All topics'],['academics','Academics'],['finance','Payments & aid'],['support','Student support']] as [Filter,string][]).map(([key,label]) => <button key={key} className={`filter-chip ${topicFilter === key ? 'active' : ''}`} aria-pressed={topicFilter === key} type="button" onClick={() => setTopicFilter(key)}>{label} {key === 'all' && <span>10</span>}</button>)}</div>
-            <div className="cards-grid">{visibleTopics.map(topic => <button key={topic.id} className="service-card" type="button" onClick={() => askTopic(topic)}><span className="service-card-head"><span className={`service-icon is-${topic.color}`}><Icon name={topic.icon}/></span><Icon name="arrow-up" className="icon service-arrow"/></span><span className="service-card-kicker">{String(TOPICS.indexOf(topic)+1).padStart(2,'0')} / {topic.kicker}</span><strong>{topic.title}</strong><span className="service-description">{topic.summary}</span></button>)}</div>
-            <div className="demo-scenarios"><div className="demo-scenarios-heading"><span className="section-kicker">LIVE DEMO · REAL STUDENT SCENARIOS</span><strong>Try a more complex question</strong><p>Each example demonstrates a different student-services workflow—not just a website redirect.</p></div><div className="demo-scenarios-grid">{demoQuestions.map((sample, index) => <button key={sample.title} type="button" onClick={() => void sendMessage(sample.question)} className="demo-scenario"><span>{String(index + 1).padStart(2,'0')} · {sample.kicker}</span><strong>{sample.title}</strong><Icon name="arrow-up"/></button>)}</div></div><div className="explore-footer"><span><Icon name="spark"/> Not sure where to begin?</span><button type="button" onClick={suggest}>Suggest a question <Icon name="arrow"/></button></div>
+          <section className="hero" aria-labelledby="heroTitle">
+            <div className="hero-content">
+              <h1 id="heroTitle">Ask anything about New York Tech.</h1>
+              <p>Registration, tuition, aid, visas, housing, a lost ID. You get a clear answer, the right office, and the official page behind it.</p>
+              <div className="hero-actions">
+                <button className="hero-primary" type="button" onClick={focusComposer}>Ask a question</button>
+                <button className="hero-secondary" type="button" onClick={suggest}>Suggest one for me</button>
+              </div>
+            </div>
+            <div className="hero-dates">
+              <h2>Coming up</h2>
+              <ul>{dates.map(item => <li key={item.date}><button type="button" onClick={() => void sendMessage(item.question)}><time dateTime={item.date}>{formatDate(item.date)}</time><span>{item.title}</span></button></li>)}</ul>
+            </div>
           </section>
-        </div> : <div className="conversation"><div className="conversation-heading"><div><div className="section-kicker"><span className="kicker-line"/> YOUR SPACE</div><h2>Let’s figure it out <span>together.</span></h2><p>Ask a follow-up anytime. I’ll keep the context of this conversation.</p></div><button className="conversation-new" type="button" onClick={reset}><Icon name="plus"/> New chat</button></div><div className="messages" aria-live="polite" aria-relevant="additions">{messages.map(message => <MessageBubble key={message.id} message={message} onFollowUp={question => void sendMessage(question)} onToast={showToast}/>)}{busy && <TypingIndicator/>}</div></div>}
+          <section className="discover" id="discover" aria-labelledby="discoverTitle">
+            <div className="discover-heading">
+              <h2 id="discoverTitle">Browse by topic</h2>
+              <div className="filters" aria-label="Filter topics">{([['all','All'],['academics','Academics'],['finance','Payments and aid'],['support','Student support']] as [Filter,string][]).map(([key,label]) => <button key={key} className={`filter-chip ${topicFilter === key ? 'active' : ''}`} aria-pressed={topicFilter === key} type="button" onClick={() => setTopicFilter(key)}>{label}</button>)}</div>
+            </div>
+            <div className="cards-grid">{visibleTopics.map(topic => <button key={topic.id} className="service-card" type="button" onClick={() => askTopic(topic)}><Icon name={topic.icon}/><strong>{topic.title}</strong><span>{topic.summary}</span></button>)}</div>
+          </section>
+          <section className="scenarios" aria-labelledby="scenariosTitle">
+            <h2 id="scenariosTitle">When it’s more complicated</h2>
+            <div className="scenarios-grid">{SCENARIOS.map(item => <button key={item.title} type="button" onClick={() => void sendMessage(item.question)}><span>{item.title}</span><Icon name="arrow"/></button>)}</div>
+          </section>
+        </div> : <div className="conversation"><div className="messages" aria-live="polite" aria-relevant="additions">{messages.map(message => <MessageBubble key={message.id} message={message} onFollowUp={question => void sendMessage(question)} onToast={showToast}/>)}{busy && <TypingIndicator/>}</div></div>}
       </section>
       {showScroll && messages.length > 0 && <button className="scroll-down" type="button" aria-label="Scroll to latest message" onClick={scrollBottom}><Icon name="down"/></button>}
-      <div className="composer-wrap"><div className="composer-container"><div className="composer-top"><span><Icon name="spark"/> ASK CAMPUSCOMPASS <span className="answer-style-label">· Answer depth</span></span><div className="answer-style-switch" aria-label="Answer depth">{([['detailed','In-depth'],['concise','Quick'],['checklist','Checklist']] as const).map(([value,label]) => <button type="button" key={value} className={answerStyle === value ? 'active' : ''} aria-pressed={answerStyle === value} onClick={() => setAnswerStyle(value)}>{label}</button>)}</div><span>{draft.length} / 1000</span></div><div className="composer"><label className="visually-hidden" htmlFor="question">Ask about university student services</label><textarea ref={composerRef} id="question" aria-label="Ask your question" placeholder="Type your question about student services..." rows={1} maxLength={1000} value={draft} onChange={changeComposer} onKeyDown={composerKeyDown}/><button className="send-btn" type="button" aria-label={busy ? 'Stop generating response' : 'Send message'} title={busy ? 'Stop response' : 'Send message'} disabled={!busy && !draft.trim()} onClick={() => busy ? stopResponse() : void sendMessage()}><Icon name={busy ? 'stop' : 'arrow'}/></button></div><div className="composer-bottom"><span><Icon name="shield"/> {status === 'ai-rag' ? `Questions are sent to ${providerName(stats.provider)} to write answers. Don’t include personal details.` : 'Please don’t share personal or financial information.'}</span><span>Enter to send <span className="keyboard-bullet">·</span> Shift + Enter for new line</span></div></div><div className="bottom-note">Educational BUSA 730 prototype, not an official New York Tech service. University references reviewed December 2026. In a crisis, call or text 988 or call 911. Verify critical dates and policies.</div></div>
+      <div className="composer-wrap">
+        <div className="composer-container">
+          <div className="composer">
+            <label className="visually-hidden" htmlFor="question">Ask about university student services</label>
+            <textarea ref={composerRef} id="question" placeholder="Ask about classes, bills, visas, campus life..." rows={1} maxLength={1000} value={draft} onChange={changeComposer} onKeyDown={composerKeyDown}/>
+            <button className="send-btn" type="button" aria-label={busy ? 'Stop generating response' : 'Send message'} title={busy ? 'Stop response' : 'Send message'} disabled={!busy && !draft.trim()} onClick={() => busy ? stopResponse() : void sendMessage()}><Icon name={busy ? 'stop' : 'arrow'}/></button>
+          </div>
+          <div className="composer-bottom">
+            <div className="answer-style-switch" role="group" aria-label="Answer length">{([['detailed','Full answer'],['concise','Short'],['checklist','Checklist']] as const).map(([value,label]) => <button type="button" key={value} className={answerStyle === value ? 'active' : ''} aria-pressed={answerStyle === value} onClick={() => setAnswerStyle(value)}>{label}</button>)}</div>
+            <span>{draft.length > 800 ? `${draft.length} / 1000` : status === 'ai-rag' ? `Answers are written with ${providerName(stats.provider)}. Don’t share ID numbers or passwords.` : 'Don’t share ID numbers, passwords or card details.'}</span>
+          </div>
+        </div>
+      </div>
     </main>
 
-    <dialog key={dialog ?? 'closed'} className={`modal ${dialog === 'search' ? 'search-modal' : 'info-modal'}`} ref={dialogRef} aria-label={dialog === 'search' ? 'Search campus topics' : dialog === 'knowledge' ? 'Knowledge base' : 'About CampusCompass'} onClose={() => setDialog(null)} onClick={event => { if (event.target === event.currentTarget) closeDialog(); }}>
-      {dialog === 'search' && <><div className="search-modal-input"><Icon name="search"/><label className="visually-hidden" htmlFor="searchInput">Search campus topics</label><input ref={searchRef} type="search" id="searchInput" autoComplete="off" maxLength={100} placeholder="Search campus topics..." value={searchText} onChange={event => setSearchText(event.target.value)}/><button className="keycap" type="button" onClick={closeDialog}>ESC</button></div><div className="search-results-label">QUICK ACTIONS <span>SELECT TO ASK</span></div><div className="search-results">{searchResults.length ? searchResults.map(topic => <button type="button" className="search-result" key={topic.id} onClick={() => askTopic(topic)}><span className={`service-icon is-${topic.color}`}><Icon name={topic.icon}/></span><span><strong>{topic.title}</strong><small>{topic.summary}</small></span><Icon name="arrow"/></button>) : <div className="search-empty">No matching topics. Try “graduation”, “tuition”, or “OPT”.</div>}</div><div className="search-dialog-footer"><span><Icon name="shield"/> Official-source guidance</span><span>8 student service topics</span></div></>}
-      {dialog === 'knowledge' && <><div className="modal-header"><span className="modal-visual"><Icon name="book"/></span><button type="button" className="icon-button" aria-label="Close knowledge base" onClick={closeDialog}><Icon name="x"/></button></div><div className="section-kicker">BEHIND EVERY ANSWER</div><h2>Grounded, not guessed.</h2><p>CampusCompass uses a carefully structured, curated knowledge base based on official New York Tech reference pages. It gives you source links so you can check the information yourself.</p><div className="modal-stats"><div><strong>10</strong><span>student intents</span></div><div><strong>{(stats.articles ?? 47) + (stats.officeCards ?? 16)}</strong><span>articles &amp; office guides</span></div><div><strong>{stats.manualSections ?? 36}</strong><span>handbook sections from 7 manuals</span></div></div><div className="kb-sections">{[['01','Academic services','Registration, calendar, advising and degree planning'],['02','Student accounts & aid','Tuition, payments, financial aid and account troubleshooting'],['03','International student services','CPT, OPT, travel-document process education'],['04','Graduation & records','Graduation, degree conferral and transcripts'],['05','Troubleshooting playbooks','Waitlists, holds, missing credits and complex situations']].map(([number,title,description]) => <div key={number}><span className="kb-number">{number}</span><span><strong>{title}</strong><small>{description}</small></span></div>)}</div><a className="modal-external" href={sourceHome} target="_blank" rel="noopener noreferrer">Open official Student Service HUB <Icon name="arrow-up"/></a></>}
-      {dialog === 'about' && <><div className="modal-header"><span className="modal-visual"><Icon name="compass"/></span><button type="button" className="icon-button" aria-label="Close about dialog" onClick={closeDialog}><Icon name="x"/></button></div><div className="section-kicker">THE IDEA BEHIND IT</div><h2>Meet CampusCompass AI.</h2><p>A BUSA 730 educational chatbot prototype designed to make student-service information easier to navigate. It is <strong>not</strong> an official university service and cannot view student accounts.</p><div className="about-flow"><div><span>01</span><strong>Understand</strong><small>Identify the question and its student-service intent.</small></div><div><span>02</span><strong>Retrieve</strong><small>Rank relevant campus guides and recognize follow-up context.</small></div><div><span>03</span><strong>Answer</strong><small>Explain the actual steps; cite references and offer the next question.</small></div></div><div className="modal-callout"><Icon name="info"/><p>Without an AI API key, the site offers prepared, retrieval-backed responses. With server-side AI enabled, it generates grounded answers from the retrieved passages. It does not provide predictions, personal immigration eligibility judgments, medical, legal, or financial advice. Do not share private identifiers.</p></div><button className="modal-external modal-dismiss" type="button" onClick={closeDialog}>Got it <Icon name="check"/></button></>}
+    <dialog key={dialog ?? 'closed'} className={`modal ${dialog === 'search' ? 'search-modal' : 'info-modal'}`} ref={dialogRef} aria-label={dialog === 'search' ? 'Search guides' : dialog === 'knowledge' ? 'How answers are sourced' : 'About CampusCompass'} onClose={() => setDialog(null)} onClick={event => { if (event.target === event.currentTarget) closeDialog(); }}>
+      {dialog === 'search' && <>
+        <div className="search-modal-input"><Icon name="search"/><label className="visually-hidden" htmlFor="searchInput">Search guides</label><input ref={searchRef} type="search" id="searchInput" autoComplete="off" maxLength={100} placeholder="Try “parking” or “refund”" value={searchText} onChange={event => setSearchText(event.target.value)} onKeyDown={event => { if (event.key === 'Enter' && searchText.trim()) void sendMessage(searchResults[0]?.question ?? searchText); }}/><button className="keycap" type="button" onClick={closeDialog}>Esc</button></div>
+        <div className="search-results">{searchResults.length ? searchResults.map(result => <button type="button" className="search-result" key={result.id} onClick={() => void sendMessage(result.question)}><Icon name={result.icon}/><span><strong>{result.title}</strong><small>{result.detail}</small></span></button>) : <div className="search-empty">No guide matches that yet.<button type="button" onClick={() => void sendMessage(searchText)}>Ask CampusCompass anyway</button></div>}</div>
+      </>}
+      {dialog === 'knowledge' && <>
+        <div className="modal-header"><h2>How answers are sourced</h2><button type="button" className="icon-button" aria-label="Close" onClick={closeDialog}><Icon name="x"/></button></div>
+        <p>CampusCompass answers New York Tech questions from {guideCount} guides and {stats.manualSections ?? 36} handbook sections. Each guide was written from an official New York Tech page and reviewed on {formatDate(calendar.reviewed, true)}.</p>
+        <dl className="facts">
+          <div><dt>It shows its work</dt><dd>Every New York Tech answer links to the page it came from.</dd></div>
+          <div><dt>It doesn’t guess</dt><dd>If a date, fee or phone number isn’t in a source, it says so and gives you an office to contact.</dd></div>
+          <div><dt>It flags conflicts</dt><dd>When two official pages disagree, you see both.</dd></div>
+          <div><dt>It can’t see your records</dt><dd>Grades, balances and holds stay in the Student Service HUB.</dd></div>
+        </dl>
+        <a className="modal-external" href={sourceHome} target="_blank" rel="noopener noreferrer">Open the Student Service HUB <Icon name="arrow-up"/></a>
+      </>}
+      {dialog === 'about' && <>
+        <div className="modal-header"><h2>About CampusCompass</h2><button type="button" className="icon-button" aria-label="Close" onClick={closeDialog}><Icon name="x"/></button></div>
+        <p>CampusCompass is a prototype built by New York Tech students in BUSA 730, Practical AI. It brings answers from many university offices into one conversation. It is <strong>not</strong> an official New York Tech service.</p>
+        <dl className="facts">
+          <div><dt>Private by design</dt><dd>CampusCompass doesn’t save chats. They disappear when you close the page.{status === 'ai-rag' ? ` Questions are sent to ${providerName(stats.provider)} to write answers, with phone numbers and personal emails removed.` : ''}</dd></div>
+          <div><dt>Safety first</dt><dd>If someone may be in danger, it goes straight to 988, 911 and Campus Security.</dd></div>
+          <div><dt>Clear limits</dt><dd>It doesn’t give medical, legal, immigration or financial advice, or predict admission, grades or aid.</dd></div>
+        </dl>
+        <button className="modal-external" type="button" onClick={closeDialog}>Got it</button>
+      </>}
     </dialog>
     {toast && <div className="toast" role="status">{toast}</div>}
   </div>;

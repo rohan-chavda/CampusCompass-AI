@@ -18,6 +18,12 @@ class EvalTests(unittest.TestCase):
         report = run_eval.evaluate(run_eval.load(ROOT / "eval" / "holdout_questions.csv"))
         self.assertGreaterEqual(report["accuracy"], 0.9, report["errors"])
 
+    def test_official_page_questions(self):
+        """Casual student wording for the guides written from official NYIT pages."""
+        report = run_eval.evaluate(run_eval.load(ROOT / "eval" / "official_questions.csv"))
+        self.assertGreaterEqual(report["accuracy"], 0.97, report["errors"])
+        self.assertLessEqual(report["fallback_rate"], 0.01)
+
 
 if __name__ == "__main__":
     unittest.main()
