@@ -70,7 +70,7 @@ def formatted(doc: dict, style: str) -> str:
     short = doc.get("shortAnswer") or answer.splitlines()[0]
     if style == "concise":
         return short + ("\n\n**Key steps**\n" + "\n".join("- " + p for p in points[:3]) if points else "") + \
-            "\n\n**Switch to In-depth for the full workflow.**"
+            "\n\n**Choose Full answer to see every step.**"
     if style == "checklist":
         items = "\n".join("- ☐ " + p for p in points[:8]) if points else "- ☐ Review the steps on the official page."
         return f"{short}\n\n**Action checklist**\n{items}\n\n**Before finishing:** confirm the result in the official university system."
@@ -330,10 +330,27 @@ def nearest_questions(hits: list, default: list[str]) -> list[str]:
     return list(dict.fromkeys(near[:2] + default))[:3]
 
 
-def _general_sources(fact: "general.Fact | None", notes: list[Passage], text: str = "") -> list[dict]:
-    out = [fact.source] if fact and fact.source else []
-    cited = [notes[n - 1] for n in llm.cited_numbers(text) if 0 < n <= len(notes)]
-    return out + [s for p in cited for s in p.sources]
+def link_citations(text: str, evidence: list[Passage]) -> tuple[str, list[dict]]:
+    """Renumber the model's [n] markers to match the source list the student sees.
+
+    The model numbers the passages it was given, but the page lists only the cited web pages, once each.
+    Markers that point to nothing are dropped rather than shown as a dead reference.
+    """
+    text = llm.normalize_citations(text)
+    order = [n for n in dict.fromkeys(int(m) for m in re.findall(r"\[(\d{1,2})\]", text)) if 0 < n <= len(evidence)]
+    lead = [evidence[n - 1].sources[0] for n in order if evidence[n - 1].sources]
+    sources = _dedupe(lead + [s for n in order for s in evidence[n - 1].sources[1:]])
+    position = {s["url"]: i for i, s in enumerate(sources, 1)}
+
+    def swap(match: re.Match) -> str:
+        shown = []
+        for n in map(int, re.findall(r"\d+", match.group(0))):
+            first = evidence[n - 1].sources[:1] if 0 < n <= len(evidence) else []
+            number = position.get(first[0]["url"]) if first else None
+            if number and number not in shown:
+                shown.append(number)
+        return (match.group(1) if shown else "") + "".join(f"[{n}]" for n in shown)
+    return re.sub(r"([ \t]*)\[\d{1,2}\](?:[ \t]*\[\d{1,2}\])*", swap, text), sources
 
 
 def general_answer(message: str, history: list, style: str, hits: list, today: dt.date | None, ai: bool = True) -> dict:
@@ -354,14 +371,15 @@ def general_answer(message: str, history: list, style: str, hits: list, today: d
             nyit_claims = " ".join(s for s in re.split(r"(?<=[.!?])\s+", generated) if re.search(r"NYIT|New York Tech", s))
             evidence = "\n".join(p.title + "\n" + p.text + "\n" + p.url for p in notes)
             if not llm.ungrounded_specifics(nyit_claims, evidence + "\n" + message):
+                generated, sources = link_citations(generated, notes)
                 text = generated + "\n\n*General knowledge, not NYIT-verified information.*"
-                return reply(text, intent="general", sources=_general_sources(None, notes, generated),
+                return reply(text, intent="general", sources=sources,
                              follow_ups=follow, mode="ai-general")
             notice = "The AI draft included NYIT details I couldn't verify, so it wasn't shown."
         else:
             notice = "AI generation unavailable; showing the best verified answer."
     if fact:
-        out = reply(general.fact_reply_text(fact, style), intent="general", sources=_general_sources(fact, []),
+        out = reply(general.fact_reply_text(fact, style), intent="general", sources=[fact.source] if fact.source else [],
                     follow_ups=follow, mode="general", notice=notice)
         out["topicId"] = fact.id
         return out
@@ -438,8 +456,8 @@ def answer(message: str, history: list | None = None, style: str = "detailed", t
         evidence_text = "\n".join(p.title + "\n" + p.text + "\n" + p.url for p in evidence)
         missing = llm.ungrounded_specifics(generated, evidence_text + "\n" + message)
         if not missing:
-            cited = [evidence[n - 1] for n in llm.cited_numbers(generated) if 0 < n <= len(evidence)]
-            sources = [s for p in (cited or evidence[:3]) for s in p.sources]
+            generated, sources = link_citations(generated, evidence)
+            sources = sources or [s for p in evidence[:3] for s in p.sources]
             return reply(generated, doc=doc, intent=doc["intent"] if doc else "general", sources=sources,
                          follow_ups=(doc.get("followUps") if doc else ["Which office handles my question?"]), mode="ai-rag")
         print(f"[campuscompass] discarded AI answer with unsupported details: {missing[:3]}")

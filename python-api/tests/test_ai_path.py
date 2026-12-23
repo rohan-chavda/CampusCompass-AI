@@ -31,6 +31,15 @@ class AiPathTests(unittest.TestCase):
         self.assertTrue(any("tuition-payment-plan" in s["url"] for s in result["sources"]))
         self.assertTrue(any(p.kind == "manual" for p in seen["passages"]), "handbook sections should be given to the model")
 
+    def test_citation_numbers_match_the_visible_source_list(self):
+        _, seen = self.run_with("Open My Account [1].")
+        passages = seen["passages"]
+        other = next(i for i, p in enumerate(passages, 1) if p.sources and p.sources[0]["url"] != passages[0].sources[0]["url"])
+        result, _ = self.run_with(f"First step [{other}]. Second step [1, {other}]. Third step [99]. Fourth step [{other}] [{other}].")
+        self.assertEqual(result["answer"], "First step [1]. Second step [2][1]. Third step. Fourth step [1].")
+        self.assertEqual(result["sources"][0]["url"], passages[other - 1].sources[0]["url"])
+        self.assertEqual(result["sources"][1]["url"], passages[0].sources[0]["url"])
+
     def test_invented_specifics_fall_back_to_curated_answer(self):
         result, _ = self.run_with("The plan costs $45 and is due March 3. Call 516-555-0199.")
         self.assertEqual(result["mode"], "knowledge-only")

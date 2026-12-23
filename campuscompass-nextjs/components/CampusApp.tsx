@@ -49,23 +49,37 @@ function renderLinks(text: string) {
       : <a key={i} href={href}>{part}</a>;
   });
 }
-function renderBold(text: string) {
+function renderInline(text: string) {
   // Whitelisted markdown-lite rendering; never interpret generated HTML.
-  return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) => part.startsWith('**') && part.endsWith('**')
-    ? <strong key={i}>{renderLinks(part.slice(2, -2))}</strong> : <span key={i}>{renderLinks(part)}</span>);
+  return text.split(/(\*\*[^*]+\*\*|\*[^*\s](?:[^*]*[^*\s])?\*)/g).map((part, i) => {
+    if (part.length > 4 && part.startsWith('**') && part.endsWith('**')) return <strong key={i}>{renderLinks(part.slice(2, -2))}</strong>;
+    if (part.length > 2 && part.startsWith('*') && part.endsWith('*')) return <em key={i}>{renderLinks(part.slice(1, -1))}</em>;
+    return <span key={i}>{renderLinks(part)}</span>;
+  });
 }
+const BULLET = /^[-*•]\s+/;
+const NUMBERED = /^\d{1,2}[.)]\s+/;
+const lineKind = (line: string) => BULLET.test(line) ? 'ul' : NUMBERED.test(line) ? 'ol' : 'p';
 function CopyableText({ content }: { content: string }) {
   const blocks = content.trim().split(/\n\s*\n+/);
   return <div className="message-copy">{blocks.map((block, i) => {
     const lines = block.split('\n').map(line => line.trim()).filter(Boolean);
     if (!lines.length) return null;
     const heading = /^\*\*([^*]+)\*\*$/.exec(lines[0]);
-    const remaining = heading ? lines.slice(1) : lines;
-    const isBulletList = remaining.length > 0 && remaining.every(line => /^[-*•]\s+/.test(line));
+    // A list can follow a sentence without a blank line, so group neighbouring lines of the same kind.
+    const groups: { kind: 'ul' | 'ol' | 'p'; lines: string[] }[] = [];
+    for (const line of heading ? lines.slice(1) : lines) {
+      const kind = lineKind(line);
+      if (groups.at(-1)?.kind === kind) groups.at(-1)!.lines.push(line);
+      else groups.push({ kind, lines: [line] });
+    }
     return <div key={i} className="answer-section">
       {heading && <h4 className="message-section-title">{heading[1]}</h4>}
-      {isBulletList ? <ul className="answer-steps">{remaining.map((line, j) => <li key={j}>{renderBold(line.replace(/^[-*•]\s+/, ''))}</li>)}</ul>
-        : remaining.length > 0 && <p>{remaining.map((line, j) => <span key={j}>{j > 0 && ' '}{renderBold(line)}</span>)}</p>}
+      {groups.map((group, g) => {
+        if (group.kind === 'ul') return <ul key={g} className="answer-steps">{group.lines.map((line, j) => <li key={j}>{renderInline(line.replace(BULLET, ''))}</li>)}</ul>;
+        if (group.kind === 'ol') return <ol key={g} className="answer-steps" start={parseInt(group.lines[0], 10)}>{group.lines.map((line, j) => <li key={j}>{renderInline(line.replace(NUMBERED, ''))}</li>)}</ol>;
+        return <p key={g}>{group.lines.map((line, j) => <span key={j}>{j > 0 && ' '}{renderInline(line)}</span>)}</p>;
+      })}
     </div>;
   })}</div>;
 }
@@ -79,7 +93,7 @@ function SourcePanel({ sources }: { sources: NonNullable<UiMessage['sources']> }
       <span><Icon name="shield" /> {trustedSources.length === 1 ? '1 source' : `${trustedSources.length} sources`}{reviewed && <span className="source-optional">reviewed {formatDate(reviewed, true)}</span>}</span>
       <Icon name="chevron" />
     </button>
-    {expanded && <div className="sources-list">{trustedSources.map(source => <a key={source.id} className="source-link" href={source.url} target="_blank" rel="noopener noreferrer"><span>{source.title}<small>{new URL(source.url).hostname}{!isUniversitySource(source.url) && ' · general reference'}</small></span><Icon name="arrow-up"/></a>)}<p className="sources-caption">Written by CampusCompass from these pages. For decisions about your own record, the office has the final word.</p></div>}
+    {expanded && <div className="sources-list">{trustedSources.map(source => <a key={source.url} className="source-link" href={source.url} target="_blank" rel="noopener noreferrer"><span>{sources.indexOf(source) + 1}. {source.title}<small>{new URL(source.url).hostname}{!isUniversitySource(source.url) && ' · general reference'}</small></span><Icon name="arrow-up"/></a>)}<p className="sources-caption">Written by CampusCompass from these pages. For decisions about your own record, the office has the final word.</p></div>}
   </div>;
 }
 function MessageBubble({ message, onFollowUp, onToast }: { message: UiMessage; onFollowUp: (s: string) => void; onToast: (s: string) => void }) {
